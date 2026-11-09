@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verificación de cambios ICAR"
+  short_description: "Validar cambios con pruebas pertinentes en ICAR"
+  default_prompt: "Usa $icar-verificacion-cambios para trabajar en ICAR conservando las convenciones existentes."

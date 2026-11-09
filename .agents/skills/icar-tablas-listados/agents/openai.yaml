@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tablas y listados ICAR"
+  short_description: "Mantener tablas, filtros y paginación de ICAR"
+  default_prompt: "Usa $icar-tablas-listados para trabajar en ICAR conservando las convenciones existentes."

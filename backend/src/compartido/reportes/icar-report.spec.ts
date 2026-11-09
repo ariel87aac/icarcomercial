@@ -22,6 +22,17 @@ const report: IcarReportOptions = {
 };
 
 describe('plantilla institucional de reportes ICAR', () => {
+  it('usa blanco y negro por defecto y conserva la alternativa corporativa explícita', async () => {
+    const defaultPdf = await createIcarPdfReport(report);
+    const monochrome = await createIcarPdfReport({ ...report, pdfStyle: 'ink-saving' });
+    const corporate = await createIcarPdfReport({ ...report, pdfStyle: 'corporate' });
+    // Compara los flujos de dibujo, excluyendo metadatos e identificadores del PDF.
+    const streams = (pdf: Buffer) => Array.from(pdf.toString('latin1').matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g), (match) => match[1]);
+    expect(streams(defaultPdf).length).toBeGreaterThan(0);
+    expect(streams(defaultPdf)).toEqual(streams(monochrome));
+    expect(streams(defaultPdf)).not.toEqual(streams(corporate));
+  });
+
   it('genera un PDF válido en formato carta horizontal', async () => {
     const pdf = await createIcarPdfReport(report);
     expect(pdf.subarray(0, 4).toString()).toBe('%PDF');

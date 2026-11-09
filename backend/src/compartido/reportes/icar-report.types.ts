@@ -31,6 +31,8 @@ export interface IcarReportMetric {
 export interface IcarReportOptions {
   title: string;
   code: string;
+  /** Carta sin fondos por defecto; corporate conserva la alternativa a color. */
+  pdfStyle?: 'corporate' | 'ink-saving';
   pdfLayout?: 'portrait' | 'landscape';
   maxPdfRowHeight?: number;
   pageBreakBetweenGroups?: boolean;
