@@ -16,6 +16,7 @@ export class InitialDataService implements OnApplicationBootstrap {
   ) {}
 
   async onApplicationBootstrap(): Promise<void> {
+    if (this.config.get<string>('NODE_ENV') === 'production') return;
     const email = this.config.get<string>('INITIAL_ADMIN_EMAIL', 'admin@icar.local');
     if (await this.userRepository.exists({ where: { email } })) return;
     const administrator = await this.roleRepository.findOne({ where: { name: 'ADMINISTRADOR' } });

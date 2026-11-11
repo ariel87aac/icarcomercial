@@ -8,7 +8,7 @@ La base de datos usa PostgreSQL 18 y se ejecuta exclusivamente dentro de Docker 
 - `../backend/src/base-datos/migraciones/`: cambios versionados del esquema de la aplicación.
 - `backups/`: destino local ignorado por Git para copias de seguridad.
 
-El backend aplica las migraciones pendientes antes de arrancar. `synchronize` permanece desactivado para evitar cambios implícitos del esquema.
+En desarrollo, el comando de inicio del contenedor aplica las migraciones pendientes. En producción, `compose.production.yaml` ejecuta las migraciones en el servicio efímero `migrate` después de un respaldo verificado y antes de iniciar la nueva API. `synchronize` permanece desactivado para evitar cambios implícitos del esquema.
 
 El inicializador habilita `pgcrypto` y `uuid-ossp`; esta última es requerida por migraciones históricas que usan `uuid_generate_v4()`. Los scripts de inicialización solo se ejecutan al crear una base nueva: cambiar este archivo no modifica volúmenes existentes.
 

@@ -4,10 +4,12 @@ import { NestFactory } from '@nestjs/core';
 import { json, urlencoded } from 'express';
 import { AppModule } from './aplicacion.module';
 import { ApiExceptionFilter } from './compartido/filtros/api-exception.filter';
+import { configureTrustedProxyChain } from './nucleo/configuracion/proxy-trust';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   const config = app.get(ConfigService);
+  configureTrustedProxyChain(app.getHttpAdapter().getInstance());
   const port = config.get<number>('PORT', 3000);
   const allowedOrigins = config
     .get<string>('CORS_ORIGIN', 'http://localhost:8080')

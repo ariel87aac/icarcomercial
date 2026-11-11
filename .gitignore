@@ -1,4 +1,11 @@
 .env
+.env.docker
+.env.production
+backups/
+*.dump
+*.dump.tmp.*
+*.sql.gz
+*.sql
 .DS_Store
 node_modules/
 dist/
