@@ -50,9 +50,7 @@ No es necesario instalar Node.js ni PostgreSQL en el equipo anfitrión.
    ```bash
    docker compose down
    ```
-7. Usuario Inicial
-   Usuario: admin@icar.local
-Contraseña inicial: Cambiar123!
+7. En desarrollo local, el usuario inicial usa `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL` e `INITIAL_ADMIN_PASSWORD` de `.env`. Cambie los valores de ejemplo antes de iniciar. No use las credenciales de ejemplo en un servidor público.
 
 > `docker compose down -v` elimina también el volumen de PostgreSQL. Debe usarse solamente cuando se quiera reiniciar la base de datos desde cero.
 
@@ -102,6 +100,8 @@ git log -1 --oneline
 ```
 
 La decisión tecnológica y los límites de cada capa están documentados en [`docs/stack-tecnologico.md`](docs/stack-tecnologico.md).
+
+La preparación y operación en VPS Ubuntu con Docker y aaPanel se documenta en [`DESPLEGAR_ICAR_AAPANEL.md`](DESPLEGAR_ICAR_AAPANEL.md).
 
 El alcance implementado, las rutas, la matriz de permisos, el modelo de datos y las pruebas de la primera iteración están documentados en [`docs/iteracion-1.md`](docs/iteracion-1.md).
 

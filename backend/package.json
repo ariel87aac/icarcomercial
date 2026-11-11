@@ -26,9 +26,11 @@
     "test:acceptance:workflow": "node scripts/order-workflow.acceptance.mjs",
     "test:acceptance:isolated": "node scripts/orders-isolated.acceptance.mjs",
     "verificar:tamano": "node ../scripts/verificar-tamano-archivos.mjs",
-    "calidad": "npm run verificar:tamano && npm run build && npm run typecheck && npm test && npm run test:seed:admin",
+    "calidad": "npm run verificar:tamano && npm run build && npm run typecheck && npm test && npm run test:seed:admin && npm run test:bootstrap:admin",
     "typecheck": "tsc --noEmit --incremental false --rootDir . -p tsconfig.json",
     "seed:admin": "node scripts/recover-admin.mjs",
+    "admin:bootstrap:production": "node scripts/bootstrap-production-admin.mjs",
+    "test:bootstrap:admin": "node --test scripts/bootstrap-production-admin.test.mjs",
     "test:seed:admin": "node --test scripts/recover-admin.test.mjs"
   },
   "dependencies": {

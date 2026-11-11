@@ -8,7 +8,6 @@ const requiredVariables = [
   'DATABASE_USER',
   'DATABASE_PASSWORD',
   'JWT_SECRET',
-  'INITIAL_ADMIN_PASSWORD',
 ] as const;
 
 export function validateEnvironment(
@@ -46,6 +45,10 @@ export function validateEnvironment(
   }
   if (String(environment['JWT_SECRET']).length < 32) {
     throw new Error('JWT_SECRET debe tener al menos 32 caracteres');
+  }
+  if (environment['NODE_ENV'] !== 'production'
+    && (typeof environment['INITIAL_ADMIN_PASSWORD'] !== 'string' || !environment['INITIAL_ADMIN_PASSWORD'])) {
+    throw new Error('INITIAL_ADMIN_PASSWORD es obligatoria fuera de producción');
   }
   if (!Number.isInteger(workerPollMs) || workerPollMs < 250) {
     throw new Error('NOTIFICATION_WORKER_POLL_MS debe ser un entero de al menos 250 milisegundos');
