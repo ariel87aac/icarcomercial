@@ -1,0 +1,47 @@
+:host { display: block; }
+.workspace-header { height: 6.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 clamp(1.25rem, 3vw, 3.25rem); border-bottom: 1px solid var(--surface-border); background: rgb(255 255 255 / 70%); backdrop-filter: blur(16px); }
+.workspace-header > div:first-child { display: flex; flex-direction: column; }
+.workspace-header__context { color: var(--text-muted); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; }
+.workspace-header h1 { margin: .22rem 0 0; font-size: 1.45rem; letter-spacing: -.035em; }
+.workspace-header__actions { display: flex; align-items: center; gap: 1rem; }
+.secure-badge { display: inline-flex; align-items: center; gap: .45rem; color: #4e6a52; font-size: .72rem; }
+.user-chip { display: flex; align-items: center; gap: .55rem; padding: .35rem .65rem .35rem .35rem; border: 1px solid var(--surface-border); border-radius: 2rem; background: #fff; color: var(--text); }
+.user-chip > span { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: #dcedfa; color: var(--brand-900); font-size: .63rem; font-weight: 900; }
+.user-chip small { color: var(--text-muted); }
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+  padding: .55rem .8rem;
+  border: 1px solid var(--surface-border);
+  border-radius: .6rem;
+  color: var(--brand-900);
+  background: #fff;
+  font: inherit;
+  font-size: .75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.logout-button:hover { color: var(--brand-700); background: var(--canvas); }
+.logout-button:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 3px; }
+@media (max-width: 620px) {
+  .workspace-header__actions { gap: .5rem; }
+  .logout-button { min-width: 2.75rem; min-height: 2.75rem; padding: .5rem; }
+  .logout-button span { display: none; }
+}
+.mobile-menu { display: none; }
+.mobile-menu { border: 0; color: inherit; background: transparent; cursor: pointer; }
+.workspace-header > div:first-child { min-width: 0; }
+.workspace-header h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-header__actions { flex-shrink: 0; }
+@media (max-width: 850px) {
+  .mobile-menu { position: absolute; left: 1rem; top: 2.15rem; display: block; }
+  .workspace-header { padding-left: 4rem; }
+}
+@media (max-width: 620px) {
+  .workspace-header { height: 5rem; }
+  .workspace-header__context, .secure-badge, .user-chip small { display: none; }
+  .mobile-menu { top: 1.65rem; }
+}

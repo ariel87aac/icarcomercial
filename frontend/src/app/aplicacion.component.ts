@@ -24,12 +24,14 @@ import { DistributionComponent } from './modulos/distribucion/presentacion/pagin
 import { MessagingComponent } from './modulos/seguimiento-mensajeria/presentacion/paginas/configuracion/messaging.component';
 import { PublicTrackingComponent } from './modulos/seguimiento-mensajeria/presentacion/paginas/seguimiento-publico/public-tracking.component';
 import { CommercialComponent } from './modulos/ventas-cobranzas/presentacion/paginas/gestion/commercial.component';
+import { WorkspaceHeaderComponent } from './compartido/componentes/workspace-header/workspace-header.component';
 import { AplicacionParte01 } from './aplicacion.01-ngOnInit';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
+    WorkspaceHeaderComponent,
     ReactiveFormsModule,
     FormsModule,
     ButtonModule,

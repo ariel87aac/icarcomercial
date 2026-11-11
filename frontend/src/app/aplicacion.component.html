@@ -99,20 +99,7 @@
     @if (sidebarOpen()) { <button type="button" class="sidebar-backdrop" aria-label="Cerrar menú" (click)="sidebarOpen.set(false)"></button> }
 
     <main class="workspace">
-      <header class="workspace-header">
-        <div>
-          <button type="button" class="mobile-menu" aria-label="Abrir menú" (click)="sidebarOpen.set(true)"><i class="pi pi-bars"></i></button>
-          <span class="workspace-header__context">Sistema comercial</span>
-          <h1>{{ sectionTitle() }}</h1>
-        </div>
-        <div class="workspace-header__actions">
-          <span class="secure-badge"><i class="pi pi-lock"></i> Sesión protegida</span>
-          <button type="button" class="user-chip" title="Usuario autenticado">
-            <span>{{ auth.user()?.name?.slice(0, 2)?.toUpperCase() }}</span>
-            <small>{{ auth.user()?.username }}</small>
-          </button>
-        </div>
-      </header>
+      <app-workspace-header [title]="sectionTitle()" [user]="auth.user()" (menuRequested)="sidebarOpen.set(true)" (logoutRequested)="logout()" />
 
       <section class="workspace-content">
         @switch (activeSection()) {
