@@ -179,6 +179,7 @@ git branch --show-current
 Continúa solo desde la rama aprobada y sin cambios rastreados pendientes. Si usas `main`:
 
 ```bash
+cd /www/wwwroot/icar-stack
 git pull --ff-only origin main
 bash deploy.sh
 ```
