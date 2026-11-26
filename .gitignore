@@ -6,6 +6,7 @@ backups/
 *.dump.tmp.*
 *.sql.gz
 *.sql
+!/backend/scripts/catalog-import-verification.sql
 .DS_Store
 node_modules/
 dist/

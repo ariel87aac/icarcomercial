@@ -181,7 +181,7 @@ Continúa solo desde la rama aprobada y sin cambios rastreados pendientes. Si us
 ```bash
 cd /www/wwwroot/icar-stack
 git pull --ff-only origin main
-bash deploy.sh
+git status
 ```
 
 Repite la sección 8. No vuelvas a copiar `.env.docker.example` ni ejecutes el bootstrap. Cada despliegue deja un dump y su `.meta` en `backups/`. Conserva imágenes anteriores hasta cerrar la aceptación; no hagas purgas globales.

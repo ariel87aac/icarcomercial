@@ -3,4 +3,5 @@ dist
 coverage
 .env
 *.log
+src/base-datos/migraciones/*.local.ts
 

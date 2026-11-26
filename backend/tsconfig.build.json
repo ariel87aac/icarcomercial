@@ -5,6 +5,7 @@
     "test",
     "dist",
     "**/*spec.ts",
+    "src/base-datos/migraciones/*.local.ts",
     "vitest.config.mts"
   ]
 }

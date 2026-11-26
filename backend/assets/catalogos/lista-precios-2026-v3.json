@@ -1,0 +1,5803 @@
+{
+  "sourceFile": "LISTA DE PRECIOS IMPLEMENTACIÓN 2026-3.xlsx",
+  "sourceSha256": "2f5bf656fc50d5157042b5de81f84cd3ffe8dcd1097bda522abe7aab044d4f80",
+  "validFrom": "2026-11-01",
+  "formulaCount": 221,
+  "priceMapping": "Distribuidor, Mayorista, Minorista/Público (mismo importe para ambos tipos)",
+  "baseUnit": "Kilogramo",
+  "decisions": {
+    "bulk": "Tarifa por kg confirmada por el usuario; bolsas fijas de 5 y 10 kg con importe multiplicado.",
+    "bars": "Tarifa por kg confirmada por el usuario; barras de peso aproximado vendidas por kg real.",
+    "pieces": "El usuario confirmó 300 g por paquete para las 11 presentaciones visibles sin peso.",
+    "validFrom": "01/11/2026, fecha de actualización indicada en las tres hojas."
+  },
+  "rows": [
+    {
+      "sourceId": "PANADERIA:5",
+      "sheet": "PANADERIA",
+      "row": 5,
+      "original": {
+        "name": "PAN MOLDE BLANCO",
+        "category": "PANADERÍA",
+        "line": "PANES",
+        "content": "550g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F5",
+          "G5",
+          "H5"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 9.5,
+          "MAYORISTA": 11,
+          "MINORISTA": 12.5,
+          "PUBLICO": 12.5
+        }
+      },
+      "productName": "PAN MOLDE BLANCO",
+      "category": "PANADERÍA",
+      "line": "PANES",
+      "description": "Bolsa de 550 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 550 g",
+        "unitName": "Bolsa 550 g",
+        "abbreviation": "bol550g",
+        "decimalScale": 0,
+        "conversionFactor": 0.55,
+        "weightKg": 0.55
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 9.5,
+        "MAYORISTA": 11,
+        "MINORISTA": 12.5,
+        "PUBLICO": 12.5
+      }
+    },
+    {
+      "sourceId": "PANADERIA:6",
+      "sheet": "PANADERIA",
+      "row": 6,
+      "original": {
+        "name": "PAN MOLDE INTEGRAL",
+        "category": "PANADERÍA",
+        "line": "PANES",
+        "content": "550g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F6",
+          "G6",
+          "H6"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 9.5,
+          "MAYORISTA": 11,
+          "MINORISTA": 12.5,
+          "PUBLICO": 12.5
+        }
+      },
+      "productName": "PAN MOLDE INTEGRAL",
+      "category": "PANADERÍA",
+      "line": "PANES",
+      "description": "Bolsa de 550 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 550 g",
+        "unitName": "Bolsa 550 g",
+        "abbreviation": "bol550g",
+        "decimalScale": 0,
+        "conversionFactor": 0.55,
+        "weightKg": 0.55
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 9.5,
+        "MAYORISTA": 11,
+        "MINORISTA": 12.5,
+        "PUBLICO": 12.5
+      }
+    },
+    {
+      "sourceId": "PANADERIA:7",
+      "sheet": "PANADERIA",
+      "row": 7,
+      "original": {
+        "name": "PAN MOLDE MULTICEREAL",
+        "category": "PANADERÍA",
+        "line": "PANES",
+        "content": "550g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F7",
+          "G7",
+          "H7"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 10.0,
+          "MAYORISTA": 11.5,
+          "MINORISTA": 13,
+          "PUBLICO": 13
+        }
+      },
+      "productName": "PAN MOLDE MULTICEREAL",
+      "category": "PANADERÍA",
+      "line": "PANES",
+      "description": "Bolsa de 550 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 550 g",
+        "unitName": "Bolsa 550 g",
+        "abbreviation": "bol550g",
+        "decimalScale": 0,
+        "conversionFactor": 0.55,
+        "weightKg": 0.55
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 10.0,
+        "MAYORISTA": 11.5,
+        "MINORISTA": 13,
+        "PUBLICO": 13
+      }
+    },
+    {
+      "sourceId": "PANADERIA:8",
+      "sheet": "PANADERIA",
+      "row": 8,
+      "original": {
+        "name": "PAN HAMBURGUESA",
+        "category": "PANADERÍA",
+        "line": "PANES",
+        "content": "10 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F8",
+          "G8",
+          "H8"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 11.0,
+          "MAYORISTA": 12.5,
+          "MINORISTA": 14,
+          "PUBLICO": 14
+        }
+      },
+      "productName": "PAN HAMBURGUESA",
+      "category": "PANADERÍA",
+      "line": "PANES",
+      "description": "Bolsa de 10 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 11.0,
+        "MAYORISTA": 12.5,
+        "MINORISTA": 14,
+        "PUBLICO": 14
+      }
+    },
+    {
+      "sourceId": "PANADERIA:9",
+      "sheet": "PANADERIA",
+      "row": 9,
+      "original": {
+        "name": "PAN HAMBURGUESA",
+        "category": "PANADERÍA",
+        "line": "PANES",
+        "content": "12 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F9",
+          "G9",
+          "H9"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 12.0,
+          "MAYORISTA": 13.5,
+          "MINORISTA": 15,
+          "PUBLICO": 15
+        }
+      },
+      "productName": "PAN HAMBURGUESA",
+      "category": "PANADERÍA",
+      "line": "PANES",
+      "description": "Bolsa de 12 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 12 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 12.0,
+        "MAYORISTA": 13.5,
+        "MINORISTA": 15,
+        "PUBLICO": 15
+      }
+    },
+    {
+      "sourceId": "PANADERIA:10",
+      "sheet": "PANADERIA",
+      "row": 10,
+      "original": {
+        "name": "PRE PIZZA",
+        "category": "PANADERÍA",
+        "line": "PANES",
+        "content": "300g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F10",
+          "G10",
+          "H10"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 7.0,
+          "MAYORISTA": 8.5,
+          "MINORISTA": 10,
+          "PUBLICO": 10
+        }
+      },
+      "productName": "PRE PIZZA",
+      "category": "PANADERÍA",
+      "line": "PANES",
+      "description": "Bolsa de 300 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 300 g",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 7.0,
+        "MAYORISTA": 8.5,
+        "MINORISTA": 10,
+        "PUBLICO": 10
+      }
+    },
+    {
+      "sourceId": "PANADERIA:11",
+      "sheet": "PANADERIA",
+      "row": 11,
+      "original": {
+        "name": "DONAS",
+        "category": "PANADERÍA",
+        "line": "PASTELERÍA",
+        "content": "13 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F11",
+          "G11",
+          "H11"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 13.0,
+          "MAYORISTA": 14.5,
+          "MINORISTA": 16,
+          "PUBLICO": 16
+        }
+      },
+      "productName": "DONAS",
+      "category": "PANADERÍA",
+      "line": "PASTELERÍA",
+      "description": "Bolsa de 13 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 13 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 13.0,
+        "MAYORISTA": 14.5,
+        "MINORISTA": 16,
+        "PUBLICO": 16
+      }
+    },
+    {
+      "sourceId": "PANADERIA:12",
+      "sheet": "PANADERIA",
+      "row": 12,
+      "original": {
+        "name": "MUFFINS",
+        "category": "PANADERÍA",
+        "line": "PASTELERÍA",
+        "content": "8 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F12",
+          "G12",
+          "H12"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 8.0,
+          "MAYORISTA": 9.5,
+          "MINORISTA": 11,
+          "PUBLICO": 11
+        }
+      },
+      "productName": "MUFFINS",
+      "category": "PANADERÍA",
+      "line": "PASTELERÍA",
+      "description": "Bolsa de 8 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 8 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 8.0,
+        "MAYORISTA": 9.5,
+        "MINORISTA": 11,
+        "PUBLICO": 11
+      }
+    },
+    {
+      "sourceId": "PANADERIA:13",
+      "sheet": "PANADERIA",
+      "row": 13,
+      "original": {
+        "name": "PAN HOT DOG",
+        "category": "PANADERÍA",
+        "line": "",
+        "content": "6 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F13",
+          "G13",
+          "H13"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": null,
+          "MAYORISTA": 1.5,
+          "MINORISTA": 3,
+          "PUBLICO": 3
+        }
+      },
+      "productName": "PAN HOT DOG",
+      "category": "PANADERÍA",
+      "line": "",
+      "description": "Bolsa de 6 piezas",
+      "state": "EXCLUIDO",
+      "reason": "Fila oculta: faltan línea y precio base; los precios calculados no son válidos para cargar.",
+      "presentation": null,
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": null,
+        "MAYORISTA": 1.5,
+        "MINORISTA": 3,
+        "PUBLICO": 3
+      }
+    },
+    {
+      "sourceId": "PANADERIA:14",
+      "sheet": "PANADERIA",
+      "row": 14,
+      "original": {
+        "name": "PAN HOT DOG",
+        "category": "PANADERÍA",
+        "line": "",
+        "content": "10 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F14",
+          "G14",
+          "H14"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": null,
+          "MAYORISTA": 1.5,
+          "MINORISTA": 3,
+          "PUBLICO": 3
+        }
+      },
+      "productName": "PAN HOT DOG",
+      "category": "PANADERÍA",
+      "line": "",
+      "description": "Bolsa de 10 piezas",
+      "state": "EXCLUIDO",
+      "reason": "Fila oculta: faltan línea y precio base; los precios calculados no son válidos para cargar.",
+      "presentation": null,
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": null,
+        "MAYORISTA": 1.5,
+        "MINORISTA": 3,
+        "PUBLICO": 3
+      }
+    },
+    {
+      "sourceId": "PANADERIA:15",
+      "sheet": "PANADERIA",
+      "row": 15,
+      "original": {
+        "name": "PAN HOT DOG",
+        "category": "PANADERÍA",
+        "line": "",
+        "content": "12 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F15",
+          "G15",
+          "H15"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": null,
+          "MAYORISTA": 1.5,
+          "MINORISTA": 3,
+          "PUBLICO": 3
+        }
+      },
+      "productName": "PAN HOT DOG",
+      "category": "PANADERÍA",
+      "line": "",
+      "description": "Bolsa de 12 piezas",
+      "state": "EXCLUIDO",
+      "reason": "Fila oculta: faltan línea y precio base; los precios calculados no son válidos para cargar.",
+      "presentation": null,
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": null,
+        "MAYORISTA": 1.5,
+        "MINORISTA": 3,
+        "PUBLICO": 3
+      }
+    },
+    {
+      "sourceId": "PANADERIA:16",
+      "sheet": "PANADERIA",
+      "row": 16,
+      "original": {
+        "name": "PAN MOLIDO",
+        "category": "PANADERÍA",
+        "line": "OTROS",
+        "content": "1kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F16",
+          "G16",
+          "H16"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 12.0,
+          "MAYORISTA": 13.5,
+          "MINORISTA": 15,
+          "PUBLICO": 15
+        }
+      },
+      "productName": "PAN MOLIDO",
+      "category": "PANADERÍA",
+      "line": "OTROS",
+      "description": "Bolsa de 1 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 1 kg",
+        "unitName": "Bolsa 1 kg",
+        "abbreviation": "bol1000g",
+        "decimalScale": 0,
+        "conversionFactor": 1.0,
+        "weightKg": 1.0
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 12.0,
+        "MAYORISTA": 13.5,
+        "MINORISTA": 15,
+        "PUBLICO": 15
+      }
+    },
+    {
+      "sourceId": "PANADERIA:17",
+      "sheet": "PANADERIA",
+      "row": 17,
+      "original": {
+        "name": "PAN MOLIDO",
+        "category": "PANADERÍA",
+        "line": "OTROS",
+        "content": "500g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F17",
+          "G17",
+          "H17"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 6.5,
+          "MAYORISTA": 8,
+          "MINORISTA": 9.5,
+          "PUBLICO": 9.5
+        }
+      },
+      "productName": "PAN MOLIDO",
+      "category": "PANADERÍA",
+      "line": "OTROS",
+      "description": "Bolsa de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 500 g",
+        "unitName": "Bolsa 500 g",
+        "abbreviation": "bol500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 6.5,
+        "MAYORISTA": 8,
+        "MINORISTA": 9.5,
+        "PUBLICO": 9.5
+      }
+    },
+    {
+      "sourceId": "PANADERIA:18",
+      "sheet": "PANADERIA",
+      "row": 18,
+      "original": {
+        "name": "SEGUNDA-PAN MOLDE BLANCO",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "550g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F18",
+          "G18",
+          "H18"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 7.0,
+          "MAYORISTA": 7.5,
+          "MINORISTA": 8,
+          "PUBLICO": 8
+        }
+      },
+      "productName": "SEGUNDA-PAN MOLDE BLANCO",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 550 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 550 g",
+        "unitName": "Bolsa 550 g",
+        "abbreviation": "bol550g",
+        "decimalScale": 0,
+        "conversionFactor": 0.55,
+        "weightKg": 0.55
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 7.0,
+        "MAYORISTA": 7.5,
+        "MINORISTA": 8,
+        "PUBLICO": 8
+      }
+    },
+    {
+      "sourceId": "PANADERIA:19",
+      "sheet": "PANADERIA",
+      "row": 19,
+      "original": {
+        "name": "SEGUNDA-PAN MOLDE INTEGRAL",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "550g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F19",
+          "G19",
+          "H19"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 7.0,
+          "MAYORISTA": 7.5,
+          "MINORISTA": 8,
+          "PUBLICO": 8
+        }
+      },
+      "productName": "SEGUNDA-PAN MOLDE INTEGRAL",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 550 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 550 g",
+        "unitName": "Bolsa 550 g",
+        "abbreviation": "bol550g",
+        "decimalScale": 0,
+        "conversionFactor": 0.55,
+        "weightKg": 0.55
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 7.0,
+        "MAYORISTA": 7.5,
+        "MINORISTA": 8,
+        "PUBLICO": 8
+      }
+    },
+    {
+      "sourceId": "PANADERIA:20",
+      "sheet": "PANADERIA",
+      "row": 20,
+      "original": {
+        "name": "SEGUNDA-PAN MOLDE MULTICEREAL",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "550g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F20",
+          "G20",
+          "H20"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 7.0,
+          "MAYORISTA": 7.5,
+          "MINORISTA": 8,
+          "PUBLICO": 8
+        }
+      },
+      "productName": "SEGUNDA-PAN MOLDE MULTICEREAL",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 550 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 550 g",
+        "unitName": "Bolsa 550 g",
+        "abbreviation": "bol550g",
+        "decimalScale": 0,
+        "conversionFactor": 0.55,
+        "weightKg": 0.55
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 7.0,
+        "MAYORISTA": 7.5,
+        "MINORISTA": 8,
+        "PUBLICO": 8
+      }
+    },
+    {
+      "sourceId": "PANADERIA:21",
+      "sheet": "PANADERIA",
+      "row": 21,
+      "original": {
+        "name": "SEGUNDA-PAN HAMBURGUESA",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "10 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F21",
+          "G21",
+          "H21"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 7.0,
+          "MAYORISTA": 7.5,
+          "MINORISTA": 8,
+          "PUBLICO": 8
+        }
+      },
+      "productName": "SEGUNDA-PAN HAMBURGUESA",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 10 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 7.0,
+        "MAYORISTA": 7.5,
+        "MINORISTA": 8,
+        "PUBLICO": 8
+      }
+    },
+    {
+      "sourceId": "PANADERIA:22",
+      "sheet": "PANADERIA",
+      "row": 22,
+      "original": {
+        "name": "SEGUNDA-PAN HAMBURGUESA",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "12 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F22",
+          "G22",
+          "H22"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 7.0,
+          "MAYORISTA": 7.5,
+          "MINORISTA": 8,
+          "PUBLICO": 8
+        }
+      },
+      "productName": "SEGUNDA-PAN HAMBURGUESA",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 12 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 12 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 7.0,
+        "MAYORISTA": 7.5,
+        "MINORISTA": 8,
+        "PUBLICO": 8
+      }
+    },
+    {
+      "sourceId": "PANADERIA:23",
+      "sheet": "PANADERIA",
+      "row": 23,
+      "original": {
+        "name": "SEGUNDA-PRE PIZZA",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "530g",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F23",
+          "G23",
+          "H23"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 4.0,
+          "MAYORISTA": 4.5,
+          "MINORISTA": 5,
+          "PUBLICO": 5
+        }
+      },
+      "productName": "SEGUNDA-PRE PIZZA",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 530 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 530 g",
+        "unitName": "Bolsa 530 g",
+        "abbreviation": "bol530g",
+        "decimalScale": 0,
+        "conversionFactor": 0.53,
+        "weightKg": 0.53
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 4.0,
+        "MAYORISTA": 4.5,
+        "MINORISTA": 5,
+        "PUBLICO": 5
+      }
+    },
+    {
+      "sourceId": "PANADERIA:24",
+      "sheet": "PANADERIA",
+      "row": 24,
+      "original": {
+        "name": "SEGUNDA-PAN HOT DOG",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "6 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F24",
+          "G24",
+          "H24"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 4.5,
+          "MAYORISTA": 5,
+          "MINORISTA": 5.5,
+          "PUBLICO": 5.5
+        }
+      },
+      "productName": "SEGUNDA-PAN HOT DOG",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 6 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 6 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 4.5,
+        "MAYORISTA": 5,
+        "MINORISTA": 5.5,
+        "PUBLICO": 5.5
+      }
+    },
+    {
+      "sourceId": "PANADERIA:25",
+      "sheet": "PANADERIA",
+      "row": 25,
+      "original": {
+        "name": "SEGUNDA-PAN HOT DOG",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "10 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F25",
+          "G25",
+          "H25"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 5.5,
+          "MAYORISTA": 6,
+          "MINORISTA": 6.5,
+          "PUBLICO": 6.5
+        }
+      },
+      "productName": "SEGUNDA-PAN HOT DOG",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 10 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 5.5,
+        "MAYORISTA": 6,
+        "MINORISTA": 6.5,
+        "PUBLICO": 6.5
+      }
+    },
+    {
+      "sourceId": "PANADERIA:26",
+      "sheet": "PANADERIA",
+      "row": 26,
+      "original": {
+        "name": "SEGUNDA-PAN HOT DOG",
+        "category": "PANADERÍA",
+        "line": "SEGUNDAS",
+        "content": "12 piezas",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F26",
+          "G26",
+          "H26"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 6.5,
+          "MAYORISTA": 7,
+          "MINORISTA": 7.5,
+          "PUBLICO": 7.5
+        }
+      },
+      "productName": "SEGUNDA-PAN HOT DOG",
+      "category": "PANADERÍA",
+      "line": "SEGUNDAS",
+      "description": "Bolsa de 12 piezas (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 12 piezas (300 g)",
+        "unitName": "Bolsa 300 g",
+        "abbreviation": "bol300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 6.5,
+        "MAYORISTA": 7,
+        "MINORISTA": 7.5,
+        "PUBLICO": 7.5
+      }
+    },
+    {
+      "sourceId": "POLLO:6",
+      "sheet": "POLLO",
+      "row": 6,
+      "original": {
+        "name": "SALCHICHA TIPO VIENA DE POLLO",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "200g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G6",
+          "H6",
+          "I6"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 9.0,
+          "MAYORISTA": 10.5,
+          "MINORISTA": 11.5,
+          "PUBLICO": 11.5
+        }
+      },
+      "productName": "SALCHICHA TIPO VIENA DE POLLO",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 200 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 200 g",
+        "unitName": "Sachet 200 g",
+        "abbreviation": "sch200g",
+        "decimalScale": 0,
+        "conversionFactor": 0.2,
+        "weightKg": 0.2
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 9.0,
+        "MAYORISTA": 10.5,
+        "MINORISTA": 11.5,
+        "PUBLICO": 11.5
+      }
+    },
+    {
+      "sourceId": "POLLO:7",
+      "sheet": "POLLO",
+      "row": 7,
+      "original": {
+        "name": "SALCHICHA TIPO VIENA DE POLLO SIN PIEL",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "200g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G7",
+          "H7",
+          "I7"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 9.0,
+          "MAYORISTA": 10.5,
+          "MINORISTA": 11.5,
+          "PUBLICO": 11.5
+        }
+      },
+      "productName": "SALCHICHA TIPO VIENA DE POLLO SIN PIEL",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 200 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 200 g",
+        "unitName": "Sachet 200 g",
+        "abbreviation": "sch200g",
+        "decimalScale": 0,
+        "conversionFactor": 0.2,
+        "weightKg": 0.2
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 9.0,
+        "MAYORISTA": 10.5,
+        "MINORISTA": 11.5,
+        "PUBLICO": 11.5
+      }
+    },
+    {
+      "sourceId": "POLLO:8",
+      "sheet": "POLLO",
+      "row": 8,
+      "original": {
+        "name": "SALCHICHA COCTELERA",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "250g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G8",
+          "H8",
+          "I8"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 11.5,
+          "MAYORISTA": 13,
+          "MINORISTA": 14,
+          "PUBLICO": 14
+        }
+      },
+      "productName": "SALCHICHA COCTELERA",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 250 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 250 g",
+        "unitName": "Sachet 250 g",
+        "abbreviation": "sch250g",
+        "decimalScale": 0,
+        "conversionFactor": 0.25,
+        "weightKg": 0.25
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 11.5,
+        "MAYORISTA": 13,
+        "MINORISTA": 14,
+        "PUBLICO": 14
+      }
+    },
+    {
+      "sourceId": "POLLO:9",
+      "sheet": "POLLO",
+      "row": 9,
+      "original": {
+        "name": "SALCHICHÓN SIN PIEL -12 unidades",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "530g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G9",
+          "H9",
+          "I9"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 19.0,
+          "MAYORISTA": 20.5,
+          "MINORISTA": 21.5,
+          "PUBLICO": 21.5
+        }
+      },
+      "productName": "SALCHICHÓN SIN PIEL",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 530 g (12 unidades)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 530 g (12 unidades)",
+        "unitName": "Sachet 530 g",
+        "abbreviation": "sch530g",
+        "decimalScale": 0,
+        "conversionFactor": 0.53,
+        "weightKg": 0.53
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 19.0,
+        "MAYORISTA": 20.5,
+        "MINORISTA": 21.5,
+        "PUBLICO": 21.5
+      }
+    },
+    {
+      "sourceId": "POLLO:10",
+      "sheet": "POLLO",
+      "row": 10,
+      "original": {
+        "name": "SALCHICHÓN SIN PIEL - 6 unidades",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "300g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G10",
+          "H10",
+          "I10"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 13.0,
+          "MAYORISTA": 14.5,
+          "MINORISTA": 15.5,
+          "PUBLICO": 15.5
+        }
+      },
+      "productName": "SALCHICHÓN SIN PIEL",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 300 g (6 unidades)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 300 g (6 unidades)",
+        "unitName": "Sachet 300 g",
+        "abbreviation": "sch300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 13.0,
+        "MAYORISTA": 14.5,
+        "MINORISTA": 15.5,
+        "PUBLICO": 15.5
+      }
+    },
+    {
+      "sourceId": "POLLO:11",
+      "sheet": "POLLO",
+      "row": 11,
+      "original": {
+        "name": "SALCHICHÓN CON PIEL - 12 unidades",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "530g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G11",
+          "H11",
+          "I11"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 20.0,
+          "MAYORISTA": 21.5,
+          "MINORISTA": 22.5,
+          "PUBLICO": 22.5
+        }
+      },
+      "productName": "SALCHICHÓN CON PIEL",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 530 g (12 unidades)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 530 g (12 unidades)",
+        "unitName": "Sachet 530 g",
+        "abbreviation": "sch530g",
+        "decimalScale": 0,
+        "conversionFactor": 0.53,
+        "weightKg": 0.53
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 20.0,
+        "MAYORISTA": 21.5,
+        "MINORISTA": 22.5,
+        "PUBLICO": 22.5
+      }
+    },
+    {
+      "sourceId": "POLLO:12",
+      "sheet": "POLLO",
+      "row": 12,
+      "original": {
+        "name": "SALCHICHÓN CON PIEL - 6 unidades",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "300g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G12",
+          "H12",
+          "I12"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 14.0,
+          "MAYORISTA": 15.5,
+          "MINORISTA": 16.5,
+          "PUBLICO": 16.5
+        }
+      },
+      "productName": "SALCHICHÓN CON PIEL",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 300 g (6 unidades)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 300 g (6 unidades)",
+        "unitName": "Sachet 300 g",
+        "abbreviation": "sch300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 14.0,
+        "MAYORISTA": 15.5,
+        "MINORISTA": 16.5,
+        "PUBLICO": 16.5
+      }
+    },
+    {
+      "sourceId": "POLLO:13",
+      "sheet": "POLLO",
+      "row": 13,
+      "original": {
+        "name": "SALCHICHA PREMIUM DE POLLO",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "1kg",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G13",
+          "H13",
+          "I13"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 39.0,
+          "MAYORISTA": 40.5,
+          "MINORISTA": 41.5,
+          "PUBLICO": 41.5
+        }
+      },
+      "productName": "SALCHICHA PREMIUM DE POLLO",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 1 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 1 kg",
+        "unitName": "Sachet 1 kg",
+        "abbreviation": "sch1000g",
+        "decimalScale": 0,
+        "conversionFactor": 1.0,
+        "weightKg": 1.0
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 39.0,
+        "MAYORISTA": 40.5,
+        "MINORISTA": 41.5,
+        "PUBLICO": 41.5
+      }
+    },
+    {
+      "sourceId": "POLLO:14",
+      "sheet": "POLLO",
+      "row": 14,
+      "original": {
+        "name": "SALCHICHA PREMIUM DE POLLO BLANCO",
+        "category": "POLLO",
+        "line": "SALCHICHAS",
+        "content": "1kg",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G14",
+          "H14",
+          "I14"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 39.0,
+          "MAYORISTA": 40.5,
+          "MINORISTA": 41.5,
+          "PUBLICO": 41.5
+        }
+      },
+      "productName": "SALCHICHA PREMIUM DE POLLO BLANCO",
+      "category": "POLLO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 1 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 1 kg",
+        "unitName": "Sachet 1 kg",
+        "abbreviation": "sch1000g",
+        "decimalScale": 0,
+        "conversionFactor": 1.0,
+        "weightKg": 1.0
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 39.0,
+        "MAYORISTA": 40.5,
+        "MINORISTA": 41.5,
+        "PUBLICO": 41.5
+      }
+    },
+    {
+      "sourceId": "POLLO:15",
+      "sheet": "POLLO",
+      "row": 15,
+      "original": {
+        "name": "CHORIZO PARRILLERO TRADICIONAL POLLO",
+        "category": "POLLO",
+        "line": "CHORIZOS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G15",
+          "H15",
+          "I15"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 19.0,
+          "MAYORISTA": 20.5,
+          "MINORISTA": 21.5,
+          "PUBLICO": 21.5
+        }
+      },
+      "productName": "CHORIZO PARRILLERO TRADICIONAL POLLO",
+      "category": "POLLO",
+      "line": "CHORIZOS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 19.0,
+        "MAYORISTA": 20.5,
+        "MINORISTA": 21.5,
+        "PUBLICO": 21.5
+      }
+    },
+    {
+      "sourceId": "POLLO:16",
+      "sheet": "POLLO",
+      "row": 16,
+      "original": {
+        "name": "CHORIZO PARRILLERO PICANTE POLLO",
+        "category": "POLLO",
+        "line": "CHORIZOS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G16",
+          "H16",
+          "I16"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 19.0,
+          "MAYORISTA": 20.5,
+          "MINORISTA": 21.5,
+          "PUBLICO": 21.5
+        }
+      },
+      "productName": "CHORIZO PARRILLERO PICANTE POLLO",
+      "category": "POLLO",
+      "line": "CHORIZOS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 19.0,
+        "MAYORISTA": 20.5,
+        "MINORISTA": 21.5,
+        "PUBLICO": 21.5
+      }
+    },
+    {
+      "sourceId": "POLLO:17",
+      "sheet": "POLLO",
+      "row": 17,
+      "original": {
+        "name": "CHORIZO PARRILLERO AHUMADO POLLO",
+        "category": "POLLO",
+        "line": "CHORIZOS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G17",
+          "H17",
+          "I17"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 19.0,
+          "MAYORISTA": 20.5,
+          "MINORISTA": 21.5,
+          "PUBLICO": 21.5
+        }
+      },
+      "productName": "CHORIZO PARRILLERO AHUMADO POLLO",
+      "category": "POLLO",
+      "line": "CHORIZOS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 19.0,
+        "MAYORISTA": 20.5,
+        "MINORISTA": 21.5,
+        "PUBLICO": 21.5
+      }
+    },
+    {
+      "sourceId": "POLLO:18",
+      "sheet": "POLLO",
+      "row": 18,
+      "original": {
+        "name": "MORTADELA CLÁSICA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "200g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G18",
+          "H18",
+          "I18"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 8.5,
+          "MAYORISTA": 10,
+          "MINORISTA": 11,
+          "PUBLICO": 11
+        }
+      },
+      "productName": "MORTADELA CLÁSICA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 200 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 200 g",
+        "unitName": "Sachet 200 g",
+        "abbreviation": "sch200g",
+        "decimalScale": 0,
+        "conversionFactor": 0.2,
+        "weightKg": 0.2
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 8.5,
+        "MAYORISTA": 10,
+        "MINORISTA": 11,
+        "PUBLICO": 11
+      }
+    },
+    {
+      "sourceId": "POLLO:19",
+      "sheet": "POLLO",
+      "row": 19,
+      "original": {
+        "name": "MORTADELA CLÁSICA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G19",
+          "H19",
+          "I19"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 15.0,
+          "MAYORISTA": 16.5,
+          "MINORISTA": 17.5,
+          "PUBLICO": 17.5
+        }
+      },
+      "productName": "MORTADELA CLÁSICA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 15.0,
+        "MAYORISTA": 16.5,
+        "MINORISTA": 17.5,
+        "PUBLICO": 17.5
+      }
+    },
+    {
+      "sourceId": "POLLO:20",
+      "sheet": "POLLO",
+      "row": 20,
+      "original": {
+        "name": "MORTADELA CLÁSICA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G20",
+          "H20",
+          "I20"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 19.5,
+          "MINORISTA": 20.5,
+          "PUBLICO": 20.5
+        }
+      },
+      "productName": "MORTADELA CLÁSICA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 19.5,
+        "MINORISTA": 20.5,
+        "PUBLICO": 20.5
+      }
+    },
+    {
+      "sourceId": "POLLO:21",
+      "sheet": "POLLO",
+      "row": 21,
+      "original": {
+        "name": "MORTADELA JAMONADA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "200g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G21",
+          "H21",
+          "I21"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 8.5,
+          "MAYORISTA": 10,
+          "MINORISTA": 11,
+          "PUBLICO": 11
+        }
+      },
+      "productName": "MORTADELA JAMONADA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 200 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 200 g",
+        "unitName": "Sachet 200 g",
+        "abbreviation": "sch200g",
+        "decimalScale": 0,
+        "conversionFactor": 0.2,
+        "weightKg": 0.2
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 8.5,
+        "MAYORISTA": 10,
+        "MINORISTA": 11,
+        "PUBLICO": 11
+      }
+    },
+    {
+      "sourceId": "POLLO:22",
+      "sheet": "POLLO",
+      "row": 22,
+      "original": {
+        "name": "MORTADELA JAMONADA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G22",
+          "H22",
+          "I22"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 15.5,
+          "MAYORISTA": 17,
+          "MINORISTA": 18,
+          "PUBLICO": 18
+        }
+      },
+      "productName": "MORTADELA JAMONADA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 15.5,
+        "MAYORISTA": 17,
+        "MINORISTA": 18,
+        "PUBLICO": 18
+      }
+    },
+    {
+      "sourceId": "POLLO:23",
+      "sheet": "POLLO",
+      "row": 23,
+      "original": {
+        "name": "MORTADELA JAMONADA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G23",
+          "H23",
+          "I23"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.5,
+          "MAYORISTA": 20,
+          "MINORISTA": 21,
+          "PUBLICO": 21
+        }
+      },
+      "productName": "MORTADELA JAMONADA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.5,
+        "MAYORISTA": 20,
+        "MINORISTA": 21,
+        "PUBLICO": 21
+      }
+    },
+    {
+      "sourceId": "POLLO:24",
+      "sheet": "POLLO",
+      "row": 24,
+      "original": {
+        "name": "MORTADELA PRIMAVERA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "200g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G24",
+          "H24",
+          "I24"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 8.5,
+          "MAYORISTA": 10,
+          "MINORISTA": 11,
+          "PUBLICO": 11
+        }
+      },
+      "productName": "MORTADELA PRIMAVERA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 200 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 200 g",
+        "unitName": "Sachet 200 g",
+        "abbreviation": "sch200g",
+        "decimalScale": 0,
+        "conversionFactor": 0.2,
+        "weightKg": 0.2
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 8.5,
+        "MAYORISTA": 10,
+        "MINORISTA": 11,
+        "PUBLICO": 11
+      }
+    },
+    {
+      "sourceId": "POLLO:25",
+      "sheet": "POLLO",
+      "row": 25,
+      "original": {
+        "name": "MORTADELA PRIMAVERA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G25",
+          "H25",
+          "I25"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 15.5,
+          "MAYORISTA": 17,
+          "MINORISTA": 18,
+          "PUBLICO": 18
+        }
+      },
+      "productName": "MORTADELA PRIMAVERA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 15.5,
+        "MAYORISTA": 17,
+        "MINORISTA": 18,
+        "PUBLICO": 18
+      }
+    },
+    {
+      "sourceId": "POLLO:26",
+      "sheet": "POLLO",
+      "row": 26,
+      "original": {
+        "name": "MORTADELA PRIMAVERA DE POLLO",
+        "category": "POLLO",
+        "line": "MORTADELAS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G26",
+          "H26",
+          "I26"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.5,
+          "MAYORISTA": 20,
+          "MINORISTA": 21,
+          "PUBLICO": 21
+        }
+      },
+      "productName": "MORTADELA PRIMAVERA DE POLLO",
+      "category": "POLLO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.5,
+        "MAYORISTA": 20,
+        "MINORISTA": 21,
+        "PUBLICO": 21
+      }
+    },
+    {
+      "sourceId": "POLLO:27",
+      "sheet": "POLLO",
+      "row": 27,
+      "original": {
+        "name": "JAMÓN DE POLLO",
+        "category": "POLLO",
+        "line": "JAMONES",
+        "content": "250g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G27",
+          "H27",
+          "I27"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 12.0,
+          "MAYORISTA": 13.5,
+          "MINORISTA": 14.5,
+          "PUBLICO": 14.5
+        }
+      },
+      "productName": "JAMÓN DE POLLO",
+      "category": "POLLO",
+      "line": "JAMONES",
+      "description": "Sachet de 250 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 250 g",
+        "unitName": "Sachet 250 g",
+        "abbreviation": "sch250g",
+        "decimalScale": 0,
+        "conversionFactor": 0.25,
+        "weightKg": 0.25
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 12.0,
+        "MAYORISTA": 13.5,
+        "MINORISTA": 14.5,
+        "PUBLICO": 14.5
+      }
+    },
+    {
+      "sourceId": "POLLO:28",
+      "sheet": "POLLO",
+      "row": 28,
+      "original": {
+        "name": "JAMÓN DE POLLO",
+        "category": "POLLO",
+        "line": "JAMONES",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G28",
+          "H28",
+          "I28"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 20.0,
+          "MAYORISTA": 21.5,
+          "MINORISTA": 22.5,
+          "PUBLICO": 22.5
+        }
+      },
+      "productName": "JAMÓN DE POLLO",
+      "category": "POLLO",
+      "line": "JAMONES",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 20.0,
+        "MAYORISTA": 21.5,
+        "MINORISTA": 22.5,
+        "PUBLICO": 22.5
+      }
+    },
+    {
+      "sourceId": "POLLO:29",
+      "sheet": "POLLO",
+      "row": 29,
+      "original": {
+        "name": "JAMÓN DE POLLO",
+        "category": "POLLO",
+        "line": "JAMONES",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G29",
+          "H29",
+          "I29"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 24.0,
+          "MAYORISTA": 25.5,
+          "MINORISTA": 26.5,
+          "PUBLICO": 26.5
+        }
+      },
+      "productName": "JAMÓN DE POLLO",
+      "category": "POLLO",
+      "line": "JAMONES",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 24.0,
+        "MAYORISTA": 25.5,
+        "MINORISTA": 26.5,
+        "PUBLICO": 26.5
+      }
+    },
+    {
+      "sourceId": "POLLO:30",
+      "sheet": "POLLO",
+      "row": 30,
+      "original": {
+        "name": "ENROLLADO DE POLLO",
+        "category": "POLLO",
+        "line": "ENROLLADOS",
+        "content": "250g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G30",
+          "H30",
+          "I30"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 11.0,
+          "MAYORISTA": 12.5,
+          "MINORISTA": 13.5,
+          "PUBLICO": 13.5
+        }
+      },
+      "productName": "ENROLLADO DE POLLO",
+      "category": "POLLO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 250 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 250 g",
+        "unitName": "Sachet 250 g",
+        "abbreviation": "sch250g",
+        "decimalScale": 0,
+        "conversionFactor": 0.25,
+        "weightKg": 0.25
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 11.0,
+        "MAYORISTA": 12.5,
+        "MINORISTA": 13.5,
+        "PUBLICO": 13.5
+      }
+    },
+    {
+      "sourceId": "POLLO:31",
+      "sheet": "POLLO",
+      "row": 31,
+      "original": {
+        "name": "ENROLLADO DE POLLO",
+        "category": "POLLO",
+        "line": "ENROLLADOS",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G31",
+          "H31",
+          "I31"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 19.5,
+          "MINORISTA": 20.5,
+          "PUBLICO": 20.5
+        }
+      },
+      "productName": "ENROLLADO DE POLLO",
+      "category": "POLLO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 19.5,
+        "MINORISTA": 20.5,
+        "PUBLICO": 20.5
+      }
+    },
+    {
+      "sourceId": "POLLO:32",
+      "sheet": "POLLO",
+      "row": 32,
+      "original": {
+        "name": "ENROLLADO DE POLLO",
+        "category": "POLLO",
+        "line": "ENROLLADOS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G32",
+          "H32",
+          "I32"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 23.5,
+          "MINORISTA": 24.5,
+          "PUBLICO": 24.5
+        }
+      },
+      "productName": "ENROLLADO DE POLLO",
+      "category": "POLLO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 23.5,
+        "MINORISTA": 24.5,
+        "PUBLICO": 24.5
+      }
+    },
+    {
+      "sourceId": "POLLO:33",
+      "sheet": "POLLO",
+      "row": 33,
+      "original": {
+        "name": "HAMBURGUESA DE POLLO",
+        "category": "POLLO",
+        "line": "CONGELADOS",
+        "content": "110g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "G33",
+          "H33",
+          "I33"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 6.0,
+          "MAYORISTA": 7.5,
+          "MINORISTA": 8.5,
+          "PUBLICO": 8.5
+        }
+      },
+      "productName": "HAMBURGUESA DE POLLO",
+      "category": "POLLO",
+      "line": "CONGELADOS",
+      "description": "Sachet de 110 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 110 g",
+        "unitName": "Sachet 110 g",
+        "abbreviation": "sch110g",
+        "decimalScale": 0,
+        "conversionFactor": 0.11,
+        "weightKg": 0.11
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 6.0,
+        "MAYORISTA": 7.5,
+        "MINORISTA": 8.5,
+        "PUBLICO": 8.5
+      }
+    },
+    {
+      "sourceId": "POLLO:34",
+      "sheet": "POLLO",
+      "row": 34,
+      "original": {
+        "name": "PASTA DE HÍGADO",
+        "category": "POLLO",
+        "line": "OTROS",
+        "content": "100g",
+        "packaging": "BARRA",
+        "priceCells": [
+          "G34",
+          "H34",
+          "I34"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 6.0,
+          "MAYORISTA": 7.5,
+          "MINORISTA": 8.5,
+          "PUBLICO": 8.5
+        }
+      },
+      "productName": "PASTA DE HÍGADO",
+      "category": "POLLO",
+      "line": "OTROS",
+      "description": "Barra de 100 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 100 g",
+        "unitName": "Barra 100 g",
+        "abbreviation": "bar100g",
+        "decimalScale": 0,
+        "conversionFactor": 0.1,
+        "weightKg": 0.1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 6.0,
+        "MAYORISTA": 7.5,
+        "MINORISTA": 8.5,
+        "PUBLICO": 8.5
+      }
+    },
+    {
+      "sourceId": "POLLO:35",
+      "sheet": "POLLO",
+      "row": 35,
+      "original": {
+        "name": "PASTA DE HÍGADO",
+        "category": "POLLO",
+        "line": "OTROS",
+        "content": "200g",
+        "packaging": "BARRA",
+        "priceCells": [
+          "G35",
+          "H35",
+          "I35"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 10.0,
+          "MAYORISTA": 11.5,
+          "MINORISTA": 12.5,
+          "PUBLICO": 12.5
+        }
+      },
+      "productName": "PASTA DE HÍGADO",
+      "category": "POLLO",
+      "line": "OTROS",
+      "description": "Barra de 200 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 200 g",
+        "unitName": "Barra 200 g",
+        "abbreviation": "bar200g",
+        "decimalScale": 0,
+        "conversionFactor": 0.2,
+        "weightKg": 0.2
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 10.0,
+        "MAYORISTA": 11.5,
+        "MINORISTA": 12.5,
+        "PUBLICO": 12.5
+      }
+    },
+    {
+      "sourceId": "POLLO:36:5kg",
+      "sheet": "POLLO",
+      "row": 36,
+      "original": {
+        "name": "SALCHICHA ROJA DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G36",
+          "H36",
+          "I36"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 26.0,
+          "MAYORISTA": 27.0,
+          "MINORISTA": 28.0,
+          "PUBLICO": 28.0
+        }
+      },
+      "productName": "SALCHICHA ROJA DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 130.0,
+        "MAYORISTA": 135.0,
+        "MINORISTA": 140.0,
+        "PUBLICO": 140.0
+      }
+    },
+    {
+      "sourceId": "POLLO:36:10kg",
+      "sheet": "POLLO",
+      "row": 36,
+      "original": {
+        "name": "SALCHICHA ROJA DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G36",
+          "H36",
+          "I36"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 26.0,
+          "MAYORISTA": 27.0,
+          "MINORISTA": 28.0,
+          "PUBLICO": 28.0
+        }
+      },
+      "productName": "SALCHICHA ROJA DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 260.0,
+        "MAYORISTA": 270.0,
+        "MINORISTA": 280.0,
+        "PUBLICO": 280.0
+      }
+    },
+    {
+      "sourceId": "POLLO:37:5kg",
+      "sheet": "POLLO",
+      "row": 37,
+      "original": {
+        "name": "SALCHICHA NARANJA DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G37",
+          "H37",
+          "I37"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 26.0,
+          "MAYORISTA": 27.0,
+          "MINORISTA": 28.0,
+          "PUBLICO": 28.0
+        }
+      },
+      "productName": "SALCHICHA NARANJA DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 130.0,
+        "MAYORISTA": 135.0,
+        "MINORISTA": 140.0,
+        "PUBLICO": 140.0
+      }
+    },
+    {
+      "sourceId": "POLLO:37:10kg",
+      "sheet": "POLLO",
+      "row": 37,
+      "original": {
+        "name": "SALCHICHA NARANJA DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G37",
+          "H37",
+          "I37"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 26.0,
+          "MAYORISTA": 27.0,
+          "MINORISTA": 28.0,
+          "PUBLICO": 28.0
+        }
+      },
+      "productName": "SALCHICHA NARANJA DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 260.0,
+        "MAYORISTA": 270.0,
+        "MINORISTA": 280.0,
+        "PUBLICO": 280.0
+      }
+    },
+    {
+      "sourceId": "POLLO:38:5kg",
+      "sheet": "POLLO",
+      "row": 38,
+      "original": {
+        "name": "SALCHICHA BLANCO DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G38",
+          "H38",
+          "I38"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 26.0,
+          "MAYORISTA": 27.0,
+          "MINORISTA": 28.0,
+          "PUBLICO": 28.0
+        }
+      },
+      "productName": "SALCHICHA BLANCO DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 130.0,
+        "MAYORISTA": 135.0,
+        "MINORISTA": 140.0,
+        "PUBLICO": 140.0
+      }
+    },
+    {
+      "sourceId": "POLLO:38:10kg",
+      "sheet": "POLLO",
+      "row": 38,
+      "original": {
+        "name": "SALCHICHA BLANCO DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G38",
+          "H38",
+          "I38"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 26.0,
+          "MAYORISTA": 27.0,
+          "MINORISTA": 28.0,
+          "PUBLICO": 28.0
+        }
+      },
+      "productName": "SALCHICHA BLANCO DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 260.0,
+        "MAYORISTA": 270.0,
+        "MINORISTA": 280.0,
+        "PUBLICO": 280.0
+      }
+    },
+    {
+      "sourceId": "POLLO:39:5kg",
+      "sheet": "POLLO",
+      "row": 39,
+      "original": {
+        "name": "C. P. ECONÓMICO AHUMADO DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G39",
+          "H39",
+          "I39"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 25.0,
+          "MAYORISTA": 26.0,
+          "MINORISTA": 27.0,
+          "PUBLICO": 27.0
+        }
+      },
+      "productName": "C. P. ECONÓMICO AHUMADO DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 125.0,
+        "MAYORISTA": 130.0,
+        "MINORISTA": 135.0,
+        "PUBLICO": 135.0
+      }
+    },
+    {
+      "sourceId": "POLLO:39:10kg",
+      "sheet": "POLLO",
+      "row": 39,
+      "original": {
+        "name": "C. P. ECONÓMICO AHUMADO DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G39",
+          "H39",
+          "I39"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 25.0,
+          "MAYORISTA": 26.0,
+          "MINORISTA": 27.0,
+          "PUBLICO": 27.0
+        }
+      },
+      "productName": "C. P. ECONÓMICO AHUMADO DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 250.0,
+        "MAYORISTA": 260.0,
+        "MINORISTA": 270.0,
+        "PUBLICO": 270.0
+      }
+    },
+    {
+      "sourceId": "POLLO:40:5kg",
+      "sheet": "POLLO",
+      "row": 40,
+      "original": {
+        "name": "C. P. ECONÓMICO PICANTE DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G40",
+          "H40",
+          "I40"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 25.0,
+          "MAYORISTA": 26.0,
+          "MINORISTA": 27.0,
+          "PUBLICO": 27.0
+        }
+      },
+      "productName": "C. P. ECONÓMICO PICANTE DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 125.0,
+        "MAYORISTA": 130.0,
+        "MINORISTA": 135.0,
+        "PUBLICO": 135.0
+      }
+    },
+    {
+      "sourceId": "POLLO:40:10kg",
+      "sheet": "POLLO",
+      "row": 40,
+      "original": {
+        "name": "C. P. ECONÓMICO PICANTE DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G40",
+          "H40",
+          "I40"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 25.0,
+          "MAYORISTA": 26.0,
+          "MINORISTA": 27.0,
+          "PUBLICO": 27.0
+        }
+      },
+      "productName": "C. P. ECONÓMICO PICANTE DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 250.0,
+        "MAYORISTA": 260.0,
+        "MINORISTA": 270.0,
+        "PUBLICO": 270.0
+      }
+    },
+    {
+      "sourceId": "POLLO:41:5kg",
+      "sheet": "POLLO",
+      "row": 41,
+      "original": {
+        "name": "C. P. ECONÓMICO TRADICIONAL DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G41",
+          "H41",
+          "I41"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 25.0,
+          "MAYORISTA": 26.0,
+          "MINORISTA": 27.0,
+          "PUBLICO": 27.0
+        }
+      },
+      "productName": "C. P. ECONÓMICO TRADICIONAL DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 125.0,
+        "MAYORISTA": 130.0,
+        "MINORISTA": 135.0,
+        "PUBLICO": 135.0
+      }
+    },
+    {
+      "sourceId": "POLLO:41:10kg",
+      "sheet": "POLLO",
+      "row": 41,
+      "original": {
+        "name": "C. P. ECONÓMICO TRADICIONAL DE POLLO-GRANEL",
+        "category": "POLLO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "G41",
+          "H41",
+          "I41"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 25.0,
+          "MAYORISTA": 26.0,
+          "MINORISTA": 27.0,
+          "PUBLICO": 27.0
+        }
+      },
+      "productName": "C. P. ECONÓMICO TRADICIONAL DE POLLO-GRANEL",
+      "category": "POLLO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 250.0,
+        "MAYORISTA": 260.0,
+        "MINORISTA": 270.0,
+        "PUBLICO": 270.0
+      }
+    },
+    {
+      "sourceId": "POLLO:42",
+      "sheet": "POLLO",
+      "row": 42,
+      "original": {
+        "name": "MORTADELA CLÁSICA DE POLLO-BARRA",
+        "category": "POLLO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "G42",
+          "H42",
+          "I42"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 27.0,
+          "MAYORISTA": 28.5,
+          "MINORISTA": 29.5,
+          "PUBLICO": 29.5
+        }
+      },
+      "productName": "MORTADELA CLÁSICA DE POLLO-BARRA",
+      "category": "POLLO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 27.0,
+        "MAYORISTA": 28.5,
+        "MINORISTA": 29.5,
+        "PUBLICO": 29.5
+      }
+    },
+    {
+      "sourceId": "POLLO:43",
+      "sheet": "POLLO",
+      "row": 43,
+      "original": {
+        "name": "MORTADELA JAMONADA DE POLLO-BARRA",
+        "category": "POLLO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "G43",
+          "H43",
+          "I43"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 28.0,
+          "MAYORISTA": 29.5,
+          "MINORISTA": 30.5,
+          "PUBLICO": 30.5
+        }
+      },
+      "productName": "MORTADELA JAMONADA DE POLLO-BARRA",
+      "category": "POLLO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 28.0,
+        "MAYORISTA": 29.5,
+        "MINORISTA": 30.5,
+        "PUBLICO": 30.5
+      }
+    },
+    {
+      "sourceId": "POLLO:44",
+      "sheet": "POLLO",
+      "row": 44,
+      "original": {
+        "name": "MORTADELA PRIMAVERA DE POLLO-BARRA",
+        "category": "POLLO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "G44",
+          "H44",
+          "I44"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 28.0,
+          "MAYORISTA": 29.5,
+          "MINORISTA": 30.5,
+          "PUBLICO": 30.5
+        }
+      },
+      "productName": "MORTADELA PRIMAVERA DE POLLO-BARRA",
+      "category": "POLLO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 28.0,
+        "MAYORISTA": 29.5,
+        "MINORISTA": 30.5,
+        "PUBLICO": 30.5
+      }
+    },
+    {
+      "sourceId": "POLLO:45",
+      "sheet": "POLLO",
+      "row": 45,
+      "original": {
+        "name": "JAMÓN DE POLLO-BARRA",
+        "category": "POLLO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "G45",
+          "H45",
+          "I45"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 37.0,
+          "MAYORISTA": 38.5,
+          "MINORISTA": 39.5,
+          "PUBLICO": 39.5
+        }
+      },
+      "productName": "JAMÓN DE POLLO-BARRA",
+      "category": "POLLO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 37.0,
+        "MAYORISTA": 38.5,
+        "MINORISTA": 39.5,
+        "PUBLICO": 39.5
+      }
+    },
+    {
+      "sourceId": "POLLO:46",
+      "sheet": "POLLO",
+      "row": 46,
+      "original": {
+        "name": "ENROLLADO DE POLLO-BARRA",
+        "category": "POLLO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "G46",
+          "H46",
+          "I46"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 35.0,
+          "MAYORISTA": 36.5,
+          "MINORISTA": 37.5,
+          "PUBLICO": 37.5
+        }
+      },
+      "productName": "ENROLLADO DE POLLO-BARRA",
+      "category": "POLLO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 35.0,
+        "MAYORISTA": 36.5,
+        "MINORISTA": 37.5,
+        "PUBLICO": 37.5
+      }
+    },
+    {
+      "sourceId": "POLLO:47",
+      "sheet": "POLLO",
+      "row": 47,
+      "original": {
+        "name": "REMANENTE - SALCHICHA TIPO VIENA DE POLLO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G47",
+          "H47",
+          "I47"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.5,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - SALCHICHA TIPO VIENA DE POLLO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.5,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "POLLO:48",
+      "sheet": "POLLO",
+      "row": 48,
+      "original": {
+        "name": "REMANENTE - SALCHICHA ROJA DE POLLO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G48",
+          "H48",
+          "I48"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.5,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - SALCHICHA ROJA DE POLLO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.5,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "POLLO:49",
+      "sheet": "POLLO",
+      "row": 49,
+      "original": {
+        "name": "REMANENTE - CHORIZO PARRILLERO ECONÓMICO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G49",
+          "H49",
+          "I49"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.5,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - CHORIZO PARRILLERO ECONÓMICO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.5,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "POLLO:50",
+      "sheet": "POLLO",
+      "row": 50,
+      "original": {
+        "name": "REMANENTE - CHORIZO PARRILLERO TRADICIONAL",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G50",
+          "H50",
+          "I50"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.5,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - CHORIZO PARRILLERO TRADICIONAL",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.5,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "POLLO:51",
+      "sheet": "POLLO",
+      "row": 51,
+      "original": {
+        "name": "REMANENTE - CHORIZO PARRILLERO AHUMADO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G51",
+          "H51",
+          "I51"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.5,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - CHORIZO PARRILLERO AHUMADO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.5,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "POLLO:52",
+      "sheet": "POLLO",
+      "row": 52,
+      "original": {
+        "name": "REMANENTE - CHORIZO PARRILLERO PICANTE",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G52",
+          "H52",
+          "I52"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.5,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - CHORIZO PARRILLERO PICANTE",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.5,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "POLLO:53",
+      "sheet": "POLLO",
+      "row": 53,
+      "original": {
+        "name": "REMANENTE - MORTADELA CLÁSICA POLLO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G53",
+          "H53",
+          "I53"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.5,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - MORTADELA CLÁSICA POLLO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.5,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "POLLO:54",
+      "sheet": "POLLO",
+      "row": 54,
+      "original": {
+        "name": "REMANENTE - MORTADELA JAMONADA POLLO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G54",
+          "H54",
+          "I54"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.5,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - MORTADELA JAMONADA POLLO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.5,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "POLLO:55",
+      "sheet": "POLLO",
+      "row": 55,
+      "original": {
+        "name": "REMANENTE - MORTADELA PRIMAVERA POLLO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G55",
+          "H55",
+          "I55"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.5,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - MORTADELA PRIMAVERA POLLO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.5,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "POLLO:56",
+      "sheet": "POLLO",
+      "row": 56,
+      "original": {
+        "name": "REMANENTE - JAMÓN DE POLLO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G56",
+          "H56",
+          "I56"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.5,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - JAMÓN DE POLLO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.5,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "POLLO:57",
+      "sheet": "POLLO",
+      "row": 57,
+      "original": {
+        "name": "REMANENTE - ENROLLADO DE POLLO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G57",
+          "H57",
+          "I57"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.5,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - ENROLLADO DE POLLO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.5,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "POLLO:58",
+      "sheet": "POLLO",
+      "row": 58,
+      "original": {
+        "name": "REMANENTE - HAMBURGUESA DE POLLO",
+        "category": "POLLO",
+        "line": "REMANENTES",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "G58",
+          "H58",
+          "I58"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 21.0,
+          "MAYORISTA": 21.5,
+          "MINORISTA": 22,
+          "PUBLICO": 22
+        }
+      },
+      "productName": "REMANENTE - HAMBURGUESA DE POLLO",
+      "category": "POLLO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 21.0,
+        "MAYORISTA": 21.5,
+        "MINORISTA": 22,
+        "PUBLICO": 22
+      }
+    },
+    {
+      "sourceId": "CERDO:6",
+      "sheet": "CERDO",
+      "row": 6,
+      "original": {
+        "name": "SALCHICHA PREMIUM ROJA CERDO",
+        "category": "CERDO",
+        "line": "SALCHICHAS",
+        "content": "1kg",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F6",
+          "G6",
+          "H6"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 43.0,
+          "MAYORISTA": 44.5,
+          "MINORISTA": 45.5,
+          "PUBLICO": 45.5
+        }
+      },
+      "productName": "SALCHICHA PREMIUM ROJA CERDO",
+      "category": "CERDO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 1 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 1 kg",
+        "unitName": "Sachet 1 kg",
+        "abbreviation": "sch1000g",
+        "decimalScale": 0,
+        "conversionFactor": 1.0,
+        "weightKg": 1.0
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 43.0,
+        "MAYORISTA": 44.5,
+        "MINORISTA": 45.5,
+        "PUBLICO": 45.5
+      }
+    },
+    {
+      "sourceId": "CERDO:7",
+      "sheet": "CERDO",
+      "row": 7,
+      "original": {
+        "name": "SALCHICHA PREMIUM BLANCO CERDO",
+        "category": "CERDO",
+        "line": "SALCHICHAS",
+        "content": "1kg",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F7",
+          "G7",
+          "H7"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 43.0,
+          "MAYORISTA": 44.5,
+          "MINORISTA": 45.5,
+          "PUBLICO": 45.5
+        }
+      },
+      "productName": "SALCHICHA PREMIUM BLANCO CERDO",
+      "category": "CERDO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 1 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 1 kg",
+        "unitName": "Sachet 1 kg",
+        "abbreviation": "sch1000g",
+        "decimalScale": 0,
+        "conversionFactor": 1.0,
+        "weightKg": 1.0
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 43.0,
+        "MAYORISTA": 44.5,
+        "MINORISTA": 45.5,
+        "PUBLICO": 45.5
+      }
+    },
+    {
+      "sourceId": "CERDO:8",
+      "sheet": "CERDO",
+      "row": 8,
+      "original": {
+        "name": "SALCHICHA PORTACHUELEÑA",
+        "category": "CERDO",
+        "line": "SALCHICHAS",
+        "content": "6unid",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F8",
+          "G8",
+          "H8"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 14.0,
+          "MAYORISTA": 15.5,
+          "MINORISTA": 16.5,
+          "PUBLICO": 16.5
+        }
+      },
+      "productName": "SALCHICHA PORTACHUELEÑA",
+      "category": "CERDO",
+      "line": "SALCHICHAS",
+      "description": "Sachet de 6unid (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 6unid (300 g)",
+        "unitName": "Sachet 300 g",
+        "abbreviation": "sch300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 14.0,
+        "MAYORISTA": 15.5,
+        "MINORISTA": 16.5,
+        "PUBLICO": 16.5
+      }
+    },
+    {
+      "sourceId": "CERDO:9",
+      "sheet": "CERDO",
+      "row": 9,
+      "original": {
+        "name": "CHORIZO TIPO ARGENTINO DE CERDO",
+        "category": "CERDO",
+        "line": "CHORIZOS",
+        "content": "1kg",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F9",
+          "G9",
+          "H9"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 45.0,
+          "MAYORISTA": 46.5,
+          "MINORISTA": 47.5,
+          "PUBLICO": 47.5
+        }
+      },
+      "productName": "CHORIZO TIPO ARGENTINO DE CERDO",
+      "category": "CERDO",
+      "line": "CHORIZOS",
+      "description": "Sachet de 1 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 1 kg",
+        "unitName": "Sachet 1 kg",
+        "abbreviation": "sch1000g",
+        "decimalScale": 0,
+        "conversionFactor": 1.0,
+        "weightKg": 1.0
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 45.0,
+        "MAYORISTA": 46.5,
+        "MINORISTA": 47.5,
+        "PUBLICO": 47.5
+      }
+    },
+    {
+      "sourceId": "CERDO:10",
+      "sheet": "CERDO",
+      "row": 10,
+      "original": {
+        "name": "CHORIZO CHUQUISAQUEÑO DE CERDO",
+        "category": "CERDO",
+        "line": "CHORIZOS",
+        "content": "1 KG",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F10",
+          "G10",
+          "H10"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 47.0,
+          "MAYORISTA": 48.5,
+          "MINORISTA": 49.5,
+          "PUBLICO": 49.5
+        }
+      },
+      "productName": "CHORIZO CHUQUISAQUEÑO DE CERDO",
+      "category": "CERDO",
+      "line": "CHORIZOS",
+      "description": "Sachet de 1 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 1 kg",
+        "unitName": "Sachet 1 kg",
+        "abbreviation": "sch1000g",
+        "decimalScale": 0,
+        "conversionFactor": 1.0,
+        "weightKg": 1.0
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 47.0,
+        "MAYORISTA": 48.5,
+        "MINORISTA": 49.5,
+        "PUBLICO": 49.5
+      }
+    },
+    {
+      "sourceId": "CERDO:11",
+      "sheet": "CERDO",
+      "row": 11,
+      "original": {
+        "name": "CHORIZO PARRILLERO AHUMADO CERDO",
+        "category": "CERDO",
+        "line": "CHORIZOS",
+        "content": "6unid",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F11",
+          "G11",
+          "H11"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 20.0,
+          "MAYORISTA": 21.5,
+          "MINORISTA": 22.5,
+          "PUBLICO": 22.5
+        }
+      },
+      "productName": "CHORIZO PARRILLERO AHUMADO CERDO",
+      "category": "CERDO",
+      "line": "CHORIZOS",
+      "description": "Sachet de 6unid (300 g)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 6unid (300 g)",
+        "unitName": "Sachet 300 g",
+        "abbreviation": "sch300g",
+        "decimalScale": 0,
+        "conversionFactor": 0.3,
+        "weightKg": 0.3
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 20.0,
+        "MAYORISTA": 21.5,
+        "MINORISTA": 22.5,
+        "PUBLICO": 22.5
+      }
+    },
+    {
+      "sourceId": "CERDO:12",
+      "sheet": "CERDO",
+      "row": 12,
+      "original": {
+        "name": "MORTADELA CLÁSICA DE CERDO",
+        "category": "CERDO",
+        "line": "MORTADELAS",
+        "content": "200g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F12",
+          "G12",
+          "H12"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 8.5,
+          "MAYORISTA": 10,
+          "MINORISTA": 11,
+          "PUBLICO": 11
+        }
+      },
+      "productName": "MORTADELA CLÁSICA DE CERDO",
+      "category": "CERDO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 200 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 200 g",
+        "unitName": "Sachet 200 g",
+        "abbreviation": "sch200g",
+        "decimalScale": 0,
+        "conversionFactor": 0.2,
+        "weightKg": 0.2
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 8.5,
+        "MAYORISTA": 10,
+        "MINORISTA": 11,
+        "PUBLICO": 11
+      }
+    },
+    {
+      "sourceId": "CERDO:13",
+      "sheet": "CERDO",
+      "row": 13,
+      "original": {
+        "name": "MORTADELA CLÁSICA DE CERDO",
+        "category": "CERDO",
+        "line": "MORTADELAS",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F13",
+          "G13",
+          "H13"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 16.0,
+          "MAYORISTA": 17.5,
+          "MINORISTA": 18.5,
+          "PUBLICO": 18.5
+        }
+      },
+      "productName": "MORTADELA CLÁSICA DE CERDO",
+      "category": "CERDO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 16.0,
+        "MAYORISTA": 17.5,
+        "MINORISTA": 18.5,
+        "PUBLICO": 18.5
+      }
+    },
+    {
+      "sourceId": "CERDO:14",
+      "sheet": "CERDO",
+      "row": 14,
+      "original": {
+        "name": "MORTADELA CLÁSICA DE CERDO",
+        "category": "CERDO",
+        "line": "MORTADELAS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F14",
+          "G14",
+          "H14"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 19.5,
+          "MAYORISTA": 21,
+          "MINORISTA": 22,
+          "PUBLICO": 22
+        }
+      },
+      "productName": "MORTADELA CLÁSICA DE CERDO",
+      "category": "CERDO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 19.5,
+        "MAYORISTA": 21,
+        "MINORISTA": 22,
+        "PUBLICO": 22
+      }
+    },
+    {
+      "sourceId": "CERDO:15",
+      "sheet": "CERDO",
+      "row": 15,
+      "original": {
+        "name": "MORTADELA JAMONADA DE CERDO",
+        "category": "CERDO",
+        "line": "MORTADELAS",
+        "content": "200g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F15",
+          "G15",
+          "H15"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 9.0,
+          "MAYORISTA": 10.5,
+          "MINORISTA": 11.5,
+          "PUBLICO": 11.5
+        }
+      },
+      "productName": "MORTADELA JAMONADA DE CERDO",
+      "category": "CERDO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 200 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 200 g",
+        "unitName": "Sachet 200 g",
+        "abbreviation": "sch200g",
+        "decimalScale": 0,
+        "conversionFactor": 0.2,
+        "weightKg": 0.2
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 9.0,
+        "MAYORISTA": 10.5,
+        "MINORISTA": 11.5,
+        "PUBLICO": 11.5
+      }
+    },
+    {
+      "sourceId": "CERDO:16",
+      "sheet": "CERDO",
+      "row": 16,
+      "original": {
+        "name": "MORTADELA JAMONADA CERDO",
+        "category": "CERDO",
+        "line": "MORTADELAS",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F16",
+          "G16",
+          "H16"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 17.0,
+          "MAYORISTA": 18.5,
+          "MINORISTA": 19.5,
+          "PUBLICO": 19.5
+        }
+      },
+      "productName": "MORTADELA JAMONADA DE CERDO",
+      "category": "CERDO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 17.0,
+        "MAYORISTA": 18.5,
+        "MINORISTA": 19.5,
+        "PUBLICO": 19.5
+      }
+    },
+    {
+      "sourceId": "CERDO:17",
+      "sheet": "CERDO",
+      "row": 17,
+      "original": {
+        "name": "MORTADELA JAMONADA CERDO",
+        "category": "CERDO",
+        "line": "MORTADELAS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F17",
+          "G17",
+          "H17"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 20.5,
+          "MAYORISTA": 22,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "MORTADELA JAMONADA DE CERDO",
+      "category": "CERDO",
+      "line": "MORTADELAS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 20.5,
+        "MAYORISTA": 22,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "CERDO:18",
+      "sheet": "CERDO",
+      "row": 18,
+      "original": {
+        "name": "JAMÓN DE CERDO",
+        "category": "CERDO",
+        "line": "JAMONES",
+        "content": "250g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F18",
+          "G18",
+          "H18"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 11.0,
+          "MAYORISTA": 12.5,
+          "MINORISTA": 13.5,
+          "PUBLICO": 13.5
+        }
+      },
+      "productName": "JAMÓN DE CERDO",
+      "category": "CERDO",
+      "line": "JAMONES",
+      "description": "Sachet de 250 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 250 g",
+        "unitName": "Sachet 250 g",
+        "abbreviation": "sch250g",
+        "decimalScale": 0,
+        "conversionFactor": 0.25,
+        "weightKg": 0.25
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 11.0,
+        "MAYORISTA": 12.5,
+        "MINORISTA": 13.5,
+        "PUBLICO": 13.5
+      }
+    },
+    {
+      "sourceId": "CERDO:19",
+      "sheet": "CERDO",
+      "row": 19,
+      "original": {
+        "name": "JAMÓN CERDO - 400 GRS",
+        "category": "CERDO",
+        "line": "JAMONES",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F19",
+          "G19",
+          "H19"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.5,
+          "MAYORISTA": 20,
+          "MINORISTA": 21,
+          "PUBLICO": 21
+        }
+      },
+      "productName": "JAMÓN DE CERDO",
+      "category": "CERDO",
+      "line": "JAMONES",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.5,
+        "MAYORISTA": 20,
+        "MINORISTA": 21,
+        "PUBLICO": 21
+      }
+    },
+    {
+      "sourceId": "CERDO:20",
+      "sheet": "CERDO",
+      "row": 20,
+      "original": {
+        "name": "JAMÓN CERDO - 500 GRS",
+        "category": "CERDO",
+        "line": "JAMONES",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F20",
+          "G20",
+          "H20"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 23.0,
+          "MAYORISTA": 24.5,
+          "MINORISTA": 25.5,
+          "PUBLICO": 25.5
+        }
+      },
+      "productName": "JAMÓN DE CERDO",
+      "category": "CERDO",
+      "line": "JAMONES",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 23.0,
+        "MAYORISTA": 24.5,
+        "MINORISTA": 25.5,
+        "PUBLICO": 25.5
+      }
+    },
+    {
+      "sourceId": "CERDO:21",
+      "sheet": "CERDO",
+      "row": 21,
+      "original": {
+        "name": "ENROLLADO DE CERDO",
+        "category": "CERDO",
+        "line": "ENROLLADOS",
+        "content": "250g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F21",
+          "G21",
+          "H21"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 12.0,
+          "MAYORISTA": 13.5,
+          "MINORISTA": 14.5,
+          "PUBLICO": 14.5
+        }
+      },
+      "productName": "ENROLLADO DE CERDO",
+      "category": "CERDO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 250 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 250 g",
+        "unitName": "Sachet 250 g",
+        "abbreviation": "sch250g",
+        "decimalScale": 0,
+        "conversionFactor": 0.25,
+        "weightKg": 0.25
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 12.0,
+        "MAYORISTA": 13.5,
+        "MINORISTA": 14.5,
+        "PUBLICO": 14.5
+      }
+    },
+    {
+      "sourceId": "CERDO:22",
+      "sheet": "CERDO",
+      "row": 22,
+      "original": {
+        "name": "ENROLLADO DE CERDO - 400 GRS",
+        "category": "CERDO",
+        "line": "ENROLLADOS",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F22",
+          "G22",
+          "H22"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 19.0,
+          "MAYORISTA": 20.5,
+          "MINORISTA": 21.5,
+          "PUBLICO": 21.5
+        }
+      },
+      "productName": "ENROLLADO DE CERDO",
+      "category": "CERDO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 19.0,
+        "MAYORISTA": 20.5,
+        "MINORISTA": 21.5,
+        "PUBLICO": 21.5
+      }
+    },
+    {
+      "sourceId": "CERDO:23",
+      "sheet": "CERDO",
+      "row": 23,
+      "original": {
+        "name": "ENROLLADO DE CERDO - 500 GRS",
+        "category": "CERDO",
+        "line": "ENROLLADOS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F23",
+          "G23",
+          "H23"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 23.5,
+          "MAYORISTA": 25,
+          "MINORISTA": 26,
+          "PUBLICO": 26
+        }
+      },
+      "productName": "ENROLLADO DE CERDO",
+      "category": "CERDO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 23.5,
+        "MAYORISTA": 25,
+        "MINORISTA": 26,
+        "PUBLICO": 26
+      }
+    },
+    {
+      "sourceId": "CERDO:24",
+      "sheet": "CERDO",
+      "row": 24,
+      "original": {
+        "name": "QUESO DE CERDO - SACHET",
+        "category": "CERDO",
+        "line": "ENROLLADOS",
+        "content": "250g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F24",
+          "G24",
+          "H24"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 10.0,
+          "MAYORISTA": 11.5,
+          "MINORISTA": 12.5,
+          "PUBLICO": 12.5
+        }
+      },
+      "productName": "QUESO DE CERDO",
+      "category": "CERDO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 250 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 250 g",
+        "unitName": "Sachet 250 g",
+        "abbreviation": "sch250g",
+        "decimalScale": 0,
+        "conversionFactor": 0.25,
+        "weightKg": 0.25
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 10.0,
+        "MAYORISTA": 11.5,
+        "MINORISTA": 12.5,
+        "PUBLICO": 12.5
+      }
+    },
+    {
+      "sourceId": "CERDO:25",
+      "sheet": "CERDO",
+      "row": 25,
+      "original": {
+        "name": "QUESO DE CERDO - 400 GRS",
+        "category": "CERDO",
+        "line": "ENROLLADOS",
+        "content": "400g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F25",
+          "G25",
+          "H25"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 16.0,
+          "MAYORISTA": 17.5,
+          "MINORISTA": 18.5,
+          "PUBLICO": 18.5
+        }
+      },
+      "productName": "QUESO DE CERDO",
+      "category": "CERDO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 400 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 400 g",
+        "unitName": "Sachet 400 g",
+        "abbreviation": "sch400g",
+        "decimalScale": 0,
+        "conversionFactor": 0.4,
+        "weightKg": 0.4
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 16.0,
+        "MAYORISTA": 17.5,
+        "MINORISTA": 18.5,
+        "PUBLICO": 18.5
+      }
+    },
+    {
+      "sourceId": "CERDO:26",
+      "sheet": "CERDO",
+      "row": 26,
+      "original": {
+        "name": "QUESO DE CERDO - 500 GRS",
+        "category": "CERDO",
+        "line": "ENROLLADOS",
+        "content": "500g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F26",
+          "G26",
+          "H26"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 20.0,
+          "MAYORISTA": 21.5,
+          "MINORISTA": 22.5,
+          "PUBLICO": 22.5
+        }
+      },
+      "productName": "QUESO DE CERDO",
+      "category": "CERDO",
+      "line": "ENROLLADOS",
+      "description": "Sachet de 500 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 500 g",
+        "unitName": "Sachet 500 g",
+        "abbreviation": "sch500g",
+        "decimalScale": 0,
+        "conversionFactor": 0.5,
+        "weightKg": 0.5
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 20.0,
+        "MAYORISTA": 21.5,
+        "MINORISTA": 22.5,
+        "PUBLICO": 22.5
+      }
+    },
+    {
+      "sourceId": "CERDO:27",
+      "sheet": "CERDO",
+      "row": 27,
+      "original": {
+        "name": "TOCINO AHUMADO EN TROZOS",
+        "category": "CERDO",
+        "line": "CURADOS",
+        "content": "100g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F27",
+          "G27",
+          "H27"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 11.0,
+          "MAYORISTA": 12.5,
+          "MINORISTA": 13.5,
+          "PUBLICO": 13.5
+        }
+      },
+      "productName": "TOCINO AHUMADO EN TROZOS",
+      "category": "CERDO",
+      "line": "CURADOS",
+      "description": "Sachet de 100 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 100 g",
+        "unitName": "Sachet 100 g",
+        "abbreviation": "sch100g",
+        "decimalScale": 0,
+        "conversionFactor": 0.1,
+        "weightKg": 0.1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 11.0,
+        "MAYORISTA": 12.5,
+        "MINORISTA": 13.5,
+        "PUBLICO": 13.5
+      }
+    },
+    {
+      "sourceId": "CERDO:28",
+      "sheet": "CERDO",
+      "row": 28,
+      "original": {
+        "name": "TOCINO AHUMADO",
+        "category": "CERDO",
+        "line": "CURADOS",
+        "content": "100g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F28",
+          "G28",
+          "H28"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 12.0,
+          "MAYORISTA": 13.5,
+          "MINORISTA": 14.5,
+          "PUBLICO": 14.5
+        }
+      },
+      "productName": "TOCINO AHUMADO",
+      "category": "CERDO",
+      "line": "CURADOS",
+      "description": "Sachet de 100 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 100 g",
+        "unitName": "Sachet 100 g",
+        "abbreviation": "sch100g",
+        "decimalScale": 0,
+        "conversionFactor": 0.1,
+        "weightKg": 0.1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 12.0,
+        "MAYORISTA": 13.5,
+        "MINORISTA": 14.5,
+        "PUBLICO": 14.5
+      }
+    },
+    {
+      "sourceId": "CERDO:29",
+      "sheet": "CERDO",
+      "row": 29,
+      "original": {
+        "name": "SALAME",
+        "category": "CERDO",
+        "line": "CURADOS",
+        "content": "100g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F29",
+          "G29",
+          "H29"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 9.5,
+          "MAYORISTA": 11,
+          "MINORISTA": 12,
+          "PUBLICO": 12
+        }
+      },
+      "productName": "SALAME",
+      "category": "CERDO",
+      "line": "CURADOS",
+      "description": "Sachet de 100 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 100 g",
+        "unitName": "Sachet 100 g",
+        "abbreviation": "sch100g",
+        "decimalScale": 0,
+        "conversionFactor": 0.1,
+        "weightKg": 0.1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 9.5,
+        "MAYORISTA": 11,
+        "MINORISTA": 12,
+        "PUBLICO": 12
+      }
+    },
+    {
+      "sourceId": "CERDO:30",
+      "sheet": "CERDO",
+      "row": 30,
+      "original": {
+        "name": "PEPPERONI",
+        "category": "CERDO",
+        "line": "CURADOS",
+        "content": "100g",
+        "packaging": "SACHET",
+        "priceCells": [
+          "F30",
+          "G30",
+          "H30"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 9.5,
+          "MAYORISTA": 11,
+          "MINORISTA": 12,
+          "PUBLICO": 12
+        }
+      },
+      "productName": "PEPPERONI",
+      "category": "CERDO",
+      "line": "CURADOS",
+      "description": "Sachet de 100 g",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Sachet de 100 g",
+        "unitName": "Sachet 100 g",
+        "abbreviation": "sch100g",
+        "decimalScale": 0,
+        "conversionFactor": 0.1,
+        "weightKg": 0.1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 9.5,
+        "MAYORISTA": 11,
+        "MINORISTA": 12,
+        "PUBLICO": 12
+      }
+    },
+    {
+      "sourceId": "CERDO:31:5kg",
+      "sheet": "CERDO",
+      "row": 31,
+      "original": {
+        "name": "CHORIZO TIPO ARGENTINO DE CERDO",
+        "category": "CERDO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F31",
+          "G31",
+          "H31"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 40.0,
+          "MAYORISTA": 41.5,
+          "MINORISTA": 42.5,
+          "PUBLICO": 42.5
+        }
+      },
+      "productName": "CHORIZO TIPO ARGENTINO DE CERDO",
+      "category": "CERDO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 200.0,
+        "MAYORISTA": 207.5,
+        "MINORISTA": 212.5,
+        "PUBLICO": 212.5
+      }
+    },
+    {
+      "sourceId": "CERDO:31:10kg",
+      "sheet": "CERDO",
+      "row": 31,
+      "original": {
+        "name": "CHORIZO TIPO ARGENTINO DE CERDO",
+        "category": "CERDO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F31",
+          "G31",
+          "H31"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 40.0,
+          "MAYORISTA": 41.5,
+          "MINORISTA": 42.5,
+          "PUBLICO": 42.5
+        }
+      },
+      "productName": "CHORIZO TIPO ARGENTINO DE CERDO",
+      "category": "CERDO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 400.0,
+        "MAYORISTA": 415.0,
+        "MINORISTA": 425.0,
+        "PUBLICO": 425.0
+      }
+    },
+    {
+      "sourceId": "CERDO:32:5kg",
+      "sheet": "CERDO",
+      "row": 32,
+      "original": {
+        "name": "CHORIZO PARRILLERO AHUMADO DE CERDO",
+        "category": "CERDO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F32",
+          "G32",
+          "H32"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 42.0,
+          "MAYORISTA": 43.5,
+          "MINORISTA": 44.5,
+          "PUBLICO": 44.5
+        }
+      },
+      "productName": "CHORIZO PARRILLERO AHUMADO DE CERDO",
+      "category": "CERDO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 210.0,
+        "MAYORISTA": 217.5,
+        "MINORISTA": 222.5,
+        "PUBLICO": 222.5
+      }
+    },
+    {
+      "sourceId": "CERDO:32:10kg",
+      "sheet": "CERDO",
+      "row": 32,
+      "original": {
+        "name": "CHORIZO PARRILLERO AHUMADO DE CERDO",
+        "category": "CERDO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F32",
+          "G32",
+          "H32"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 42.0,
+          "MAYORISTA": 43.5,
+          "MINORISTA": 44.5,
+          "PUBLICO": 44.5
+        }
+      },
+      "productName": "CHORIZO PARRILLERO AHUMADO DE CERDO",
+      "category": "CERDO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 420.0,
+        "MAYORISTA": 435.0,
+        "MINORISTA": 445.0,
+        "PUBLICO": 445.0
+      }
+    },
+    {
+      "sourceId": "CERDO:33:5kg",
+      "sheet": "CERDO",
+      "row": 33,
+      "original": {
+        "name": "CHORIZO CHUQUISAQUEÑO DE CERDO",
+        "category": "CERDO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F33",
+          "G33",
+          "H33"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 47.0,
+          "MAYORISTA": 48.5,
+          "MINORISTA": 49.5,
+          "PUBLICO": 49.5
+        }
+      },
+      "productName": "CHORIZO CHUQUISAQUEÑO DE CERDO",
+      "category": "CERDO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 235.0,
+        "MAYORISTA": 242.5,
+        "MINORISTA": 247.5,
+        "PUBLICO": 247.5
+      }
+    },
+    {
+      "sourceId": "CERDO:33:10kg",
+      "sheet": "CERDO",
+      "row": 33,
+      "original": {
+        "name": "CHORIZO CHUQUISAQUEÑO DE CERDO",
+        "category": "CERDO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F33",
+          "G33",
+          "H33"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 47.0,
+          "MAYORISTA": 48.5,
+          "MINORISTA": 49.5,
+          "PUBLICO": 49.5
+        }
+      },
+      "productName": "CHORIZO CHUQUISAQUEÑO DE CERDO",
+      "category": "CERDO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 470.0,
+        "MAYORISTA": 485.0,
+        "MINORISTA": 495.0,
+        "PUBLICO": 495.0
+      }
+    },
+    {
+      "sourceId": "CERDO:34:5kg",
+      "sheet": "CERDO",
+      "row": 34,
+      "original": {
+        "name": "SALCHICHA PORTACHUELEÑA - GRANEL",
+        "category": "CERDO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F34",
+          "G34",
+          "H34"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 46.0,
+          "MAYORISTA": 47.5,
+          "MINORISTA": 48.5,
+          "PUBLICO": 48.5
+        }
+      },
+      "productName": "SALCHICHA PORTACHUELEÑA - GRANEL",
+      "category": "CERDO",
+      "line": "GRANELES",
+      "description": "Bolsa de 5 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 5 kg",
+        "unitName": "Bolsa 5 kg",
+        "abbreviation": "bol5kg",
+        "decimalScale": 0,
+        "conversionFactor": 5,
+        "weightKg": 5
+      },
+      "priceMultiplier": 5,
+      "prices": {
+        "DISTRIBUIDOR": 230.0,
+        "MAYORISTA": 237.5,
+        "MINORISTA": 242.5,
+        "PUBLICO": 242.5
+      }
+    },
+    {
+      "sourceId": "CERDO:34:10kg",
+      "sheet": "CERDO",
+      "row": 34,
+      "original": {
+        "name": "SALCHICHA PORTACHUELEÑA - GRANEL",
+        "category": "CERDO",
+        "line": "GRANELES",
+        "content": "5kg y 10kg",
+        "packaging": "BOLSA",
+        "priceCells": [
+          "F34",
+          "G34",
+          "H34"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 46.0,
+          "MAYORISTA": 47.5,
+          "MINORISTA": 48.5,
+          "PUBLICO": 48.5
+        }
+      },
+      "productName": "SALCHICHA PORTACHUELEÑA - GRANEL",
+      "category": "CERDO",
+      "line": "GRANELES",
+      "description": "Bolsa de 10 kg",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Bolsa de 10 kg",
+        "unitName": "Bolsa 10 kg",
+        "abbreviation": "bol10kg",
+        "decimalScale": 0,
+        "conversionFactor": 10,
+        "weightKg": 10
+      },
+      "priceMultiplier": 10,
+      "prices": {
+        "DISTRIBUIDOR": 460.0,
+        "MAYORISTA": 475.0,
+        "MINORISTA": 485.0,
+        "PUBLICO": 485.0
+      }
+    },
+    {
+      "sourceId": "CERDO:35",
+      "sheet": "CERDO",
+      "row": 35,
+      "original": {
+        "name": "MORTADELA CLÁSICA DE CERDO",
+        "category": "CERDO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "F35",
+          "G35",
+          "H35"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 31.0,
+          "MAYORISTA": 32.5,
+          "MINORISTA": 33.5,
+          "PUBLICO": 33.5
+        }
+      },
+      "productName": "MORTADELA CLÁSICA DE CERDO",
+      "category": "CERDO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 31.0,
+        "MAYORISTA": 32.5,
+        "MINORISTA": 33.5,
+        "PUBLICO": 33.5
+      }
+    },
+    {
+      "sourceId": "CERDO:36",
+      "sheet": "CERDO",
+      "row": 36,
+      "original": {
+        "name": "MORTADELA JAMONADA DE CERDO",
+        "category": "CERDO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "F36",
+          "G36",
+          "H36"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 32.0,
+          "MAYORISTA": 33.5,
+          "MINORISTA": 34.5,
+          "PUBLICO": 34.5
+        }
+      },
+      "productName": "MORTADELA JAMONADA DE CERDO",
+      "category": "CERDO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 32.0,
+        "MAYORISTA": 33.5,
+        "MINORISTA": 34.5,
+        "PUBLICO": 34.5
+      }
+    },
+    {
+      "sourceId": "CERDO:37",
+      "sheet": "CERDO",
+      "row": 37,
+      "original": {
+        "name": "JAMÓN DE CERDO",
+        "category": "CERDO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "F37",
+          "G37",
+          "H37"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 38.0,
+          "MAYORISTA": 39.5,
+          "MINORISTA": 40.5,
+          "PUBLICO": 40.5
+        }
+      },
+      "productName": "JAMÓN DE CERDO",
+      "category": "CERDO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 38.0,
+        "MAYORISTA": 39.5,
+        "MINORISTA": 40.5,
+        "PUBLICO": 40.5
+      }
+    },
+    {
+      "sourceId": "CERDO:38",
+      "sheet": "CERDO",
+      "row": 38,
+      "original": {
+        "name": "ENROLLADO DE CERDO",
+        "category": "CERDO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "F38",
+          "G38",
+          "H38"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 38.0,
+          "MAYORISTA": 39.5,
+          "MINORISTA": 40.5,
+          "PUBLICO": 40.5
+        }
+      },
+      "productName": "ENROLLADO DE CERDO",
+      "category": "CERDO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 38.0,
+        "MAYORISTA": 39.5,
+        "MINORISTA": 40.5,
+        "PUBLICO": 40.5
+      }
+    },
+    {
+      "sourceId": "CERDO:39",
+      "sheet": "CERDO",
+      "row": 39,
+      "original": {
+        "name": "QUESO DE CERDO",
+        "category": "CERDO",
+        "line": "BARRAS",
+        "content": "4kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "F39",
+          "G39",
+          "H39"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 30.0,
+          "MAYORISTA": 31.5,
+          "MINORISTA": 32.5,
+          "PUBLICO": 32.5
+        }
+      },
+      "productName": "QUESO DE CERDO",
+      "category": "CERDO",
+      "line": "BARRAS",
+      "description": "Barra de 4kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 4kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 30.0,
+        "MAYORISTA": 31.5,
+        "MINORISTA": 32.5,
+        "PUBLICO": 32.5
+      }
+    },
+    {
+      "sourceId": "CERDO:40",
+      "sheet": "CERDO",
+      "row": 40,
+      "original": {
+        "name": "SALAME",
+        "category": "CERDO",
+        "line": "BARRAS",
+        "content": "0,9kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "F40",
+          "G40",
+          "H40"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 60.0,
+          "MAYORISTA": 61.5,
+          "MINORISTA": 62.5,
+          "PUBLICO": 62.5
+        }
+      },
+      "productName": "SALAME",
+      "category": "CERDO",
+      "line": "BARRAS",
+      "description": "Barra de 0,9kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 0,9kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 60.0,
+        "MAYORISTA": 61.5,
+        "MINORISTA": 62.5,
+        "PUBLICO": 62.5
+      }
+    },
+    {
+      "sourceId": "CERDO:41",
+      "sheet": "CERDO",
+      "row": 41,
+      "original": {
+        "name": "PEPPERONI",
+        "category": "CERDO",
+        "line": "BARRAS",
+        "content": "0,9kg aprox.",
+        "packaging": "BARRA",
+        "priceCells": [
+          "F41",
+          "G41",
+          "H41"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 60.0,
+          "MAYORISTA": 61.5,
+          "MINORISTA": 62.5,
+          "PUBLICO": 62.5
+        }
+      },
+      "productName": "PEPPERONI",
+      "category": "CERDO",
+      "line": "BARRAS",
+      "description": "Barra de 0,9kg aprox. (venta por kg)",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Barra de 0,9kg aprox. (venta por kg)",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 60.0,
+        "MAYORISTA": 61.5,
+        "MINORISTA": 62.5,
+        "PUBLICO": 62.5
+      }
+    },
+    {
+      "sourceId": "CERDO:42",
+      "sheet": "CERDO",
+      "row": 42,
+      "original": {
+        "name": "REMANENTE - SALCHICHA ROJA DE CERDO",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F42",
+          "G42",
+          "H42"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.0,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - SALCHICHA ROJA DE CERDO",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.0,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "CERDO:43",
+      "sheet": "CERDO",
+      "row": 43,
+      "original": {
+        "name": "REMANENTE - MORTADELA CLÁSICA CERDO",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F43",
+          "G43",
+          "H43"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.0,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - MORTADELA CLÁSICA CERDO",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.0,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "CERDO:44",
+      "sheet": "CERDO",
+      "row": 44,
+      "original": {
+        "name": "REMANENTE - MORTADELA JAMONADA CERDO",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F44",
+          "G44",
+          "H44"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 18.0,
+          "MAYORISTA": 18.0,
+          "MINORISTA": 19,
+          "PUBLICO": 19
+        }
+      },
+      "productName": "REMANENTE - MORTADELA JAMONADA CERDO",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 18.0,
+        "MAYORISTA": 18.0,
+        "MINORISTA": 19,
+        "PUBLICO": 19
+      }
+    },
+    {
+      "sourceId": "CERDO:45",
+      "sheet": "CERDO",
+      "row": 45,
+      "original": {
+        "name": "REMANENTE - CHORIZO AHUMADO DE CERDO",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F45",
+          "G45",
+          "H45"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 29.0,
+          "MAYORISTA": 29.0,
+          "MINORISTA": 30,
+          "PUBLICO": 30
+        }
+      },
+      "productName": "REMANENTE - CHORIZO AHUMADO DE CERDO",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 29.0,
+        "MAYORISTA": 29.0,
+        "MINORISTA": 30,
+        "PUBLICO": 30
+      }
+    },
+    {
+      "sourceId": "CERDO:46",
+      "sheet": "CERDO",
+      "row": 46,
+      "original": {
+        "name": "REMANENTE - JAMÓN DE CERDO",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F46",
+          "G46",
+          "H46"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.0,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - JAMÓN DE CERDO",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.0,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "CERDO:47",
+      "sheet": "CERDO",
+      "row": 47,
+      "original": {
+        "name": "REMANENTE - ENROLLADO DE CERDO",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F47",
+          "G47",
+          "H47"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.0,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - ENROLLADO DE CERDO",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.0,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "CERDO:48",
+      "sheet": "CERDO",
+      "row": 48,
+      "original": {
+        "name": "REMANENTE - QUESO DE CERDO",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F48",
+          "G48",
+          "H48"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 17.0,
+          "MAYORISTA": 17.0,
+          "MINORISTA": 18,
+          "PUBLICO": 18
+        }
+      },
+      "productName": "REMANENTE - QUESO DE CERDO",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 17.0,
+        "MAYORISTA": 17.0,
+        "MINORISTA": 18,
+        "PUBLICO": 18
+      }
+    },
+    {
+      "sourceId": "CERDO:49",
+      "sheet": "CERDO",
+      "row": 49,
+      "original": {
+        "name": "REMANENTE - PEPPERONI",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F49",
+          "G49",
+          "H49"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.0,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - PEPPERONI",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.0,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "CERDO:50",
+      "sheet": "CERDO",
+      "row": 50,
+      "original": {
+        "name": "REMANENTE - SALAME",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F50",
+          "G50",
+          "H50"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 22.0,
+          "MAYORISTA": 22.0,
+          "MINORISTA": 23,
+          "PUBLICO": 23
+        }
+      },
+      "productName": "REMANENTE - SALAME",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 22.0,
+        "MAYORISTA": 22.0,
+        "MINORISTA": 23,
+        "PUBLICO": 23
+      }
+    },
+    {
+      "sourceId": "CERDO:51",
+      "sheet": "CERDO",
+      "row": 51,
+      "original": {
+        "name": "REMANENTE - SALCHICHA PORTACHUELEÑA",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F51",
+          "G51",
+          "H51"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 40.0,
+          "MAYORISTA": 40.0,
+          "MINORISTA": 41,
+          "PUBLICO": 41
+        }
+      },
+      "productName": "REMANENTE - SALCHICHA PORTACHUELEÑA",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 40.0,
+        "MAYORISTA": 40.0,
+        "MINORISTA": 41,
+        "PUBLICO": 41
+      }
+    },
+    {
+      "sourceId": "CERDO:52",
+      "sheet": "CERDO",
+      "row": 52,
+      "original": {
+        "name": "REMANENTE - TOCINO AHUMADO",
+        "category": "CERDO",
+        "line": "REMANENTE",
+        "content": "KILOS",
+        "packaging": "AL DETALLE",
+        "priceCells": [
+          "F52",
+          "G52",
+          "H52"
+        ],
+        "prices": {
+          "DISTRIBUIDOR": 27.0,
+          "MAYORISTA": 27.0,
+          "MINORISTA": 28,
+          "PUBLICO": 28
+        }
+      },
+      "productName": "REMANENTE - TOCINO AHUMADO",
+      "category": "CERDO",
+      "line": "REMANENTES",
+      "description": "Kilogramo al detalle",
+      "state": "LISTO",
+      "reason": null,
+      "presentation": {
+        "description": "Kilogramo al detalle",
+        "unitName": "Kilogramo",
+        "abbreviation": "kg",
+        "decimalScale": 3,
+        "conversionFactor": 1,
+        "weightKg": 1
+      },
+      "priceMultiplier": 1,
+      "prices": {
+        "DISTRIBUIDOR": 27.0,
+        "MAYORISTA": 27.0,
+        "MINORISTA": 28,
+        "PUBLICO": 28
+      }
+    }
+  ]
+}
