@@ -104,7 +104,7 @@
       <span>{{
         data.areaNames.length ? data.areaNames.join(", ") : "Todas las áreas"
       }}</span>
-      <small>Formatos: PDF carta horizontal y Excel</small>
+      <small>Formatos: PDF carta vertical y Excel</small>
     </div>
     <div class="report-metrics">
       <article>
@@ -193,100 +193,6 @@
   }
 
   @if (reportType() === "ORDER" && orderReport(); as data) {
-    <div class="report-context">
-      <strong>OP-{{ data.order.code }}</strong>
-      <span
-        >Entrega {{ shortDate(data.order.deliveryDate) }} ·
-        {{ statusLabel(data.order.status) }}</span
-      >
-      <small
-        >Solicitada = cantidad planificada en la orden, incluido el ajuste por
-        batch/capacidad.</small
-      >
-    </div>
-    <div class="report-metrics">
-      <article>
-        <span>Áreas involucradas</span
-        ><strong>{{ data.metrics.areaCount }}</strong>
-      </article>
-      <article>
-        <span>Productos solicitados</span
-        ><strong>{{ data.metrics.productCount }}</strong>
-      </article>
-      <article>
-        <span>Productos completados</span
-        ><strong>{{ data.metrics.completedCount }}</strong>
-      </article>
-      <article class="unit-totals">
-        <span>Solicitada / preparada por unidad</span>
-        <div>
-          @for (total of data.metrics.quantityByUnit; track total.unit) {
-            <b
-              >{{ number(total.requested) }} / {{ number(total.prepared) }}
-              {{ total.unit }}</b
-            >
-          } @empty {
-            <em>Sin productos</em>
-          }
-        </div>
-      </article>
-    </div>
-    <div class="report-table order-table">
-      <table>
-        <thead>
-          <tr>
-            <th>Código</th>
-            <th>Producto / presentación</th>
-            <th>Categoría</th>
-            <th>Cantidad solicitada</th>
-            <th>Cantidad preparada</th>
-            <th>Unidad</th>
-            <th>Estado</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (group of data.groups; track group.areaId || group.areaName) {
-            <tr class="area-row">
-              <td colspan="7">Área: {{ group.areaName }}</td>
-            </tr>
-            @for (
-              row of group.rows;
-              track row.productCode + "-" + row.presentationDescription
-            ) {
-              <tr>
-                <td>
-                  <strong>{{ row.productCode }}</strong>
-                </td>
-                <td>
-                  <div class="stack">
-                    <strong>{{ row.productName }}</strong
-                    ><small>{{
-                      row.presentationDescription || "Sin presentación"
-                    }}</small>
-                  </div>
-                </td>
-                <td>{{ row.categoryName || "Sin categoría" }}</td>
-                <td class="quantity">{{ number(row.requestedQuantity) }}</td>
-                <td class="quantity prepared">
-                  {{ number(row.preparedQuantity) }}
-                </td>
-                <td>{{ row.unitAbbreviation }}</td>
-                <td>{{ stageLabel(row.stage) }}</td>
-              </tr>
-            }
-          } @empty {
-            <tr>
-              <td colspan="7">
-                <div class="empty">
-                  <i class="pi pi-info-circle"></i
-                  ><strong>Orden sin productos</strong
-                  ><span>No existen productos autorizados para mostrar.</span>
-                </div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <app-production-order-report-view [report]="data" />
   }
 </section>

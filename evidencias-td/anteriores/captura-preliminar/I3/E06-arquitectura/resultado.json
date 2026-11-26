@@ -1,0 +1,50 @@
+{
+  "folder": "I3/E06-arquitectura",
+  "evidence": "I3-E06",
+  "label": "Arquitectura y composición de Producción",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test",
+      "--",
+      "production-architecture.spec.ts",
+      "production-composition.spec.ts",
+      "--reporter=verbose",
+      "--reporter=json",
+      "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I3/E06-arquitectura/vitest.json"
+    ]
+  ],
+  "kind": "unit",
+  "files": [
+    "backend/src/modulos/produccion/production-architecture.spec.ts",
+    "backend/src/modulos/produccion/production-composition.spec.ts"
+  ],
+  "historical": 19,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:09:51-04:00",
+  "finished": "2026-11-22T17:09:53-04:00",
+  "duration_seconds": 1.41,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "production-architecture.spec.ts",
+        "production-composition.spec.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I3/E06-arquitectura/vitest.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.367
+    }
+  ],
+  "exit_code": 0
+}

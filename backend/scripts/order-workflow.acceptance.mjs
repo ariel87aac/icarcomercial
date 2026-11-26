@@ -86,6 +86,14 @@ try {
     return link.url.split('/').at(-1);
   };
   const publicState=async(token)=>(await expectStatus(`/api/public/tracking/${token}`,{},200,'seguimiento público')).payload;
+  // Habilita únicamente el encolado del fixture; el trabajador permanece desactivado.
+  const channel = await api('/api/notification-channel', {
+    apiUrl: 'https://127.0.0.1:9/messages', token: `fixture-local-${suffix}`,
+    enabledNumber: '59170000000', licenseReference: 'ACEPTACION-SIN-PROVEEDOR',
+    timeoutMs: 1000, maxRetries: 0, retryDelaySeconds: 60, active: true,
+  });
+  assert.equal(channel.active, true);
+  assert.equal(channel.apiUrl, 'https://127.0.0.1:9/messages');
   for(const event of ['PEDIDO_RECIBIDO','PEDIDO_CONFIRMADO','SALIDA_RUTA','ENTREGADO'])await api('/api/notification-event-settings',{event,enabled:true});
   for(const event of ['EN_PREPARACION','DISPONIBLE_PARA_PREPARAR','PREPARADO','ASIGNADO','ENTREGA_PARCIAL'])await api('/api/notification-event-settings',{event,enabled:false});
   await api('/api/notification-event-settings',{event:'PEDIDO_BORRADOR',enabled:true});
@@ -127,7 +135,16 @@ try {
   }
   assert.equal(Number((await api(`/api/inventario/existencias?productId=${product.id}`)).data[0].physicalQuantity),50);passed('WF-06','Preparado ocurre al traspasar a Distribución sin descontar stock');
   const vehicle=await api('/api/vehicles',{plate:`WF-${suffix}`,description:marker,capacityKg:1000});
-  let route=await api('/api/distribution-routes',{date:deliveryDate,zoneId:zone.id,vehicleId:vehicle.id,responsibleIds:[driver.id],principalResponsibleId:driver.id,preparationIds:preparations.map(x=>x.id),observation:marker});
+  let vehicleDispatch = await api('/api/vehicle-dispatches', { vehicleId: vehicle.id, responsibleId: driver.id, zoneIds: [zone.id] });
+  assert.equal(vehicleDispatch.status, 'PENDIENTE');
+  vehicleDispatch = await api(`/api/vehicle-dispatches/${vehicleDispatch.id}/handover`, { initialOdometer: 1000 });
+  assert.equal(vehicleDispatch.status, 'ACTIVO');
+  assert.equal(Number(vehicleDispatch.initialOdometer), 1000);
+  let route=await api('/api/distribution-routes',{date:deliveryDate,zoneId:zone.id,vehicleDispatchId:vehicleDispatch.id,preparationIds:preparations.map(x=>x.id),observation:marker});
+  assert.equal(route.vehicleDispatchId, vehicleDispatch.id);
+  assert.equal(route.vehicleId, vehicle.id);
+  assert.deepEqual(route.responsibles.map(item => item.userId), [driver.id]);
+  assert.equal(route.responsibles[0].isPrincipal, true);
   for(const order of orders)assert.equal(await stage(order.id),'ASIGNADO');
   assert.equal(Number((await db.query(`SELECT count(*) FROM notificaciones WHERE pedido_id=ANY($1::uuid[]) AND evento='SALIDA_RUTA'`,[orders.map(x=>x.id)])).rows[0].count),0);passed('WF-07','asignar no anuncia que el vehículo salió');
   route=await api(`/api/distribution-routes/${route.id}/plan`,{});route=await api(`/api/distribution-routes/${route.id}/departure`,{});
@@ -199,11 +216,15 @@ try {
   await api('/api/tracking-events',{orderId:younger.id,sourceEvent:`test.prepared:${suffix}`});
   assert.equal(Number((await db.query("SELECT count(*) FROM notificaciones WHERE pedido_id=$1 AND evento='PREPARADO'",[younger.id])).rows[0].count),1);
   passed('WF-21','el check de Preparado habilita su mensaje específico al traspasar a Distribución');
-  await api('/api/distribution-routes',{date:isoDate(16),zoneId:zone.id,vehicleId:vehicle.id,responsibleIds:[driver.id],principalResponsibleId:driver.id,preparationIds:[newPreparation.id],observation:marker});
+  const nextRoute = await api('/api/distribution-routes',{date:isoDate(16),zoneId:zone.id,vehicleDispatchId:vehicleDispatch.id,preparationIds:[newPreparation.id],observation:marker});
+  assert.equal(nextRoute.vehicleDispatchId, vehicleDispatch.id);
+  assert.equal(nextRoute.vehicleId, vehicle.id);
+  assert.deepEqual(nextRoute.responsibles.map(item => item.userId), [driver.id]);
   await api('/api/notification-event-settings',{event:'ASIGNADO',enabled:true});
   await api('/api/tracking-events',{orderId:younger.id,sourceEvent:`test.assigned.nonretro:${suffix}`});
   assert.equal(await stage(younger.id),'ASIGNADO');
   assert.equal(Number((await db.query("SELECT count(*) FROM notificaciones WHERE pedido_id=$1 AND evento='ASIGNADO'",[younger.id])).rows[0].count),0);
   passed('WF-22','Asignado conserva estado e historial sin mensaje si estaba desmarcado al asignar');
+  assert.equal(Number((await db.query('SELECT count(*) FROM notificaciones_intentos')).rows[0].count), 0, 'ningún intento de envío real en toda la base descartable');
   console.log(`${results.length} comprobaciones del flujo unificado aprobadas.`);
 } finally { await db.end(); }

@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { NotificationDeliveryService } from './notification-delivery.service';
+import { OrderMessageOutboxService } from './order-message-outbox.service';
+import { OrderMessagePublisherService } from './order-message-publisher.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Customer } from '../clientes/entidades/customer.entity';
 import { DistributionRoute } from '../distribucion/entidades/distribution-route.entity';
@@ -22,6 +25,7 @@ import { NotificationService } from './notification.service';
 import { NotificationWorkerService } from './notification-worker.service';
 import { TrackingController } from './tracking.controller';
 import { TrackingService } from './tracking.service';
+import { OrderChangeRequestsService } from './order-change-requests.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([
@@ -43,7 +47,7 @@ import { TrackingService } from './tracking.service';
     Zone,
   ])],
   controllers: [TrackingController],
-  providers: [TrackingService, NotificationService, LimiteApiAdapter, ChannelTokenCipherService, NotificationWorkerService],
-  exports: [TrackingService, NotificationService],
+  providers: [OrderChangeRequestsService, NotificationDeliveryService, OrderMessageOutboxService, OrderMessagePublisherService, TrackingService, NotificationService, LimiteApiAdapter, ChannelTokenCipherService, NotificationWorkerService],
+  exports: [TrackingService, NotificationService, OrderMessageOutboxService, OrderMessagePublisherService],
 })
 export class TrackingModule {}

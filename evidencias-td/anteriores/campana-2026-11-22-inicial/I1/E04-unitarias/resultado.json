@@ -1,0 +1,73 @@
+{
+  "folder": "I1/E04-unitarias",
+  "evidence": "I1-E04",
+  "label": "Seguridad, clientes, zonas y administrador",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test",
+      "--",
+      "src/modulos/seguridad",
+      "src/modulos/clientes",
+      "src/modulos/zonas-reparto",
+      "--reporter=verbose",
+      "--reporter=json",
+      "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E04-unitarias/vitest.json"
+    ],
+    [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "backend/scripts/recover-admin.test.mjs",
+      "backend/scripts/bootstrap-production-admin.test.mjs"
+    ]
+  ],
+  "kind": "unit",
+  "files": [
+    "backend/src/modulos/seguridad",
+    "backend/src/modulos/clientes",
+    "backend/src/modulos/zonas-reparto",
+    "backend/scripts/recover-admin.test.mjs",
+    "backend/scripts/bootstrap-production-admin.test.mjs"
+  ],
+  "historical": null,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:10:37-04:00",
+  "finished": "2026-11-22T17:10:39-04:00",
+  "duration_seconds": 1.966,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/seguridad",
+        "src/modulos/clientes",
+        "src/modulos/zonas-reparto",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E04-unitarias/vitest.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.753
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "backend/scripts/recover-admin.test.mjs",
+        "backend/scripts/bootstrap-production-admin.test.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.188
+    }
+  ],
+  "exit_code": 0
+}

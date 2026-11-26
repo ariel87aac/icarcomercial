@@ -10,9 +10,8 @@ import {
 import { ChannelSetting } from './entidades/channel-setting.entity';
 import { EstimationSetting } from './entidades/estimation-setting.entity';
 import { NotificationTemplate } from './entidades/notification-template.entity';
-import { Notification } from './entidades/notification.entity';
-import { NotificationEvent, NotificationStatus } from './entidades/tracking.enums';
-import { In } from 'typeorm';
+import { NotificationEvent } from './entidades/tracking.enums';
+import { omitPendingNotifications } from './notification-omission';
 import { NotificationServiceParte02 } from './notification.02-testChannel';
 
 export const AUTHORIZED_TEMPLATE_VARIABLES = [
@@ -160,7 +159,7 @@ export abstract class NotificationServiceParte01 extends NotificationServicePart
       const previous = await this.latestChannelWithCredential();
       const receivedToken = dto.token?.trim() || null;
       if (!receivedToken && !previous?.encryptedToken) {
-        throw new BadRequestException('Debe ingresar el token de LimiteAPI para configurar el canal');
+        throw new BadRequestException('Debe ingresar el token de la API de Mensajes para configurar el canal');
       }
       const encryptedToken = receivedToken ? this.channelTokenCipher.encrypt(receivedToken) : previous!.encryptedToken;
       const tokenLast3 = receivedToken ? receivedToken.slice(-3) : previous!.tokenLast3;
@@ -180,6 +179,7 @@ export abstract class NotificationServiceParte01 extends NotificationServicePart
           active: dto.active,
           updatedById: actor.id,
         }));
+        if (!dto.active) await omitPendingNotifications(manager);
         return channel.id;
       });
       await this.audit.record({ userId: actor.id, module: 'notifications', action: 'CONFIGURAR_CANAL', entity: 'configuraciones_canal', entityId: id, result: 'EXITOSO', metadata: { provider: 'LIMITEAPI', apiUrl: dto.apiUrl, credentialChanged: Boolean(receivedToken), enabledNumber: dto.enabledNumber, licenseReference: dto.licenseReference ?? null, timeoutMs: dto.timeoutMs, maxRetries: dto.maxRetries, retryDelaySeconds: dto.retryDelaySeconds, active: dto.active } });
@@ -189,21 +189,13 @@ export abstract class NotificationServiceParte01 extends NotificationServicePart
 
   async setChannelActive(active: boolean, actor: AuthenticatedUser): Promise<ChannelSettingView> {
       const [current] = await this.channels.find({ order: { updatedAt: 'DESC' }, take: 1 });
-      if (!current) throw new BadRequestException('Primero configure el canal de WhatsApp');
+      if (!current) throw new BadRequestException('Primero configure la API de Mensajes');
       const omitted = await this.dataSource.transaction(async (manager) => {
         const repository = manager.getRepository(ChannelSetting);
         await repository.update({ active: true }, { active: false });
         await repository.update(current.id, { active, updatedById: actor.id });
         if (active) return 0;
-        const result = await manager.getRepository(Notification).update(
-          { status: In([NotificationStatus.PENDING, NotificationStatus.RETRY]) },
-          {
-            status: NotificationStatus.FAILED,
-            processedAt: new Date(),
-            lastError: 'Envío omitido porque el canal fue deshabilitado',
-          },
-        );
-        return result.affected ?? 0;
+        return omitPendingNotifications(manager);
       });
       await this.audit.record({
         userId: actor.id,
@@ -217,6 +209,15 @@ export abstract class NotificationServiceParte01 extends NotificationServicePart
       const saved = await this.channels.findOneOrFail({ where: { id: current.id }, relations: { updatedBy: true } });
       return this.toChannelView(saved);
     }
+
+  async summary(): Promise<{ total: number; pending: number; sent: number; failed: number; omitted: number }> {
+    const [result] = await this.dataSource.query(`SELECT count(*)::int AS total,
+      count(*) FILTER (WHERE estado IN ('PENDIENTE','REINTENTO','PROCESANDO'))::int AS pending,
+      count(*) FILTER (WHERE estado IN ('ENVIADO','ENTREGADO'))::int AS sent,
+      count(*) FILTER (WHERE estado='FALLIDO')::int AS failed,
+      count(*) FILTER (WHERE estado='OMITIDO')::int AS omitted FROM notificaciones`);
+    return result;
+  }
 
   async listChannelTestLogs(query: PaginationQueryDto) {
       const [items, total] = await this.channelTestLogs.findAndCount({

@@ -13,6 +13,8 @@ import { TextareaModule } from 'primeng/textarea';
 import { AuthService } from '../../../../../nucleo/autenticacion/auth.service';
 import { DistributionComponent } from '../../../../distribucion/presentacion/paginas/gestion/distribution.component';
 import { InventoryKardexComponent } from '../kardex/inventory-kardex.component';
+import { StockReportButtonComponent } from './stock-report-button.component';
+import { ReceiptReportsComponent } from './receipt-reports.component';
 import {
   CommercialCatalogProduct,
   InventoryMovement,
@@ -34,11 +36,14 @@ type StockFilterOptions = { categories: ProductCategory[]; productLines: Product
 @Component({
   selector: 'app-inventory',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, ButtonModule, DialogModule, InputNumberModule, InputTextModule, SelectModule, TableModule, TagModule, TextareaModule, DistributionComponent, InventoryKardexComponent],
+  imports: [ReactiveFormsModule, FormsModule, ButtonModule, DialogModule, InputNumberModule, InputTextModule, SelectModule, TableModule, TagModule, TextareaModule, DistributionComponent, InventoryKardexComponent, StockReportButtonComponent, ReceiptReportsComponent],
   template: `
     <div class="page-toolbar">
       <div><span class="eyebrow">Control y abastecimiento</span><h2>Almacén</h2><p>Consulta existencias, recibe Producción y administra solicitudes de stock.</p></div>
       <div class="toolbar-actions">
+        @if (view()==='stocks' && auth.can('inventory.read')) {
+          <app-stock-report-button [params]="stockParams()" />
+        }
         @if (auth.can('inventory.movements.create') && view()!=='stockRequests' && view()!=='receipts' && view()!=='preparations') { <p-button label="Registrar movimiento" icon="pi pi-plus" (onClick)="openMovement()" /> }
         @if (auth.can('inventory.stock_requests.manage') && view()==='stockRequests') { <p-button label="Nueva solicitud" icon="pi pi-plus" (onClick)="openStockRequestCreation()" /> }
       </div>
@@ -58,6 +63,7 @@ type StockFilterOptions = { categories: ProductCategory[]; productLines: Product
     @if (view()==='movements') { <app-inventory-kardex /> }
     @if (view()==='receipts') {
       <div class="section-heading"><div><span class="eyebrow">Ingresos pendientes</span><h3>Recepciones de Almacén</h3><p>Almacén verifica por separado las entregas de Producción y los retornos de Distribución antes de incorporarlos a existencias.</p></div><p-button label="Actualizar" icon="pi pi-refresh" [outlined]="true" (onClick)="loadAllReceipts()" /></div>
+      <app-receipt-reports />
       @if (auth.can('production.receipts.read')) {
         <section class="receipt-section"><div class="receipt-section__head"><div><span>Producción → Almacén</span><h4>Entregas de Producción</h4></div><p-tag [value]="receipts().length+' pendiente(s)'" severity="info" /></div><div class="table-card receipt-table"><p-table [value]="receipts()" [loading]="loading()" [scrollable]="true"><ng-template #header><tr><th>Área</th><th>Producto / presentación</th><th>Cantidad</th><th>Tipo</th><th>Entregado por</th><th>Acciones</th></tr></ng-template><ng-template #body let-delivery><tr><td><strong>{{ delivery.consolidatedDetail.productionArea?.name || 'Sin área' }}</strong></td><td><div class="stack"><strong>{{ delivery.consolidatedDetail.product.name }}</strong><small>{{ delivery.consolidatedDetail.presentation?.description || 'Sin presentación' }}</small></div></td><td><strong>{{ number(delivery.deliveredQuantity) }}</strong> {{ delivery.consolidatedDetail.presentation?.unit?.abbreviation }}</td><td><p-tag severity="info" [value]="delivery.finalDelivery ? 'Final' : 'Parcial'" /></td><td><div class="stack"><strong>{{ delivery.deliveredBy.name }}</strong><small>{{ formatDate(delivery.deliveredAt) }}</small></div></td><td>@if (auth.can('production.receipts.accept')) { <p-button label="Recibir" icon="pi pi-check" size="small" severity="success" (onClick)="openReceipt(delivery)" /> } @else { <span class="read-only">Sólo consulta</span> }</td></tr></ng-template><ng-template #emptymessage><tr><td colspan="6"><div class="empty compact"><i class="pi pi-check-circle"></i><strong>No hay entregas pendientes</strong><span>Las entregas enviadas desde Producción aparecerán aquí.</span></div></td></tr></ng-template></p-table></div></section>
       }
@@ -135,7 +141,14 @@ export class InventoryComponent implements OnInit {
   protected presentationOptions=()=>this.products().flatMap(p=>p.presentations.map(x=>({label:`${p.name} · ${x.description}`,value:x.id})));
   private loadStockFilters():void{this.http.get<StockFilterOptions>('/api/inventario/filtros-existencias').subscribe({next:options=>{this.stockCategories.set(options.categories);this.stockLines.set(options.productLines);this.negativeStockCount.set(options.negativeCount)},error:e=>this.fail(e)});}
   protected onStockSearchChange(value:string):void{this.search.set(value);if(this.stockSearchTimer)clearTimeout(this.stockSearchTimer);this.stockSearchTimer=setTimeout(()=>this.loadStocks(),250);}
-  protected loadStocks():void{const requestSequence=++this.stockLoadSequence;this.loading.set(true);let params=new HttpParams().set('limit',100).set('onlyWithStock','true');if(this.search().trim())params=params.set('q',this.search().trim());if(this.stockCategoryId())params=params.set('categoryId',this.stockCategoryId()!);if(this.stockLineId())params=params.set('productLineId',this.stockLineId()!);this.http.get<Paginated<Stock>>('/api/inventario/existencias',{params}).subscribe({next:r=>{if(requestSequence!==this.stockLoadSequence)return;this.stocks.set(r.data);this.loading.set(false)},error:e=>{if(requestSequence===this.stockLoadSequence)this.fail(e)}});}
+  protected loadStocks():void{const requestSequence=++this.stockLoadSequence;this.loading.set(true);const params=this.stockParams().set('limit',100);this.http.get<Paginated<Stock>>('/api/inventario/existencias',{params}).subscribe({next:r=>{if(requestSequence!==this.stockLoadSequence)return;this.stocks.set(r.data);this.loading.set(false)},error:e=>{if(requestSequence===this.stockLoadSequence)this.fail(e)}});}
+  protected stockParams(): HttpParams {
+    let params = new HttpParams().set('onlyWithStock', 'true');
+    if (this.search().trim()) params = params.set('q', this.search().trim());
+    if (this.stockCategoryId()) params = params.set('categoryId', this.stockCategoryId()!);
+    if (this.stockLineId()) params = params.set('productLineId', this.stockLineId()!);
+    return params;
+  }
   private loadMovements():void{this.http.get<Paginated<InventoryMovement>>('/api/inventario/movimientos',{params:new HttpParams().set('limit',100)}).subscribe({next:r=>this.movements.set(r.data),error:e=>this.fail(e)});}
   protected loadReceipts(showLoading=true):void{if(showLoading)this.loading.set(true);this.http.get<ProductionDelivery[]>('/api/production-deliveries').subscribe({next:data=>{this.receipts.set(data);if(showLoading)this.loading.set(false)},error:e=>{if(showLoading)this.fail(e)}});}
   protected loadAllReceipts():void{if(this.auth.can('production.receipts.read'))this.loadReceipts();if(this.auth.can('inventory.returns.read'))this.loadWarehouseReturns(!this.auth.can('production.receipts.read'));}

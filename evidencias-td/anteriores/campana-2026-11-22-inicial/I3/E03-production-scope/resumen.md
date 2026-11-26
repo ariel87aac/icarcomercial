@@ -1,0 +1,19 @@
+# I3-E03: production-scope
+
+- Estado de la suite: Aprobada.
+- Commit: `fbad7a810a238ced4a38badbf2dde9d29edb3213`.
+- Inicio: 2026-11-22T17:09:40-04:00 (America/La_Paz).
+- Fin: 2026-11-22T17:09:56-04:00.
+- Duración externa medida: 15.726 s.
+- Archivos: `backend/scripts/production-tracking-scope.acceptance.mjs`.
+- Resultado: Aprobada; el ejecutor no informa recuento de comprobaciones.
+- Código de salida: 0.
+- Omitidas: no informado por el ejecutor de aceptación.
+
+Comando exacto:
+
+```text
+npm --prefix backend run test:acceptance:isolated -- production-scope
+```
+
+La salida completa está en `salida.log`. `captura.txt` conserva el encabezado de procedencia y las últimas líneas del log. Los controles de esta suite no acreditan por sí solos todos los casos de la iteración.

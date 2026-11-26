@@ -1,0 +1,339 @@
+{
+  "suites": {
+    "I6-E02": {
+      "label": "Cálculos y documentos de ventas y cobranzas",
+      "exit_code": 0,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.992
+    },
+    "I6-E01": {
+      "label": "iteration-six",
+      "exit_code": 0,
+      "passed": 19,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 13.795
+    },
+    "I1-E02": {
+      "label": "Domicilios: pruebas unitarias específicas",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.801
+    },
+    "I1-E03": {
+      "label": "iteration-one",
+      "exit_code": 0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 20.904
+    },
+    "I1-E04": {
+      "label": "Seguridad, clientes, zonas y administrador",
+      "exit_code": 0,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.966
+    },
+    "I1-E01": {
+      "label": "admin-recovery",
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 16.646
+    },
+    "TR-REG": {
+      "label": "Regresión backend y cobertura V8",
+      "exit_code": 0,
+      "passed": 180,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 4.346
+    },
+    "TR-WF": {
+      "label": "workflow",
+      "exit_code": 1,
+      "passed": 6,
+      "failed": 1,
+      "skipped": null,
+      "duration_seconds": 16.069
+    },
+    "I4-E01": {
+      "label": "iteration-four",
+      "exit_code": 1,
+      "passed": 12,
+      "failed": 1,
+      "skipped": null,
+      "duration_seconds": 15.009
+    },
+    "I3-E03": {
+      "label": "production-scope",
+      "exit_code": 0,
+      "passed": null,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 15.726
+    },
+    "I3-E02": {
+      "label": "production-plant",
+      "exit_code": 0,
+      "passed": 12,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 15.679
+    },
+    "I3-E01": {
+      "label": "production",
+      "exit_code": 0,
+      "passed": 27,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 18.899
+    },
+    "I3-E06": {
+      "label": "Arquitectura y composición de Producción",
+      "exit_code": 0,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.411
+    },
+    "I3-E04": {
+      "label": "stock-requests",
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 13.035
+    },
+    "I2-E02": {
+      "label": "Pedidos, precios, validación e inventario",
+      "exit_code": 0,
+      "passed": 68,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.319
+    },
+    "I2-E01": {
+      "label": "orders",
+      "exit_code": 0,
+      "passed": 47,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 18.387
+    },
+    "I5-E01": {
+      "label": "iteration-five",
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "skipped": null,
+      "duration_seconds": 13.514
+    },
+    "I5-E02": {
+      "label": "Adaptador, cola y configuración de mensajería simulados",
+      "exit_code": 0,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.081
+    }
+  },
+  "casos": {
+    "Aprobado": 64,
+    "Diseñado": 61,
+    "Bloqueado": 12
+  },
+  "por_iteracion": {
+    "1": {
+      "Aprobado": 12
+    },
+    "2": {
+      "Aprobado": 19,
+      "Diseñado": 1
+    },
+    "3": {
+      "Diseñado": 2,
+      "Aprobado": 20
+    },
+    "4": {
+      "Aprobado": 8,
+      "Diseñado": 11,
+      "Bloqueado": 7
+    },
+    "5": {
+      "Aprobado": 3,
+      "Diseñado": 21,
+      "Bloqueado": 2
+    },
+    "6": {
+      "Bloqueado": 3,
+      "Diseñado": 26,
+      "Aprobado": 2
+    }
+  },
+  "cobertura": {
+    "1": {
+      "lines": {
+        "total": 581,
+        "covered": 86,
+        "skipped": 0,
+        "pct": 14.8
+      },
+      "branches": {
+        "total": 535,
+        "covered": 71,
+        "skipped": 0,
+        "pct": 13.27
+      },
+      "functions": {
+        "total": 158,
+        "covered": 18,
+        "skipped": 0,
+        "pct": 11.39
+      },
+      "statements": {
+        "total": 666,
+        "covered": 89,
+        "skipped": 0,
+        "pct": 13.36
+      }
+    },
+    "2": {
+      "lines": {
+        "total": 1169,
+        "covered": 336,
+        "skipped": 0,
+        "pct": 28.74
+      },
+      "branches": {
+        "total": 651,
+        "covered": 121,
+        "skipped": 0,
+        "pct": 18.58
+      },
+      "functions": {
+        "total": 360,
+        "covered": 100,
+        "skipped": 0,
+        "pct": 27.77
+      },
+      "statements": {
+        "total": 1338,
+        "covered": 353,
+        "skipped": 0,
+        "pct": 26.38
+      }
+    },
+    "3": {
+      "lines": {
+        "total": 1157,
+        "covered": 314,
+        "skipped": 0,
+        "pct": 27.13
+      },
+      "branches": {
+        "total": 685,
+        "covered": 167,
+        "skipped": 0,
+        "pct": 24.37
+      },
+      "functions": {
+        "total": 358,
+        "covered": 128,
+        "skipped": 0,
+        "pct": 35.75
+      },
+      "statements": {
+        "total": 1243,
+        "covered": 325,
+        "skipped": 0,
+        "pct": 26.14
+      }
+    },
+    "4": {
+      "lines": {
+        "total": 1206,
+        "covered": 258,
+        "skipped": 0,
+        "pct": 21.39
+      },
+      "branches": {
+        "total": 807,
+        "covered": 172,
+        "skipped": 0,
+        "pct": 21.31
+      },
+      "functions": {
+        "total": 304,
+        "covered": 74,
+        "skipped": 0,
+        "pct": 24.34
+      },
+      "statements": {
+        "total": 1484,
+        "covered": 288,
+        "skipped": 0,
+        "pct": 19.4
+      }
+    },
+    "5": {
+      "lines": {
+        "total": 561,
+        "covered": 159,
+        "skipped": 0,
+        "pct": 28.34
+      },
+      "branches": {
+        "total": 428,
+        "covered": 100,
+        "skipped": 0,
+        "pct": 23.36
+      },
+      "functions": {
+        "total": 135,
+        "covered": 37,
+        "skipped": 0,
+        "pct": 27.4
+      },
+      "statements": {
+        "total": 649,
+        "covered": 169,
+        "skipped": 0,
+        "pct": 26.04
+      }
+    },
+    "6": {
+      "lines": {
+        "total": 585,
+        "covered": 90,
+        "skipped": 0,
+        "pct": 15.38
+      },
+      "branches": {
+        "total": 390,
+        "covered": 66,
+        "skipped": 0,
+        "pct": 16.92
+      },
+      "functions": {
+        "total": 166,
+        "covered": 43,
+        "skipped": 0,
+        "pct": 25.9
+      },
+      "statements": {
+        "total": 715,
+        "covered": 95,
+        "skipped": 0,
+        "pct": 13.28
+      }
+    }
+  }
+}

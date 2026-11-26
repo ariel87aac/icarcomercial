@@ -1,0 +1,47 @@
+{
+  "folder": "I6/E02-unitarias",
+  "evidence": "I6-E02",
+  "label": "Cálculos y documentos de ventas y cobranzas",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test",
+      "--",
+      "src/modulos/ventas-cobranzas",
+      "--reporter=verbose",
+      "--reporter=json",
+      "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I6/E02-unitarias/vitest.json"
+    ]
+  ],
+  "kind": "unit",
+  "files": [
+    "backend/src/modulos/ventas-cobranzas"
+  ],
+  "historical": null,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:10:43-04:00",
+  "finished": "2026-11-22T17:10:45-04:00",
+  "duration_seconds": 0.992,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/ventas-cobranzas",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I6/E02-unitarias/vitest.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.966
+    }
+  ],
+  "exit_code": 0
+}

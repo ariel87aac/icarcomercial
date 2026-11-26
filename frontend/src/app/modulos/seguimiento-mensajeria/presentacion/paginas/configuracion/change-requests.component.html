@@ -1,0 +1,60 @@
+<section class="requests-panel" aria-labelledby="requests-title">
+  <div class="section-heading">
+    <div><span class="eyebrow">Atención al cliente</span><h3 id="requests-title">Solicitudes de cambio</h3><p>Revisa lo solicitado y registra la respuesta que verá el cliente en su seguimiento.</p></div>
+    <p-button label="Actualizar" icon="pi pi-refresh" [outlined]="true" [loading]="loading()" (onClick)="load()" />
+  </div>
+  <div class="request-metrics" aria-label="Resumen de solicitudes">
+    <article><i class="pi pi-inbox"></i><div><small>Total</small><strong>{{ loadError() ? '—' : summary().total }}</strong></div></article>
+    <article><i class="pi pi-clock"></i><div><small>Pendientes de atención</small><strong>{{ loadError() ? '—' : summary().pending }}</strong></div></article>
+    <article><i class="pi pi-check-circle"></i><div><small>Resueltas</small><strong>{{ loadError() ? '—' : summary().resolved }}</strong></div></article>
+  </div>
+  <form class="request-filters" (ngSubmit)="filter()">
+    <label for="request-search"><span>Buscar solicitud</span><input id="request-search" pInputText name="search" maxlength="120" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="Pedido, cliente o texto de la solicitud" /></label>
+    <label for="request-status"><span>Estado</span><p-select inputId="request-status" name="status" [options]="statusOptions" optionLabel="label" optionValue="value" [ngModel]="status()" (ngModelChange)="status.set($event)" /></label>
+    <div class="filter-actions"><p-button type="submit" label="Buscar" icon="pi pi-search" [disabled]="loading()" /><p-button type="button" label="Limpiar" severity="secondary" [text]="true" (onClick)="clear()" /></div>
+  </form>
+  <p class="list-caption">{{ total() }} solicitud(es) en la vista actual. Los totales consideran la búsqueda en todos los estados.</p>
+  @if (loadError()) {
+    <div class="request-error" role="alert"><i class="pi pi-exclamation-circle"></i><span>{{ loadError() }}</span><p-button label="Reintentar" [text]="true" (onClick)="load()" /></div>
+  } @else {
+    <div class="table-card desktop-list">
+      <p-table [value]="items()" [loading]="loading()" [scrollable]="true" dataKey="id" [tableStyle]="{'min-width':'48rem'}">
+        <ng-template #header><tr><th>Pedido / cliente</th><th>Solicitud</th><th>Recibida</th><th>Estado</th><th>Acción</th></tr></ng-template>
+        <ng-template #body let-item><tr>
+          <td><strong class="order-code">{{ item.orderCode }}</strong><small class="customer-name">{{ item.customerName }}</small></td>
+          <td><p class="message-preview">{{ item.message }}</p></td>
+          <td class="date-cell">{{ date(item.createdAt) }}</td>
+          <td><p-tag [value]="item.status==='PENDIENTE' ? 'Pendiente' : 'Resuelta'" [severity]="item.status==='PENDIENTE' ? 'warn' : 'success'" />@if (item.resolvedAt) { <small>{{ date(item.resolvedAt) }}</small> }</td>
+          <td><p-button [label]="item.status==='PENDIENTE' && auth.can('tracking.links.manage') ? 'Atender' : 'Ver detalle'" [icon]="item.status==='PENDIENTE' && auth.can('tracking.links.manage') ? 'pi pi-pencil' : 'pi pi-eye'" size="small" [outlined]="true" (onClick)="open(item)" /></td>
+        </tr></ng-template>
+        <ng-template #emptymessage><tr><td colspan="5"><div class="empty-state"><i class="pi pi-inbox"></i><strong>{{ loading() ? 'Cargando solicitudes…' : 'No hay solicitudes en esta vista' }}</strong><span>Prueba otro estado o modifica la búsqueda.</span></div></td></tr></ng-template>
+      </p-table>
+    </div>
+    <div class="mobile-list" [attr.aria-busy]="loading()">
+      @if (loading()) { <p role="status">Cargando solicitudes…</p> }
+      @for (item of items(); track item.id) {
+        <article class="request-card"><header><strong class="order-code">{{ item.orderCode }}</strong><p-tag [value]="item.status==='PENDIENTE' ? 'Pendiente' : 'Resuelta'" [severity]="item.status==='PENDIENTE' ? 'warn' : 'success'" /></header><strong>{{ item.customerName }}</strong><p class="message-preview">{{ item.message }}</p><footer><small>{{ date(item.createdAt) }}</small><p-button [label]="item.status==='PENDIENTE' && auth.can('tracking.links.manage') ? 'Atender' : 'Ver detalle'" icon="pi pi-eye" [text]="true" (onClick)="open(item)" /></footer></article>
+      } @empty { @if (!loading()) { <div class="empty-state"><i class="pi pi-inbox"></i><strong>No hay solicitudes en esta vista</strong><span>Prueba otro estado o modifica la búsqueda.</span></div> } }
+    </div>
+    <p-paginator [first]="(page()-1)*limit()" [rows]="limit()" [totalRecords]="total()" [rowsPerPageOptions]="[25,50,100]" [showCurrentPageReport]="true" currentPageReportTemplate="{first}–{last} de {totalRecords}" (onPageChange)="changePage($event)" />
+  }
+</section>
+
+<p-dialog [visible]="!!selected()" (visibleChange)="!$event && close()" [modal]="true" [closable]="!saving()" [closeOnEscape]="!saving()" [draggable]="false" [resizable]="false" [style]="{width:'42rem',maxWidth:'calc(100vw - 2rem)'}" header="Detalle de solicitud">
+  @if (selected(); as item) {
+    <div class="request-detail">
+      <div class="detail-heading"><div><small>Pedido</small><strong>{{ item.orderCode }}</strong><span>{{ item.customerName }}</span></div><p-tag [value]="item.status==='PENDIENTE' ? 'Pendiente' : 'Resuelta'" [severity]="item.status==='PENDIENTE' ? 'warn' : 'success'" /></div>
+      @if (detailLoading()) { <p role="status"><i class="pi pi-spin pi-spinner"></i> Actualizando detalle…</p> }
+      @if (detailError()) { <div class="request-error" role="alert"><span>{{ detailError() }}</span><p-button label="Reintentar" [text]="true" (onClick)="refreshDetail(item.id)" /></div> }
+      <section class="request-message"><div><h4>Lo que solicita el cliente</h4><small>{{ date(item.createdAt) }}</small></div><p>{{ item.message }}</p></section>
+      @if (item.status==='RESUELTA') {
+        <section class="resolved-response"><h4>Respuesta registrada</h4><p>{{ item.response }}</p><small>Resuelta por {{ item.resolvedByName || 'el equipo comercial' }} · {{ date(item.resolvedAt) }}</small></section>
+      } @else if (auth.can('tracking.links.manage')) {
+        <div class="response-field"><label for="change-response">Respuesta al cliente <span aria-hidden="true">*</span></label><textarea id="change-response" pTextarea rows="5" maxlength="1000" [ngModel]="response()" (ngModelChange)="setResponse($event)" [disabled]="saving() || detailLoading() || !!detailError()" aria-describedby="response-help" placeholder="Describe cómo se atendió la solicitud y los próximos pasos acordados."></textarea><div id="response-help" class="field-help"><span>Entre 5 y 1000 caracteres. El cliente verá esta respuesta.</span><span>{{ response().length }}/1000</span></div></div>
+        <p class="request-note"><i class="pi pi-info-circle"></i> Registrar la respuesta cierra la solicitud. Los cambios de productos, devoluciones o cobros se realizan en su operación correspondiente.</p>
+      } @else { <p class="request-note">Tienes acceso de consulta. La respuesta debe registrarla una persona con permiso de gestión.</p> }
+      @if (saveError()) { <p class="request-error" role="alert">{{ saveError() }}</p> }
+    </div>
+    <ng-template #footer><div class="dialog-actions"><p-button [label]="item.status==='PENDIENTE' ? 'Volver' : 'Cerrar'" severity="secondary" [outlined]="true" [disabled]="saving()" (onClick)="close()" />@if (item.status==='PENDIENTE' && auth.can('tracking.links.manage')) { <p-button label="Guardar respuesta y resolver" icon="pi pi-check" [loading]="saving()" [disabled]="!canResolve()" (onClick)="resolve()" /> }</div></ng-template>
+  }
+</p-dialog>

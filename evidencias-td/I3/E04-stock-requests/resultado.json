@@ -1,0 +1,41 @@
+{
+  "folder": "I3/E04-stock-requests",
+  "evidence": "I3-E04",
+  "label": "stock-requests",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test:acceptance:isolated",
+      "--",
+      "stock-requests"
+    ]
+  ],
+  "kind": "acceptance",
+  "files": [
+    "backend/scripts/stock-replenishment.acceptance.mjs"
+  ],
+  "historical": 6,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:09:56-04:00",
+  "finished": "2026-11-22T17:10:09-04:00",
+  "duration_seconds": 13.035,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "stock-requests"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 12.716
+    }
+  ],
+  "exit_code": 0
+}

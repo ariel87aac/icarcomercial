@@ -75,7 +75,7 @@ describe('efectos posteriores a las transiciones de Pedidos', () => {
           { provide: OrderQueriesService, useValue: queries },
           { provide: OrderAccessService, useValue: { origin: () => OrderOrigin.INTERNAL } },
           { provide: OrderDetailsService, useValue: { validateOrder: vi.fn().mockResolvedValue({ items: [] }) } },
-          { provide: OrderLinksService, useValue: { hashToken: () => 'hash' } },
+          { provide: OrderLinksService, useValue: { hashToken: () => 'hash', publicBaseUrl: () => 'https://icar.test' } },
           { provide: OrderNotificationsService, useValue: {} },
           {
             provide: OrderSchedulingPort,

@@ -9,6 +9,14 @@
     .delivery-note-head,.delivery-note-totals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem}.delivery-note-head>div,.delivery-note-totals>div{padding:.7rem;border:1px solid var(--surface-border);border-radius:.7rem;background:#f8fbfd}.delivery-note-head span,.delivery-note-totals span,.delivery-note-head strong,.delivery-note-totals strong{display:block}.delivery-note-head span,.delivery-note-totals span{color:var(--text-muted);font-size:.56rem}.delivery-note-head strong,.delivery-note-totals strong{margin-top:.2rem;font-size:.68rem}.delivery-note-totals{grid-template-columns:repeat(4,1fr);margin-top:.7rem}.delivery-note-totals strong{font-size:.86rem}.delivery-note-actions{position:sticky;z-index:3;bottom:0;background:#fff}.visit-table table{min-width:58rem!important}
     @media(max-width:760px){
       .preparation-filters{grid-template-columns:1fr}
+      :host ::ng-deep .preparation-work-table .p-datatable-table {
+        min-width: 0;
+        width: 100%;
+      }
+      :host ::ng-deep .preparation-work-table p-tag {
+        max-width: 100%;
+        text-align: center;
+      }
       .dispatch-actions{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
       .assigned-route-actions{align-items:stretch;flex-direction:column}:host ::ng-deep .assigned-route-actions .p-button{width:100%}
       :host ::ng-deep .dispatch-actions .p-button{width:100%;padding:.45rem .35rem;font-size:.62rem}
@@ -36,3 +44,5 @@
     :host ::ng-deep .route-customer-tooltip:before{display:none}
     .delivery-card-actions,.delivery-ticket-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.35rem}
     @media(max-width:760px){.delivery-card-actions,.delivery-ticket-actions{justify-content:stretch}.delivery-card-actions p-button,.delivery-ticket-actions p-button{flex:1}:host ::ng-deep .delivery-card-actions .p-button,:host ::ng-deep .delivery-ticket-actions .p-button{width:100%}}
+
+.route-report-actions { display: grid; justify-items: start; gap: .35rem; }

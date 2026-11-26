@@ -1,5 +1,7 @@
+import { persistNotification } from './notification-persistence';
+import { CHANNEL_DISABLED_REASON } from './notification-omission';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
+import { notificationResendViews, resendNotification } from './notification-resend';
 import { paginate } from '../../compartido/dto/pagination-query.dto';
 import { AuthenticatedUser } from '../../compartido/interfaces/authenticated-user.interface';
 import { NotificationQueryDto } from './dto/tracking.dto';
@@ -30,7 +32,7 @@ export interface ChannelSettingView {
 export abstract class NotificationServiceParte03 extends NotificationServiceProcessNext {
   async enqueuePayment(payment: Payment, version: number): Promise<Notification | null> {
     if (!(await this.eventEnabled(NotificationEvent.PAYMENT_RECEIVED))) return null;
-    if (!(await this.channelSendingEnabled())) return null;
+    const omissionReason = await this.channelSendingEnabled() ? null : CHANNEL_DISABLED_REASON;
     const order = payment.applications.find((application) => application.sale?.order)?.sale.order;
     if (!order) throw new BadRequestException('El cobro confirmado no tiene un pedido relacionado');
     const template = (await this.ensureSystemTemplate(NotificationEvent.PAYMENT_RECEIVED, payment.confirmedById ?? payment.registeredById)).template;
@@ -50,9 +52,7 @@ export abstract class NotificationServiceParte03 extends NotificationServiceProc
       estimatedUntil: '',
       customerName: payment.customer.businessName,
     });
-    try {
-      return await this.notifications.save(
-        this.notifications.create({
+    return persistNotification(this.dataSource, {
           orderId: order.id,
           paymentCode: payment.code,
           customerId: payment.customerId,
@@ -64,21 +64,14 @@ export abstract class NotificationServiceParte03 extends NotificationServiceProc
           renderedBody,
           idempotencyKey: key,
           eventVersion: version,
-          status: NotificationStatus.PENDING,
+          status: omissionReason ? NotificationStatus.OMITTED : NotificationStatus.PENDING,
+          omissionReason,
           scheduledAt: new Date(),
           nextAttemptAt: new Date(),
-          processedAt: null,
+          processedAt: omissionReason ? new Date() : null,
           providerMessageId: null,
           lastError: null,
-        }),
-      );
-    } catch (error) {
-      const duplicate = await this.notifications.findOne({
-        where: { idempotencyKey: key },
-      });
-      if (duplicate) return duplicate;
-      throw error;
-    }
+    });
   }
 
   async findAll(query: NotificationQueryDto) {
@@ -89,6 +82,7 @@ export abstract class NotificationServiceParte03 extends NotificationServiceProc
       .leftJoinAndSelect('notification.template', 'template')
       .leftJoinAndSelect('notification.resentFrom', 'resentFrom')
       .orderBy('notification.createdAt', 'DESC')
+      .addOrderBy('notification.id', 'DESC')
       .skip((query.page - 1) * query.limit)
       .take(query.limit);
     if (query.from) builder.andWhere('notification.createdAt >= :from', { from: query.from });
@@ -107,7 +101,7 @@ export abstract class NotificationServiceParte03 extends NotificationServiceProc
         orderId: query.orderId,
       });
     const [items, total] = await builder.getManyAndCount();
-    return paginate(items, total, query.page, query.limit);
+    return paginate(await notificationResendViews(items, this.dataSource, await this.channelSendingEnabled()), total, query.page, query.limit);
   }
 
   async findOne(id: string): Promise<Notification> {
@@ -123,48 +117,11 @@ export abstract class NotificationServiceParte03 extends NotificationServiceProc
     });
     if (!item) throw new NotFoundException('Notificación no encontrada');
     item.attempts.sort((a, b) => a.attemptNumber - b.attemptNumber);
-    return item;
+    return (await notificationResendViews([item], this.dataSource, await this.channelSendingEnabled()))[0];
   }
 
   async resend(id: string, actor: AuthenticatedUser): Promise<Notification> {
-    if (!(await this.channelSendingEnabled())) {
-      throw new BadRequestException('El envío de mensajes está deshabilitado');
-    }
-    const original = await this.findOne(id);
-    const item = await this.notifications.save(
-      this.notifications.create({
-        orderId: original.orderId,
-        paymentCode: original.paymentCode,
-        customerId: original.customerId,
-        linkId: original.linkId,
-        templateId: original.templateId,
-        resentFromId: original.id,
-        recipient: original.recipient,
-        event: original.event,
-        renderedBody: original.renderedBody,
-        idempotencyKey: `${original.orderId}:${original.event}:resend:${randomUUID()}`,
-        eventVersion: original.eventVersion,
-        status: NotificationStatus.PENDING,
-        scheduledAt: new Date(),
-        nextAttemptAt: new Date(),
-        processedAt: null,
-        providerMessageId: null,
-        lastError: null,
-      }),
-    );
-    await this.audit.record({
-      userId: actor.id,
-      module: 'notifications',
-      action: 'REENVIAR_NOTIFICACION',
-      entity: 'notificaciones',
-      entityId: item.id,
-      result: 'EXITOSO',
-      metadata: {
-        previousNotificationId: original.id,
-        orderId: original.orderId,
-        event: original.event,
-      },
-    });
-    return this.findOne(item.id);
+    const resendId = await resendNotification(this.dataSource, id, actor);
+    return this.findOne(resendId);
   }
 }

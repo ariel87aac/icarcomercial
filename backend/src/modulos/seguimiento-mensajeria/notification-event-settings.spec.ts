@@ -36,10 +36,10 @@ describe('Preferencias de envío por evento', () => {
     expect(await subject.enqueuePayment({} as Payment, 1)).toBeNull();
   });
 
-  it('no genera notificaciones cuando el envío global está deshabilitado', async () => {
+  it('prepara el historial aunque el envío global esté deshabilitado', async () => {
     const { subject, findOne } = service(true, false);
     expect(await subject.enqueue({} as Order, null, NotificationEvent.DELIVERED, 1, {})).toBeNull();
-    expect(findOne).not.toHaveBeenCalled();
+    expect(findOne).toHaveBeenCalled();
   });
 
   it('permite buscar una plantilla activa al habilitar el evento', async () => {

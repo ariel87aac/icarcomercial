@@ -39,7 +39,7 @@ describe('NotificationService - prueba del canal', () => {
         status: 401,
         messageId: null,
         response: { message: 'No autorizado', token: 'dato-sensible' },
-        error: 'LimiteAPI respondió HTTP 401',
+        error: 'La API de Mensajes respondió HTTP 401',
       }),
     };
     const audit = { record: vi.fn().mockResolvedValue(undefined) };
@@ -55,6 +55,7 @@ describe('NotificationService - prueba del canal', () => {
       audit as never,
       provider as never,
       { decrypt: () => 'token-real' } as never,
+      {} as never,
       {} as never,
     );
 

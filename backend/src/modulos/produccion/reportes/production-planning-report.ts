@@ -53,11 +53,15 @@ export function buildProductionPlanningReport(context: PlanningReportContext): I
         ? `Planificación OP-${order.orderCode} - Total de productos`
         : `Planificación OP-${order.orderCode} - Orden por área`,
     code: context.mode === ProductionPlanningReportMode.TOTAL ? 'PROD-PLAN-TOTAL' : 'PROD-PLAN-AREAS',
+    pdfLayout: 'portrait',
+    pdfTableFontSize: 7.5,
+    maxPdfRowHeight: 90,
+    pdfGroupHeading: context.mode === ProductionPlanningReportMode.AREAS ? 'centered' : undefined,
     pageBreakBetweenGroups: context.mode === ProductionPlanningReportMode.AREAS,
     periodLabel: `Entrega ${longDateOnly(order.deliveryDate)}`,
     contextLabel: 'Orden',
     filterLabel: `OP-${order.orderCode} · ${STATUS_LABELS[order.orderStatus]}`,
-    groupLabel: context.mode === ProductionPlanningReportMode.TOTAL ? 'Resumen' : 'Área',
+    groupLabel: context.mode === ProductionPlanningReportMode.TOTAL ? 'Resumen' : 'Área de producción',
     emptyMessage: 'No existen productos planificados para los estados seleccionados.',
     generatedBy: context.generatedBy,
     generatedAt: context.generatedAt,
@@ -141,27 +145,27 @@ function buildAreaGroups(rows: ProductionPlanningRawRow[]): IcarReportGroup[] {
 
 function totalColumns(): IcarReportColumn[] {
   return [
-    { key: 'code', label: 'Código', width: 52, align: 'center' },
-    { key: 'product', label: 'Producto', width: 150 },
-    { key: 'presentation', label: 'Presentación', width: 135 },
-    { key: 'category', label: 'Categoría', width: 105 },
-    { key: 'area', label: 'Área', width: 105 },
-    { key: 'quantity', label: 'Total planificado', width: 90, align: 'right' },
-    { key: 'unit', label: 'Unidad', width: 58, align: 'center' },
+    { key: 'code', label: 'Código', width: 40, align: 'center' },
+    { key: 'product', label: 'Producto', width: 120 },
+    { key: 'presentation', label: 'Presentación', width: 96 },
+    { key: 'category', label: 'Categoría', width: 80 },
+    { key: 'area', label: 'Área', width: 93 },
+    { key: 'quantity', label: 'Total planificado', width: 76, align: 'right' },
+    { key: 'unit', label: 'Unidad', width: 43, align: 'center' },
   ];
 }
 
 function areaColumns(): IcarReportColumn[] {
   return [
-    { key: 'order', label: 'Orden', width: 48, align: 'center' },
-    { key: 'date', label: 'Programada', width: 64, align: 'center' },
-    { key: 'sequence', label: 'Sec.', width: 38, align: 'center' },
-    { key: 'code', label: 'Código', width: 48, align: 'center' },
-    { key: 'product', label: 'Producto', width: 130 },
-    { key: 'presentation', label: 'Presentación', width: 130 },
-    { key: 'category', label: 'Categoría', width: 90 },
-    { key: 'quantity', label: 'Planificado', width: 72, align: 'right' },
-    { key: 'unit', label: 'Unidad', width: 52, align: 'center' },
+    { key: 'order', label: 'Orden', width: 34, align: 'center' },
+    { key: 'date', label: 'Fecha prog.', width: 56, align: 'center' },
+    { key: 'sequence', label: 'Sec.', width: 26, align: 'center' },
+    { key: 'code', label: 'Código', width: 36, align: 'center' },
+    { key: 'product', label: 'Producto', width: 125 },
+    { key: 'presentation', label: 'Presentación', width: 100 },
+    { key: 'category', label: 'Categoría', width: 78 },
+    { key: 'quantity', label: 'Planificado', width: 58, align: 'right' },
+    { key: 'unit', label: 'Unidad', width: 35, align: 'center' },
   ];
 }
 

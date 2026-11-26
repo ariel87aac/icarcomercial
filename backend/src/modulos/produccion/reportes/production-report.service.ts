@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { join } from 'node:path';
 import { createIcarPdfReport } from '../../../compartido/reportes/icar-pdf-report';
-import { IcarReportColumn, IcarReportOptions } from '../../../compartido/reportes/icar-report.types';
+import { buildDailyProductionReportOptions } from './production-daily-report-options';
 import { createIcarXlsxReport } from '../../../compartido/reportes/icar-xlsx-report';
 import { RecordStatus } from '../../../compartido/enumeraciones/record-status.enum';
 import { AuthenticatedUser } from '../../../compartido/interfaces/authenticated-user.interface';
@@ -134,7 +134,7 @@ export class ProductionReportService {
 
   async export(query: ProductionDailyReportQueryDto, format: ProductionReportFormat, actor: AuthenticatedUser) {
     const report = await this.daily(query, actor);
-    const options = this.reportOptions(report);
+    const options = buildDailyProductionReportOptions(report, join(process.cwd(), 'assets', 'icar-logo.jpg'), format);
     const content =
       format === ProductionReportFormat.PDF ? await createIcarPdfReport(options) : await createIcarXlsxReport(options);
     await this.audit.record({
@@ -156,60 +156,6 @@ export class ProductionReportService {
     };
   }
 
-  private reportOptions(report: DailyProductionReport): IcarReportOptions {
-    const number = new Intl.NumberFormat('es-BO', { maximumFractionDigits: 6 });
-    const time = (value: Date) =>
-      new Intl.DateTimeFormat('es-BO', {
-        timeZone: 'America/La_Paz',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(new Date(value));
-    const columns: IcarReportColumn[] = [
-      { key: 'code', label: 'Código', width: 48, excelWidth: 11, align: 'center' },
-      { key: 'product', label: 'Producto', width: 172, excelWidth: 28 },
-      { key: 'presentation', label: 'Presentación', width: 145, excelWidth: 24 },
-      { key: 'category', label: 'Categoría', width: 100, excelWidth: 18 },
-      { key: 'quantity', label: 'Producido', width: 70, excelWidth: 14, align: 'right' },
-      { key: 'unit', label: 'Unidad', width: 55, excelWidth: 11, align: 'center' },
-      { key: 'deliveries', label: 'Entregas', width: 55, excelWidth: 11, align: 'center' },
-      { key: 'schedule', label: 'Horario', width: 83, excelWidth: 18, align: 'center' },
-    ];
-    const dateLabel = new Intl.DateTimeFormat('es-BO', { dateStyle: 'long' }).format(
-      new Date(`${report.date}T12:00:00`),
-    );
-    return {
-      title: 'Reporte diario de producción',
-      code: 'PROD-DIARIO',
-      periodLabel: dateLabel,
-      filterLabel: report.areaNames.length ? report.areaNames.join(', ') : 'Todas las áreas',
-      generatedBy: report.generatedBy,
-      generatedAt: new Date(report.generatedAt),
-      logoPath: join(process.cwd(), 'assets', 'icar-logo.jpg'),
-      columns,
-      metrics: [
-        { label: 'Áreas con producción', value: report.metrics.areaCount },
-        { label: 'Productos elaborados', value: report.metrics.productCount },
-        { label: 'Entregas registradas', value: report.metrics.deliveryCount },
-      ],
-      groups: report.groups.map((group) => ({
-        title: group.areaName,
-        rows: group.rows.map((row) => ({
-          values: {
-            code: row.productCode,
-            product: row.productName,
-            presentation: row.presentationDescription ?? 'Sin presentación',
-            category: row.categoryName ?? 'Sin categoría',
-            quantity: formatReportQuantity(row.producedQuantity, number),
-            unit: row.unitAbbreviation,
-            deliveries: Number(row.deliveryCount),
-            schedule: `${time(row.firstDeliveredAt)} - ${time(row.lastDeliveredAt)}`,
-          },
-        })),
-      })),
-    };
-  }
-
   private resolveAreaIds(requested: string[] | undefined, actor: AuthenticatedUser): string[] | null {
     const scope = this.actorAreaScope(actor);
     if (scope && requested?.some((id) => !scope.includes(id)))
@@ -222,9 +168,4 @@ export class ProductionReportService {
       ? (actor.productionAreaIds ?? [])
       : null;
   }
-}
-
-function formatReportQuantity(value: string, formatter: Intl.NumberFormat): number | string {
-  const quantity = Number(value);
-  return Number.isFinite(quantity) ? quantity : formatter.format(0);
 }

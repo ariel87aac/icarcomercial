@@ -1,7 +1,7 @@
 import { Provider } from '@nestjs/common';
 import { AuditService } from '../../seguridad/auditoria/audit.service';
 import { TrackingService } from '../../seguimiento-mensajeria/tracking.service';
-import { NotificationService } from '../../seguimiento-mensajeria/notification.service';
+import { OrderMessagePublisherService } from '../../seguimiento-mensajeria/order-message-publisher.service';
 import { OrderSchedulingService } from '../order-scheduling.service';
 import { OrderAuditPort } from '../aplicacion/puertos/order-audit.port';
 import { OrderTrackingPort } from '../aplicacion/puertos/order-tracking.port';
@@ -20,8 +20,8 @@ export const orderIntegrationProviders: Provider[] = [
   },
   {
     provide: OrderMessagingPort,
-    inject: [NotificationService],
-    useFactory: (service: NotificationService): OrderMessagingPort => service,
+    inject: [OrderMessagePublisherService],
+    useFactory: (service: OrderMessagePublisherService): OrderMessagingPort => service,
   },
   {
     provide: OrderSchedulingPort,

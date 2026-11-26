@@ -1,0 +1,222 @@
+[
+  {
+    "evidencia": "I6-E01",
+    "run_id": "icar-td-1795381876717-92075",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-td-1795381876717-92075-db",
+      "icar-td-1795381876717-92075-api"
+    ],
+    "red": "icar-td-1795381876717-92075",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I1-E03",
+    "run_id": "icar-td-1795381826454-90968",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-td-1795381826454-90968-db",
+      "icar-td-1795381826454-90968-api"
+    ],
+    "red": "icar-td-1795381826454-90968",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I1-E01",
+    "run_id": "icar-acceptance-1795381710117-87783",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-acceptance-1795381710117-87783-db",
+      "icar-acceptance-1795381710117-87783-api"
+    ],
+    "red": "icar-acceptance-1795381710117-87783",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "TR-WF",
+    "run_id": "icar-acceptance-1795381810189-90593",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-acceptance-1795381810189-90593-db",
+      "icar-acceptance-1795381810189-90593-api"
+    ],
+    "red": "icar-acceptance-1795381810189-90593",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I4-E01",
+    "run_id": "icar-td-1795381847645-91639",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-td-1795381847645-91639-db",
+      "icar-td-1795381847645-91639-api"
+    ],
+    "red": "icar-td-1795381847645-91639",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I3-E03",
+    "run_id": "icar-acceptance-1795381780873-89392",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_production_tracking_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-acceptance-1795381780873-89392-db",
+      "icar-acceptance-1795381780873-89392-api"
+    ],
+    "red": "icar-acceptance-1795381780873-89392",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I3-E02",
+    "run_id": "icar-acceptance-1795381764926-89006",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-acceptance-1795381764926-89006-db",
+      "icar-acceptance-1795381764926-89006-api"
+    ],
+    "red": "icar-acceptance-1795381764926-89006",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I3-E01",
+    "run_id": "icar-acceptance-1795381745717-88578",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-acceptance-1795381745717-88578-db",
+      "icar-acceptance-1795381745717-88578-api"
+    ],
+    "red": "icar-acceptance-1795381745717-88578",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I3-E04",
+    "run_id": "icar-acceptance-1795381796891-90186",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-acceptance-1795381796891-90186-db",
+      "icar-acceptance-1795381796891-90186-api"
+    ],
+    "red": "icar-acceptance-1795381796891-90186",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I2-E01",
+    "run_id": "icar-acceptance-1795381727037-88181",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-acceptance-1795381727037-88181-db",
+      "icar-acceptance-1795381727037-88181-api"
+    ],
+    "red": "icar-acceptance-1795381727037-88181",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  },
+  {
+    "evidencia": "I5-E01",
+    "run_id": "icar-td-1795381862930-91910",
+    "DATABASE_HOST": "database",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "icar_workflow_validation",
+    "DATABASE_USER": "icar_acceptance",
+    "DATABASE_PASSWORD": "[OCULTO]",
+    "contenedores": [
+      "icar-td-1795381862930-91910-db",
+      "icar-td-1795381862930-91910-api"
+    ],
+    "red": "icar-td-1795381862930-91910",
+    "configuracion_ejecutor": {
+      "interna": true,
+      "puertos_publicados": false,
+      "postgres_tmpfs": true,
+      "NOTIFICATION_WORKER_ENABLED": false
+    }
+  }
+]

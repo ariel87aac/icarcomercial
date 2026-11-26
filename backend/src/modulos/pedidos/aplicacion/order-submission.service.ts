@@ -56,6 +56,7 @@ export class OrderSubmissionService {
       origin: this.orderAccessService.origin(actor),
       total: total.toFixed(2),
       tokenHash: this.orderLinksService.hashToken(rawConfirmationToken),
+      confirmationUrl: `${this.orderLinksService.publicBaseUrl()}/confirmar-pedido/${rawConfirmationToken}`,
       expiresAt: current.orderCutoffAt,
       observation: dto.observation?.trim() || 'Pedido enviado para revisión',
       details: items.map((item) => ({

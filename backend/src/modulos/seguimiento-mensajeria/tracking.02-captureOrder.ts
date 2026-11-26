@@ -1,6 +1,6 @@
+import { CHANNEL_DISABLED_REASON } from './notification-omission';
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { createHash, randomBytes } from 'node:crypto';
-import { AuthenticatedUser } from '../../compartido/interfaces/authenticated-user.interface';
 import { RouteDelivery } from '../distribucion/entidades/route-delivery.entity';
 import { Order } from '../pedidos/entidades/order.entity';
 import { OrderStatus } from '../pedidos/entidades/order.enums';
@@ -46,7 +46,9 @@ export abstract class TrackingServiceParte02 extends TrackingServiceParte03 {
         const stateChanged = previous?.visibleStatus !== projection.status;
         const event = this.statusEvent(projection.status);
         const enabled = event ? await this.notifications.eventEnabled(event) : false;
-        return repository.save(repository.create({ linkId: null, orderId, visibleStatus: projection.status, sourceEvent,
+        const channels = await manager.query('SELECT id FROM configuraciones_canal WHERE activa FOR SHARE');
+        const notificationOmissionReason = channels.length ? null : CHANNEL_DISABLED_REASON;
+        return repository.save(repository.create({ notificationOmissionReason, linkId: null, orderId, visibleStatus: projection.status, sourceEvent,
           pendingPriorStops: projection.pendingPriorStops, estimatedFrom: projection.estimatedFrom, estimatedUntil: projection.estimatedUntil,
           notificationHandled: !notify || !stateChanged || !enabled }));
       });
@@ -61,7 +63,7 @@ export abstract class TrackingServiceParte02 extends TrackingServiceParte03 {
 
   protected async sendUpdate(update: TrackingUpdate): Promise<void> {
       const event = this.statusEvent(update.visibleStatus);
-      if (event && await this.notifications.eventEnabled(event)) {
+      if (event && (update.notificationOmissionReason || await this.notifications.eventEnabled(event))) {
         const order = await this.loadOrder(update.orderId);
         const trackingUrl = await this.ensureOrderLink(order);
         await this.notifications.enqueue(order, null, event, this.eventVersion(update.id), {
@@ -69,7 +71,7 @@ export abstract class TrackingServiceParte02 extends TrackingServiceParte03 {
           pendingStops: String(update.pendingPriorStops), trackingUrl,
           estimatedFrom: update.estimatedFrom?.toISOString() ?? '', estimatedUntil: update.estimatedUntil?.toISOString() ?? '',
           customerName: order.customer.businessName,
-        }, update.id);
+        }, update.id, update.occurredAt, update.notificationOmissionReason);
       }
       await this.updates.update(update.id, { notificationHandled: true });
     }
@@ -160,24 +162,6 @@ export abstract class TrackingServiceParte02 extends TrackingServiceParte03 {
           RETURNING id, estado`, [order.id, message.trim()]);
         return rows[0];
       });
-    }
-
-  async changeRequests() {
-      return this.dataSource.query(`SELECT r.id, r.pedido_id AS "orderId", o.codigo AS "orderCode",
-        c.nombre_razon_social AS "customerName", r.mensaje AS message, r.estado AS status, r.respuesta AS response,
-        r.created_at AS "createdAt", r.resuelto_at AS "resolvedAt"
-        FROM solicitudes_cambio_pedido r JOIN pedidos o ON o.id = r.pedido_id JOIN clientes c ON c.id = o.cliente_id
-        ORDER BY (r.estado = 'PENDIENTE') DESC, r.created_at DESC LIMIT 200`);
-    }
-
-  async resolveChangeRequest(id: string, response: string, actor: AuthenticatedUser) {
-      if (response.trim().length < 5) throw new BadRequestException('Describe la resolución con al menos cinco caracteres');
-      const rows = await this.dataSource.query(`UPDATE solicitudes_cambio_pedido SET estado = 'RESUELTA', respuesta = $2,
-        resuelto_por = $3, resuelto_at = now() WHERE id = $1 AND estado = 'PENDIENTE' RETURNING id`, [id, response.trim(), actor.id]);
-      if (!rows.length) throw new ConflictException('La solicitud no existe o ya fue resuelta');
-      await this.audit.record({ userId: actor.id, module: 'orders', action: 'RESOLVER_SOLICITUD_CAMBIO',
-        entity: 'solicitudes_cambio_pedido', entityId: id, result: 'EXITOSO', metadata: { response: response.trim() } });
-      return { resolved: true };
     }
 
   protected eventVersion(sourceEvent: string): number {

@@ -1,0 +1,1 @@
+npm --prefix backend run test -- src/modulos/seguimiento-mensajeria --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I5/E02-unitarias/vitest.json

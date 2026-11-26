@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:59:43-04:00
+npm --prefix backend run test:acceptance:isolated -- workflow
+✓ WF-10 visitas completas, parciales y fallidas actualizan 4→3→2→1
+✓ WF-11 historial completo desde borrador hasta entrega, sin mostrar faltantes iniciales después de despachar
+✓ WF-12 renovar conserva historial y revoca acceso anterior
+✓ WF-13 solicitud y resolución trazables sin alterar entrega ni inventario
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: mensaje único PEDIDO_RECIBIDO
+
+0 !== 1
+
+    at file:///app/scripts/order-workflow.acceptance.mjs:162:95
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
+Falló aceptación workflow; ver /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795384783756-303
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795384783756-303

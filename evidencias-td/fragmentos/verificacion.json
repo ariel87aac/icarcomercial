@@ -1,0 +1,169 @@
+{
+  "fecha": "2026-11-23T02:04:17.005113-04:00",
+  "head": "fbad7a8",
+  "resultado": "APROBADO",
+  "fragmentos": [
+    {
+      "id": "I1-BE-01",
+      "lineas": 27,
+      "bloques": 2,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I1-BE-02",
+      "lineas": 34,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I1-FE-01",
+      "lineas": 15,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I2-BE-01",
+      "lineas": 34,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I2-BE-02",
+      "lineas": 35,
+      "bloques": 2,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I2-FE-01",
+      "lineas": 34,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I3-BE-01",
+      "lineas": 33,
+      "bloques": 3,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I3-BE-02",
+      "lineas": 31,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I3-FE-01",
+      "lineas": 21,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I4-BE-01",
+      "lineas": 35,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I4-BE-02",
+      "lineas": 35,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I4-FE-01",
+      "lineas": 35,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I5-BE-01",
+      "lineas": 25,
+      "bloques": 2,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I5-BE-02",
+      "lineas": 27,
+      "bloques": 2,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I5-FE-01",
+      "lineas": 25,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I6-BE-01",
+      "lineas": 34,
+      "bloques": 2,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I6-BE-02",
+      "lineas": 34,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    },
+    {
+      "id": "I6-FE-01",
+      "lineas": 15,
+      "bloques": 1,
+      "literal": true,
+      "fuentes_limpias_y_confirmadas": true,
+      "coincidencia_ficha_consolidado": true
+    }
+  ],
+  "total_fragmentos": 18,
+  "bloques_comprobados": 25,
+  "archivos_fuente_distintos": 25,
+  "lineas_minimas": 15,
+  "lineas_maximas": 35,
+  "archivos_previos_comprobados_por_sha256": 1410,
+  "archivos_externos_modificados": [],
+  "archivos_externos_nuevos": [],
+  "status_final": " M backend/scripts/iteration-four.acceptance.mjs\n M backend/scripts/order-workflow.acceptance.mjs\n?? evidencias-td/\n?? instrucciones-agente-fragmentos-codigo-ICAR.md\n",
+  "head_sin_cambios": true,
+  "secretos_detectados_en_fragmentos": [],
+  "revision_manual_de_secretos": "Los 18 extractos fueron leídos; contienen lógica y nombres de variables, sin valores de credenciales, tokens ni teléfonos reales.",
+  "numeracion_y_apartados_correctos": true,
+  "pruebas_y_compilacion_ejecutadas": false,
+  "motivo": "Extracción documental; se citan resultados previos sin repetir ejecución.",
+  "maquetacion_word_pdf_revisada": false,
+  "enlaces_locales_comprobados": 86,
+  "git_diff_check": 0
+}

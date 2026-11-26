@@ -13,9 +13,11 @@ import { Stock } from '../../almacen/entidades/stock.entity';
 
 import { CancelOrderInput, RemoveOrderInput } from '../aplicacion/puertos/order-cancellation.port';
 import { OrderCancellationPort } from '../aplicacion/puertos/order-cancellation.port';
+import { OrderMessageOutboxService } from '../../seguimiento-mensajeria/order-message-outbox.service';
+import { NotificationEvent } from '../../seguimiento-mensajeria/entidades/tracking.enums';
 @Injectable()
 export class TypeOrmOrderCancellationAdapter extends OrderCancellationPort {
-  constructor(private readonly dataSource: DataSource) {
+  constructor(private readonly dataSource: DataSource, private readonly messages: OrderMessageOutboxService) {
     super();
   }
   async cancel(id: string, input: CancelOrderInput): Promise<void> {
@@ -119,6 +121,7 @@ export class TypeOrmOrderCancellationAdapter extends OrderCancellationPort {
           metadata: { previousStatus, reason: order.cancellationReason, releasedQuantity: releasedQuantity.toFixed(3) },
         }),
       );
+      await this.messages.record(manager, id, NotificationEvent.ORDER_CANCELED, input.actorId);
     });
   }
   async remove(id: string, input: RemoveOrderInput): Promise<void> {

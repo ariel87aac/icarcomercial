@@ -6,6 +6,8 @@ const adminIdentifier = process.env.INITIAL_ADMIN_EMAIL ?? 'admin@icar.local';
 const adminPassword = process.env.INITIAL_ADMIN_PASSWORD ?? 'Cambiar123!';
 const suffix = process.env.ACCEPTANCE_SUFFIX ?? Date.now().toString(36);
 const marker = `I4-${suffix}`.toUpperCase();
+assert.equal(process.env.DATABASE_NAME, 'icar_workflow_validation', 'I4 requiere la base descartable de aceptación');
+assert.equal(process.env.NOTIFICATION_WORKER_ENABLED, 'false', 'I4 exige WhatsApp desactivado');
 
 class CookieJar {
   values = new Map();
@@ -87,6 +89,8 @@ async function cleanup() {
     await db.query(`DELETE FROM rutas_entregas WHERE id IN ${deliveryIds}`);
     await db.query(`DELETE FROM rutas_responsables WHERE ruta_id IN ${routeIds}`);
     await db.query(`DELETE FROM rutas_distribucion WHERE id IN ${routeIds}`);
+    await db.query(`DELETE FROM despachos_vehiculos_zonas WHERE despacho_vehiculo_id IN (SELECT id FROM despachos_vehiculos WHERE vehiculo_id IN (SELECT id FROM vehiculos WHERE placa LIKE $1))`, [`${marker}%`]);
+    await db.query(`DELETE FROM despachos_vehiculos WHERE vehiculo_id IN (SELECT id FROM vehiculos WHERE placa LIKE $1)`, [`${marker}%`]);
     await db.query(`DELETE FROM preparaciones_historial WHERE preparacion_id IN ${preparationIds}`);
     await db.query(`DELETE FROM preparaciones_detalle WHERE preparacion_id IN ${preparationIds}`);
     await db.query(`DELETE FROM preparaciones_pedido WHERE id IN ${preparationIds}`);
@@ -216,7 +220,31 @@ try {
   assert(pendingPreparation);
   assert.equal(Number(pendingPreparation.loadWeightKg), 20);
   assert.deepEqual(pendingPreparation.missingWeightPresentations, []);
-  const route = (await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: { date: deliveryDate, zoneId: zone.id, vehicleId: vehicle.id, responsibleIds: [driver.id], principalResponsibleId: driver.id, preparationIds: [preparation.id], observation: marker } }, 201, 'CP-153')).payload;
+  async function createDispatch(vehicleId) {
+    const dispatch = (await expectStatus('/api/vehicle-dispatches', { method: 'POST', jar: adminJar, body: { vehicleId, responsibleId: driver.id, zoneIds: [zone.id] } }, 201, 'crear despacho')).payload;
+    assert.equal(dispatch.status, 'PENDIENTE');
+    assert.equal(dispatch.vehicleId, vehicleId);
+    assert.equal(dispatch.responsibleId, driver.id);
+    return dispatch;
+  }
+  async function handoverDispatch(dispatch) {
+    const active = (await expectStatus(`/api/vehicle-dispatches/${dispatch.id}/handover`, { method: 'POST', jar: adminJar, body: { initialOdometer: 1000 } }, 201, 'entregar vehículo')).payload;
+    assert.equal(active.status, 'ACTIVO');
+    assert.equal(Number(active.initialOdometer), 1000);
+    return active;
+  }
+  const pendingDispatch = await createDispatch(vehicle.id);
+  const routeBody = { date: deliveryDate, zoneId: zone.id, vehicleDispatchId: pendingDispatch.id, preparationIds: [preparation.id], observation: marker };
+  await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: routeBody }, 422, 'rechazar despacho pendiente');
+  const activeDispatch = await handoverDispatch(pendingDispatch);
+  const rejectedLegacy = await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: { ...routeBody, vehicleId: replacementVehicle.id, responsibleIds: [otherDriver.id], principalResponsibleId: otherDriver.id } }, 400, 'rechazar vehículo y responsables manuales');
+  for (const field of ['vehicleId', 'responsibleIds', 'principalResponsibleId']) assert(rejectedLegacy.payload.message.includes(`property ${field} should not exist`));
+  let route = (await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: routeBody }, 201, 'CP-153')).payload;
+  assert.equal(route.vehicleDispatchId, activeDispatch.id);
+  assert.equal(route.vehicleId, vehicle.id);
+  assert.deepEqual(route.responsibles.map((item) => item.userId), [driver.id]);
+  assert.equal(route.responsibles[0].isPrincipal, true);
+  passed('DV-CONTRATO', 'la ruta exige custodia activa, rechaza campos manuales y deriva vehículo y responsable del despacho');
   let managedRoute = route;
   assert.equal(managedRoute.deliveries.length, 1);
   assert.equal(managedRoute.deliveries[0].preparation.status, 'ASIGNADA');
@@ -230,11 +258,31 @@ try {
   passed('CP-63', 'calcula la carga total y notifica cuánto excede la capacidad del vehículo');
   await expectStatus(`/api/distribution-routes/${route.id}/plan`, { method: 'POST', jar: adminJar, body: {} }, 422, 'CP-65');
   passed('CP-65', 'impide planificar una ruta cuya carga supera la capacidad');
-  managedRoute = (await expectStatus(`/api/distribution-routes/${route.id}/vehicle`, { method: 'PUT', jar: adminJar, body: { vehicleId: replacementVehicle.id } }, 200, 'CP-68')).payload;
+  await expectStatus(`/api/distribution-routes/${route.id}/vehicle`, { method: 'PUT', jar: adminJar, body: { vehicleId: replacementVehicle.id } }, 409, 'proteger vehículo del despacho');
+  managedRoute = (await expectStatus(`/api/distribution-routes/${route.id}`, { jar: adminJar }, 200, 'ruta sin sustitución de vehículo')).payload;
+  assert.equal(managedRoute.vehicleId, vehicle.id);
+  assert.equal(managedRoute.vehicleDispatchId, activeDispatch.id);
+  const canceledOverload = (await expectStatus(`/api/distribution-routes/${route.id}/cancel`, { method: 'POST', jar: adminJar, body: { reason: 'Reasignar a un despacho con capacidad suficiente' } }, 201, 'cancelar ruta sobrecargada')).payload;
+  assert.equal(canceledOverload.status, 'CANCELADA');
+  assert(canceledOverload.history.some((event) => event.event === 'CANCELACION'));
+  const returnedDispatch = (await expectStatus(`/api/vehicle-dispatches/${activeDispatch.id}/return`, { method: 'POST', jar: adminJar, body: { finalOdometer: 1000, observation: 'Cambio de capacidad sin salida' } }, 201, 'devolver vehículo sin salida')).payload;
+  assert.equal(returnedDispatch.status, 'DEVUELTO');
+  const replacementDispatch = await handoverDispatch(await createDispatch(replacementVehicle.id));
+  await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: { ...routeBody, vehicleDispatchId: replacementDispatch.id } }, 409, 'exigir nuevo traspaso después de cancelar');
+  preparation = (await expectStatus(`/api/preparations/${preparation.id}`, { jar: adminJar }, 200, 'preparación liberada de la ruta sobrecargada')).payload;
+  assert.equal(preparation.status, 'PREPARADA');
+  assert.equal(preparation.handedOffAt, null);
+  preparation = (await expectStatus(`/api/preparations/${preparation.id}/handoff`, { method: 'POST', jar: adminJar, body: {} }, 201, 'traspasar de nuevo a Distribución')).payload;
+  assert(preparation.handedOffAt);
+  route = (await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: { ...routeBody, vehicleDispatchId: replacementDispatch.id } }, 201, 'reasignar pedido al nuevo despacho')).payload;
+  managedRoute = route;
   assert.equal(managedRoute.vehicleId, replacementVehicle.id);
+  assert.equal(managedRoute.vehicleDispatchId, replacementDispatch.id);
+  assert.deepEqual(managedRoute.responsibles.map((item) => item.userId), [driver.id]);
+  assert.equal(Number(managedRoute.loadWeightKg), 20);
   assert.equal(managedRoute.capacityExceeded, false);
-  assert(managedRoute.history.some((event) => event.event === 'CAMBIO_VEHICULO'));
-  passed('CP-68', 'permite cambiar el vehículo en Borrador y conserva el cambio en historial');
+  assert(managedRoute.history.some((event) => event.event === 'CREACION'));
+  passed('CP-68', 'protege el vehículo en custodia y permite reasignar mediante cancelación auditada y un nuevo despacho');
   await expectStatus(`/api/distribution-routes/${route.id}/deliveries`, { method: 'POST', jar: adminJar, body: { preparationIds: [preparation.id] } }, 409, 'CP-64');
   passed('CP-64', 'una preparación no puede asignarse a dos rutas activas');
   managedRoute = (await expectStatus(`/api/distribution-routes/${route.id}/sequence`, { method: 'PUT', jar: adminJar, body: { deliveries: [{ routeDeliveryId: managedRoute.deliveries[0].id, position: 1 }] } }, 200, 'secuencia')).payload;
@@ -272,11 +320,11 @@ try {
   assert.equal(automaticSale.payload.dueDate, automaticSale.payload.issuedDate);
   passed('CP-156', 'la entrega genera automáticamente la nota de venta, el débito pendiente y vencimiento inmediato para contado');
   passed('CP-73', 'registra entrega completa con cantidades, fecha y responsable');
-  managedRoute = (await expectStatus(`/api/distribution-routes/${route.id}/finish`, { method: 'POST', jar: adminJar, body: {} }, 201, 'finalizar')).payload;
-  assert.equal(managedRoute.status, 'FINALIZADA');
-  managedRoute = (await expectStatus(`/api/distribution-routes/${route.id}/settlement`, { method: 'POST', jar: adminJar, body: { acceptedReturns: [], observation: 'Sin devoluciones' } }, 201, 'CP-78')).payload;
+  managedRoute = (await expectStatus(`/api/distribution-routes/${route.id}/finish`, { method: 'POST', jar: driverJar, body: { observation: 'Sin devoluciones' } }, 201, 'CP-78')).payload;
   assert.equal(managedRoute.status, 'LIQUIDADA');
-  passed('CP-78', 'liquida operativamente sin registrar pagos ni comprobantes');
+  assert.equal(managedRoute.finishedById, driver.id);
+  assert.equal(managedRoute.settledById, driver.id);
+  passed('CP-78', 'el repartidor finaliza y liquida automáticamente el recorrido sin devoluciones');
   const history = await expectStatus(`/api/distribution-routes/${route.id}/history`, { jar: adminJar }, 200, 'CP-80');
   assert(history.payload.every((event) => event.user?.id && event.occurredAt));
   assert(history.payload.some((event) => event.event === 'LIQUIDACION'));
@@ -321,7 +369,9 @@ try {
     scenarioPreparation = (await expectStatus(`/api/preparations/${scenarioPreparation.id}/progress`, { method: 'POST', jar: adminJar, body: { details: [{ preparationDetailId: scenarioPreparation.details[0].id, preparedQuantity: quantity, verified: true }] } }, 201, `verificar preparación ${label}`)).payload;
     scenarioPreparation = (await expectStatus(`/api/preparations/${scenarioPreparation.id}/confirm`, { method: 'POST', jar: adminJar, body: {} }, 201, `confirmar preparación ${label}`)).payload;
     scenarioPreparation = (await expectStatus(`/api/preparations/${scenarioPreparation.id}/handoff`, { method: 'POST', jar: adminJar, body: {} }, 201, `traspasar preparación ${label}`)).payload;
-    let scenarioRoute = (await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: { date: routeDate, zoneId: zone.id, vehicleId: replacementVehicle.id, responsibleIds: [driver.id], principalResponsibleId: driver.id, preparationIds: [scenarioPreparation.id], observation: marker } }, 201, `ruta ${label}`)).payload;
+    let scenarioRoute = (await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: { date: routeDate, zoneId: zone.id, vehicleDispatchId: replacementDispatch.id, preparationIds: [scenarioPreparation.id], observation: marker } }, 201, `ruta ${label}`)).payload;
+    assert.equal(scenarioRoute.vehicleId, replacementVehicle.id);
+    assert.deepEqual(scenarioRoute.responsibles.map((item) => item.userId), [driver.id]);
     scenarioRoute = (await expectStatus(`/api/distribution-routes/${scenarioRoute.id}/plan`, { method: 'POST', jar: adminJar, body: {} }, 201, `planificar ruta ${label}`)).payload;
     scenarioRoute = (await expectStatus(`/api/distribution-routes/${scenarioRoute.id}/departure`, { method: 'POST', jar: adminJar, body: {} }, 201, `salida de ruta ${label}`)).payload;
     return { order: scenarioOrder, preparation: scenarioPreparation, route: scenarioRoute, delivery: scenarioRoute.deliveries[0] };
@@ -338,22 +388,29 @@ try {
   assert.equal(Number(partialSale.total), 75);
   passed('CP-158', 'la entrega parcial factura sólo lo efectivamente entregado y conserva la diferencia como retorno');
   passed('CP-161', 'la venta a crédito copia el plazo del cliente y calcula su vencimiento');
-  partialRoute = (await expectStatus(`/api/distribution-routes/${partialScenario.route.id}/finish`, { method: 'POST', jar: adminJar, body: { observation: 'Recorrido parcial finalizado' } }, 201, 'CP-162')).payload;
-  assert.equal(partialRoute.status, 'FINALIZADA');
+  await expectStatus(`/api/distribution-routes/${partialScenario.route.id}/finish`, { method: 'POST', jar: driverJar, body: {} }, 409, 'no finalizar antes de enviar retorno');
+  partialRoute = (await expectStatus(`/api/distribution-routes/${partialScenario.route.id}/warehouse-return`, { method: 'POST', jar: driverJar, body: {} }, 201, 'CP-162')).payload;
+  assert.equal(partialRoute.status, 'EN_REPARTO');
+  await expectStatus(`/api/distribution-routes/${partialScenario.route.id}/warehouse-return`, { method: 'POST', jar: driverJar, body: {} }, 201, 'repetir envío sin duplicar retorno');
+  await expectStatus(`/api/distribution-routes/${partialScenario.route.id}/finish`, { method: 'POST', jar: driverJar, body: {} }, 409, 'no finalizar antes de recepción');
   const stockAfterPartialFinish = (await expectStatus(`/api/inventario/existencias?limit=100&productId=${product.id}`, { jar: adminJar }, 200, 'existencia antes de recibir retorno')).payload.data.find((item) => item.presentationId === presentation.id);
   assert.equal(stockAfterPartialFinish.physicalQuantity, stockAfterPartialDeparture.physicalQuantity);
   const pendingReturns = await expectStatus(`/api/inventario/retornos-ruta?status=PENDIENTE&q=${encodeURIComponent(partialScenario.route.code)}`, { jar: adminJar }, 200, 'orden de retorno pendiente');
   const pendingReturn = pendingReturns.payload.data.find((item) => item.routeId === partialScenario.route.id);
   assert(pendingReturn);
+  assert.equal(pendingReturns.payload.data.filter((item) => item.routeId === partialScenario.route.id).length, 1);
   assert.equal(Number(pendingReturn.expectedQuantity), 1);
-  passed('CP-162', 'finalizar una ruta con devolución genera una sola orden pendiente sin modificar existencias');
+  passed('CP-162', 'enviar la devolución genera una sola orden sin modificar existencias y bloquea el cierre hasta su recepción');
   const returnOrder = (await expectStatus(`/api/inventario/retornos-ruta/${pendingReturn.id}`, { jar: adminJar }, 200, 'detalle de retorno')).payload;
   const receivedReturn = (await expectStatus(`/api/inventario/retornos-ruta/${pendingReturn.id}/receive`, { method: 'POST', jar: adminJar, body: { details: returnOrder.details.map((detail) => ({ detailId: detail.id, quantity: Number(detail.expectedQuantity) })), observation: 'Retorno completo verificado por Almacén' } }, 201, 'CP-164')).payload;
   assert.equal(receivedReturn.status, 'RECIBIDA');
-  assert.equal(receivedReturn.route.status, 'LIQUIDADA');
+  assert.equal(receivedReturn.route.status, 'EN_REPARTO');
   const stockAfterReturn = (await expectStatus(`/api/inventario/existencias?limit=100&productId=${product.id}`, { jar: adminJar }, 200, 'existencia después de recibir retorno')).payload.data.find((item) => item.presentationId === presentation.id);
   assert.equal(Number(stockAfterReturn.physicalQuantity), Number(stockAfterPartialFinish.physicalQuantity) + 1);
-  passed('CP-164', 'Almacén recibe el retorno, registra la entrada y liquida la ruta');
+  partialRoute = (await expectStatus(`/api/distribution-routes/${partialScenario.route.id}/finish`, { method: 'POST', jar: driverJar, body: { observation: 'Retorno recepcionado por Almacén' } }, 201, 'finalizar después de recepción')).payload;
+  assert.equal(partialRoute.status, 'LIQUIDADA');
+  assert.equal(partialRoute.finishedById, driver.id);
+  passed('CP-164', 'Almacén recibe el retorno y aumenta el físico; el repartidor finaliza y liquida después de la recepción');
   await expectStatus(`/api/inventario/retornos-ruta/${pendingReturn.id}/receive`, { method: 'POST', jar: adminJar, body: { details: returnOrder.details.map((detail) => ({ detailId: detail.id, quantity: Number(detail.expectedQuantity) })) } }, 409, 'CP-166');
   passed('CP-166', 'una orden de retorno recibida no puede registrarse por segunda vez');
 
@@ -364,8 +421,9 @@ try {
   const rejectedSales = await expectStatus(`/api/sales?orderId=${rejectedScenario.order.id}`, { jar: adminJar }, 200, 'ventas del pedido rechazado');
   assert.equal(rejectedSales.payload.meta.total, 0);
   passed('CP-159', 'el rechazo devuelve toda la carga y no genera nota de venta');
-  rejectedRoute = (await expectStatus(`/api/distribution-routes/${rejectedScenario.route.id}/finish`, { method: 'POST', jar: adminJar, body: { observation: 'Recorrido rechazado finalizado' } }, 201, 'finalizar ruta rechazada')).payload;
-  assert.equal(rejectedRoute.status, 'FINALIZADA');
+  await expectStatus(`/api/distribution-routes/${rejectedScenario.route.id}/finish`, { method: 'POST', jar: driverJar, body: {} }, 409, 'rechazar cierre con devolución sin enviar');
+  rejectedRoute = (await expectStatus(`/api/distribution-routes/${rejectedScenario.route.id}/warehouse-return`, { method: 'POST', jar: driverJar, body: {} }, 201, 'enviar retorno rechazado')).payload;
+  assert.equal(rejectedRoute.status, 'EN_REPARTO');
   const rejectedReturns = await expectStatus(`/api/inventario/retornos-ruta?status=PENDIENTE&q=${encodeURIComponent(rejectedScenario.route.code)}`, { jar: adminJar }, 200, 'retorno del pedido rechazado');
   assert.equal(Number(rejectedReturns.payload.data.find((item) => item.routeId === rejectedScenario.route.id)?.expectedQuantity), 2);
 
@@ -415,7 +473,7 @@ try {
   shortagePreparation = (await expectStatus(`/api/preparations/${shortagePreparation.id}/handoff`, { method: 'POST', jar: adminJar, body: {} }, 201, 'entregar preparación ajustada a Distribución')).payload;
 
   const alternateRouteDate = isoDate(15);
-  const routeToCancel = (await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: { date: alternateRouteDate, zoneId: zone.id, vehicleId: replacementVehicle.id, responsibleIds: [driver.id], principalResponsibleId: driver.id, observation: marker } }, 201, 'ruta reprogramable')).payload;
+  const routeToCancel = (await expectStatus('/api/distribution-routes', { method: 'POST', jar: adminJar, body: { date: alternateRouteDate, zoneId: zone.id, vehicleDispatchId: replacementDispatch.id, observation: marker } }, 201, 'ruta reprogramable')).payload;
   let managedRouteToCancel = (await expectStatus(`/api/distribution-routes/${routeToCancel.id}/deliveries`, { method: 'POST', jar: adminJar, body: { preparationIds: [shortagePreparation.id] } }, 201, 'asignar preparación a ruta reprogramable')).payload;
   assert.equal(managedRouteToCancel.deliveries[0].order.requestedDate, deliveryDate);
   managedRouteToCancel = (await expectStatus(`/api/distribution-routes/${routeToCancel.id}/reschedule`, { method: 'PUT', jar: adminJar, body: { date: isoDate(16), reason: 'Reprogramación de aceptación auditada' } }, 200, 'CP-144')).payload;

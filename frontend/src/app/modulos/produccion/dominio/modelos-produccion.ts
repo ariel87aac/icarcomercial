@@ -254,6 +254,10 @@ export interface ProductionOrderReportOption {
 }
 
 export interface ProductionOrderReportRow {
+  detailId: string;
+  startedAt: string | null;
+  completedAt: string | null;
+  productionDuration: { seconds: number | null; display: string };
   categoryName: string | null;
   productCode: string;
   productName: string;
@@ -266,6 +270,9 @@ export interface ProductionOrderReportRow {
 
 export interface ProductionOrderReport {
   order: {
+    createdAt: string | null;
+    closedAt: string | null;
+    canceledAt: string | null;
     id: string;
     code: number;
     status: ProductionConsolidationStatus;

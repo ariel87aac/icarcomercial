@@ -1,0 +1,41 @@
+{
+  "folder": "I3/E01-production",
+  "evidence": "I3-E01",
+  "label": "production",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test:acceptance:isolated",
+      "--",
+      "production"
+    ]
+  ],
+  "kind": "acceptance",
+  "files": [
+    "backend/scripts/iteration-three.acceptance.mjs"
+  ],
+  "historical": 27,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:09:05-04:00",
+  "finished": "2026-11-22T17:09:24-04:00",
+  "duration_seconds": 18.899,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "production"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 18.578
+    }
+  ],
+  "exit_code": 0
+}

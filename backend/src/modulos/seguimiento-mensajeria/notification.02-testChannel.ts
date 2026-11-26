@@ -1,3 +1,5 @@
+import { persistNotification } from './notification-persistence';
+import { CHANNEL_DISABLED_REASON } from './notification-omission';
 import { ServiceUnavailableException } from '@nestjs/common';
 import { AuthenticatedUser } from '../../compartido/interfaces/authenticated-user.interface';
 import { Order } from '../pedidos/entidades/order.entity';
@@ -43,13 +45,13 @@ export abstract class NotificationServiceParte02 extends NotificationServicePart
         httpStatus: null,
         durationMs: Date.now() - startedAt,
         providerMessageId: null,
-        response: { message: 'No existe un canal de WhatsApp activo' },
-        error: 'No existe un canal de WhatsApp activo',
+        response: { message: 'La API de Mensajes no está habilitada' },
+        error: 'La API de Mensajes no está habilitada',
       });
     }
 
     try {
-      if (!channel.encryptedToken) throw new ServiceUnavailableException('El token de LimiteAPI no está configurado');
+      if (!channel.encryptedToken) throw new ServiceUnavailableException('El token de la API de Mensajes no está configurado');
       const token = this.channelTokenCipher.decrypt(channel.encryptedToken);
       const providerResult = await this.provider.send(channel, dto.number, dto.body.trim(), token);
       return this.saveChannelTestLog({
@@ -64,7 +66,7 @@ export abstract class NotificationServiceParte02 extends NotificationServicePart
         error: providerResult.error,
       });
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Configuración de LimiteAPI no disponible';
+      const message = error instanceof Error ? error.message : 'Configuración de la API de Mensajes no disponible';
       return this.saveChannelTestLog({
         channelId: channel.id,
         actor,
@@ -79,17 +81,15 @@ export abstract class NotificationServiceParte02 extends NotificationServicePart
     }
   }
 
-  async enqueue(order: Order, link: TrackingLink | null, event: NotificationEvent, version: number, variables: TemplateVariables, eventKey?: string): Promise<Notification | null> {
-    if (!(await this.eventEnabled(event))) return null;
-    if (!(await this.channelSendingEnabled())) return null;
+  async enqueue(order: Order, link: TrackingLink | null, event: NotificationEvent, version: number, variables: TemplateVariables, eventKey?: string, scheduledAt = new Date(), omissionReason: string | null = null): Promise<Notification | null> {
+    if (!omissionReason && !(await this.eventEnabled(event))) return null;
     const template = (await this.ensureSystemTemplate(event, order.createdById)).template;
-    return this.enqueueWithTemplate(order, link, template, event, version, variables, `${order.id}:${event}:${eventKey ?? version}`);
+    return this.enqueueWithTemplate(order, link, template, event, version, variables, `${order.id}:${event}:${eventKey ?? version}`, scheduledAt, omissionReason);
   }
 
   async safeEnqueueOrderLifecycle(order: Order, event: NotificationEvent.ORDER_DRAFT | NotificationEvent.ORDER_RECEIVED | NotificationEvent.ORDER_CONFIRMED | NotificationEvent.ORDER_CANCELED, createdById: string, variables: Partial<TemplateVariables>, transitionKey = 'lifecycle'): Promise<void> {
     try {
       if (!(await this.eventEnabled(event))) return;
-      if (!(await this.channelSendingEnabled())) return;
       const template = await this.lifecycleTemplate(event, createdById);
       await this.enqueueWithTemplate(order, null, template, event, 1, this.completeVariables(order, variables), `${order.id}:${event}:${transitionKey}`);
     } catch (error) {
@@ -110,7 +110,8 @@ export abstract class NotificationServiceParte02 extends NotificationServicePart
     }
   }
 
-  protected async enqueueWithTemplate(order: Order, link: TrackingLink | null, template: NotificationTemplate, event: NotificationEvent, version: number, variables: TemplateVariables, key: string): Promise<Notification | null> {
+  protected async enqueueWithTemplate(order: Order, link: TrackingLink | null, template: NotificationTemplate, event: NotificationEvent, version: number, variables: TemplateVariables, key: string, scheduledAt = new Date(), omissionReason: string | null = null): Promise<Notification | null> {
+    omissionReason ??= await this.channelSendingEnabled() ? null : CHANNEL_DISABLED_REASON;
     const recipient = this.normalizeRecipient(order.customer.whatsapp || order.customer.phone, order.customer.countryCode);
     if (!recipient) return null;
     const idempotencyKey = event === NotificationEvent.NEXT_DELIVERY ? `${order.id}:${event}:threshold` : key;
@@ -119,9 +120,7 @@ export abstract class NotificationServiceParte02 extends NotificationServicePart
     });
     if (existing) return existing;
     const renderedBody = this.renderLifecycleRequirements(this.render(template, variables), template, event, variables);
-    try {
-      return await this.notifications.save(
-        this.notifications.create({
+    return persistNotification(this.dataSource, {
           orderId: order.id,
           paymentCode: null,
           customerId: order.customerId,
@@ -133,20 +132,13 @@ export abstract class NotificationServiceParte02 extends NotificationServicePart
           renderedBody,
           idempotencyKey,
           eventVersion: version,
-          status: NotificationStatus.PENDING,
-          scheduledAt: new Date(),
+          status: omissionReason ? NotificationStatus.OMITTED : NotificationStatus.PENDING,
+          omissionReason,
+          scheduledAt,
           nextAttemptAt: new Date(),
-          processedAt: null,
+          processedAt: omissionReason ? new Date() : null,
           providerMessageId: null,
           lastError: null,
-        }),
-      );
-    } catch (error) {
-      const duplicate = await this.notifications.findOne({
-        where: { idempotencyKey },
-      });
-      if (duplicate) return duplicate;
-      throw error;
-    }
+    });
   }
 }

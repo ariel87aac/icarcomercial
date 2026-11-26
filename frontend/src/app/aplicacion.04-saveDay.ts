@@ -1,10 +1,12 @@
-import { Customer, CustomerAccount, CustomerAddress, DistributionDay, Zone } from './compartido/modelos';
+import { activeCustomerAddresses, Customer, CustomerAccount, CustomerAddress, DistributionDay, Zone } from './compartido/modelos';
 import { AplicacionParte05 } from './aplicacion.05-setAccountStatus';
 
-import { Directive } from '@angular/core';
+import { computed, Directive } from '@angular/core';
 
 @Directive()
 export abstract class AplicacionParte04 extends AplicacionParte05 {
+  protected readonly customerInfoAddresses = computed(() => activeCustomerAddresses(this.selectedCustomer() ?? undefined));
+
   protected override saveDay(): void {
       if (this.dayForm.invalid || !this.selectedZone()) return this.dayForm.markAllAsTouched();
       this.saving.set(true);
@@ -54,7 +56,7 @@ export abstract class AplicacionParte04 extends AplicacionParte05 {
       this.selectedCustomer.set(customer);
       this.editingAddressId.set(address?.id ?? null);
       this.addressForm.reset({
-        label: address?.label ?? (customer.addresses.length ? 'Sucursal' : 'Principal'),
+        label: address?.label ?? (activeCustomerAddresses(customer).length ? 'Sucursal' : 'Principal'),
         address: address?.address ?? '',
         reference: address?.reference ?? '',
         zoneId: address?.zoneId ?? '',
@@ -112,13 +114,13 @@ export abstract class AplicacionParte04 extends AplicacionParte05 {
     }
 
   protected override setPrimaryAddress(customer: Customer, address: CustomerAddress): void {
-      if (address.status !== 'ACTIVO' || address.isPrimary) return;
+      if (this.saving() || address.status !== 'ACTIVO' || address.isPrimary) return;
       this.updateAddressFromInfo(customer, address, { isPrimary: true }, 'Domicilio predeterminado');
     }
 
   protected override inactivateAddress(customer: Customer, address: CustomerAddress): void {
-      if (address.status !== 'ACTIVO') return;
-      this.updateAddressFromInfo(customer, address, { status: 'INACTIVO' }, 'Domicilio inactivado');
+      if (this.saving() || address.status !== 'ACTIVO') return;
+      this.updateAddressFromInfo(customer, address, { status: 'INACTIVO' }, 'Domicilio eliminado');
     }
 
   private updateAddressFromInfo(

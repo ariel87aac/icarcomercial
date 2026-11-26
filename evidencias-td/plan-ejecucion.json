@@ -1,0 +1,408 @@
+[
+  {
+    "folder": "transversal/regresion-backend",
+    "evidence": "TR-REG",
+    "label": "Regresión backend y cobertura V8",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:cov",
+        "--",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/transversal/regresion-backend/vitest.json",
+        "--coverage.reporter=text",
+        "--coverage.reporter=json-summary",
+        "--coverage.reporter=html",
+        "--coverage.include=src/**/*.ts",
+        "--coverage.reportsDirectory=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/transversal/regresion-backend/coverage"
+      ]
+    ],
+    "kind": "unit",
+    "files": [
+      "backend/src/**/*.spec.ts"
+    ],
+    "historical": 166
+  },
+  {
+    "folder": "I1/E02-domicilios",
+    "evidence": "I1-E02",
+    "label": "Domicilios: pruebas unitarias específicas",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/clientes/customer-address.service.spec.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E02-domicilios/vitest.json"
+      ]
+    ],
+    "kind": "unit",
+    "files": [
+      "backend/src/modulos/clientes/customer-address.service.spec.ts"
+    ],
+    "historical": 3
+  },
+  {
+    "folder": "I1/E04-unitarias",
+    "evidence": "I1-E04",
+    "label": "Seguridad, clientes, zonas y administrador",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/seguridad",
+        "src/modulos/clientes",
+        "src/modulos/zonas-reparto",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E04-unitarias/vitest.json"
+      ],
+      [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "backend/scripts/recover-admin.test.mjs",
+        "backend/scripts/bootstrap-production-admin.test.mjs"
+      ]
+    ],
+    "kind": "unit",
+    "files": [
+      "backend/src/modulos/seguridad",
+      "backend/src/modulos/clientes",
+      "backend/src/modulos/zonas-reparto",
+      "backend/scripts/recover-admin.test.mjs",
+      "backend/scripts/bootstrap-production-admin.test.mjs"
+    ],
+    "historical": null
+  },
+  {
+    "folder": "I2/E02-unitarias",
+    "evidence": "I2-E02",
+    "label": "Pedidos, precios, validación e inventario",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/pedidos",
+        "src/modulos/almacen",
+        "src/modulos/productos",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I2/E02-unitarias/vitest.json"
+      ]
+    ],
+    "kind": "unit",
+    "files": [
+      "backend/src/modulos/pedidos",
+      "backend/src/modulos/almacen",
+      "backend/src/modulos/productos"
+    ],
+    "historical": null
+  },
+  {
+    "folder": "I3/E06-arquitectura",
+    "evidence": "I3-E06",
+    "label": "Arquitectura y composición de Producción",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "production-architecture.spec.ts",
+        "production-composition.spec.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I3/E06-arquitectura/vitest.json"
+      ]
+    ],
+    "kind": "unit",
+    "files": [
+      "backend/src/modulos/produccion/production-architecture.spec.ts",
+      "backend/src/modulos/produccion/production-composition.spec.ts"
+    ],
+    "historical": 19
+  },
+  {
+    "folder": "I5/E02-unitarias",
+    "evidence": "I5-E02",
+    "label": "Adaptador, cola y configuración de mensajería simulados",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/seguimiento-mensajeria",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I5/E02-unitarias/vitest.json"
+      ]
+    ],
+    "kind": "unit",
+    "files": [
+      "backend/src/modulos/seguimiento-mensajeria"
+    ],
+    "historical": null
+  },
+  {
+    "folder": "I6/E02-unitarias",
+    "evidence": "I6-E02",
+    "label": "Cálculos y documentos de ventas y cobranzas",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/ventas-cobranzas",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I6/E02-unitarias/vitest.json"
+      ]
+    ],
+    "kind": "unit",
+    "files": [
+      "backend/src/modulos/ventas-cobranzas"
+    ],
+    "historical": null
+  },
+  {
+    "folder": "I1/E01-admin-recovery",
+    "evidence": "I1-E01",
+    "label": "admin-recovery",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "admin-recovery"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/recover-admin.acceptance.mjs"
+    ],
+    "historical": 9
+  },
+  {
+    "folder": "I2/E01-orders",
+    "evidence": "I2-E01",
+    "label": "orders",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "orders"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/iteration-two.acceptance.mjs"
+    ],
+    "historical": 47
+  },
+  {
+    "folder": "I3/E01-production",
+    "evidence": "I3-E01",
+    "label": "production",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "production"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/iteration-three.acceptance.mjs"
+    ],
+    "historical": 27
+  },
+  {
+    "folder": "I3/E02-production-plant",
+    "evidence": "I3-E02",
+    "label": "production-plant",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "production-plant"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/production-plant.acceptance.mjs"
+    ],
+    "historical": 12
+  },
+  {
+    "folder": "I3/E03-production-scope",
+    "evidence": "I3-E03",
+    "label": "production-scope",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "production-scope"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/production-tracking-scope.acceptance.mjs"
+    ],
+    "historical": null
+  },
+  {
+    "folder": "I3/E04-stock-requests",
+    "evidence": "I3-E04",
+    "label": "stock-requests",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "stock-requests"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/stock-replenishment.acceptance.mjs"
+    ],
+    "historical": 6
+  },
+  {
+    "folder": "transversal/flujo-unificado",
+    "evidence": "TR-WF",
+    "label": "workflow",
+    "commands": [
+      [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "workflow"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/order-workflow.acceptance.mjs"
+    ],
+    "historical": 22
+  },
+  {
+    "folder": "I1/E03-iteration-one",
+    "evidence": "I1-E03",
+    "label": "iteration-one",
+    "commands": [
+      [
+        "node",
+        "evidencias-td/herramientas/aceptacion-adicional.mjs",
+        "iteration-one"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/iteration-one.acceptance.mjs"
+    ],
+    "historical": null
+  },
+  {
+    "folder": "I4/E01-iteration-four",
+    "evidence": "I4-E01",
+    "label": "iteration-four",
+    "commands": [
+      [
+        "node",
+        "evidencias-td/herramientas/aceptacion-adicional.mjs",
+        "iteration-four"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/iteration-four.acceptance.mjs"
+    ],
+    "historical": 46
+  },
+  {
+    "folder": "I5/E01-iteration-five",
+    "evidence": "I5-E01",
+    "label": "iteration-five",
+    "commands": [
+      [
+        "node",
+        "evidencias-td/herramientas/aceptacion-adicional.mjs",
+        "iteration-five"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/iteration-five.acceptance.mjs"
+    ],
+    "historical": null
+  },
+  {
+    "folder": "I6/E01-iteration-six",
+    "evidence": "I6-E01",
+    "label": "iteration-six",
+    "commands": [
+      [
+        "node",
+        "evidencias-td/herramientas/aceptacion-adicional.mjs",
+        "iteration-six"
+      ]
+    ],
+    "kind": "acceptance",
+    "files": [
+      "backend/scripts/iteration-six.acceptance.mjs"
+    ],
+    "historical": null
+  }
+]

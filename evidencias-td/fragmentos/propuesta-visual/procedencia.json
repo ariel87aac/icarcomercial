@@ -1,0 +1,27 @@
+{
+  "documento_fuente": "/Users/ariel/Downloads/Trabajo_Dirigido_ICAR_TRABAJANDO-3.docx",
+  "sha256_documento": "a9d8e827224616ab29f2e110d6c520db2ccfb64b8d092b73506f20bcc310b608",
+  "archivo_codigo": "backend/src/modulos/produccion/infraestructura/receive-production.writer.ts",
+  "sha256_codigo": "900ceb1338a6e331bba99eded94d73845e4555cf76f5c53728c8de9712ccb9bc",
+  "rangos": [
+    [
+      56,
+      66
+    ],
+    [
+      73,
+      80
+    ]
+  ],
+  "omision": [
+    67,
+    72
+  ],
+  "commit_archivo": "d0e29b0",
+  "head": "fbad7a8",
+  "lineas_con_marcador": 20,
+  "lineas_sin_cambios": 19,
+  "fecha": "2026-11-24",
+  "opcion_recomendada": "B",
+  "documento_original_modificado": false
+}

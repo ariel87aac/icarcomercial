@@ -1,0 +1,18 @@
+Commit fbad7a8 | 2026-11-22T17:08:29-04:00
+npm --prefix backend run test:acceptance:isolated -- admin-recovery
+npm notice run icar-backend@0.1.0 test:acceptance:isolated
+npm notice run node scripts/orders-isolated.acceptance.mjs admin-recovery
+Aceptación aislada: icar-acceptance-1795381710117-87783
+Ejecutando admin-recovery...
+✓ crea administrador y permite iniciar sesión por HTTP
+✓ restablece contraseña, estado y rol; revoca sesiones y tokens anteriores
+✓ puede repetirse sin duplicar la cuenta
+✓ recupera por ID cuando se cambiaron usuario y correo
+✓ rechaza colisiones y un ID incorrecto sin alterar el administrador
+✓ no convierte cuentas de clientes en administradores
+✓ revierte todos los cambios si falla la auditoría dentro de la transacción
+✓ registra auditoría sin contraseña
+✓ el comando CLI utiliza las variables de entorno y no imprime la contraseña
+9 comprobaciones de recuperación de administrador aprobadas.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381710117-87783
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381710117-87783

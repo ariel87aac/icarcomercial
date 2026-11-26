@@ -1,0 +1,2 @@
+npm --prefix backend run test -- src/modulos/seguridad src/modulos/clientes src/modulos/zonas-reparto --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E04-unitarias/vitest.json
+node --test --test-reporter=tap backend/scripts/recover-admin.test.mjs backend/scripts/bootstrap-production-admin.test.mjs

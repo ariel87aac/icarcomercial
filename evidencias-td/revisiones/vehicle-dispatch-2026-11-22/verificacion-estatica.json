@@ -1,0 +1,29 @@
+[
+  {
+    "comando": [
+      "node",
+      "--check",
+      "backend/scripts/iteration-four.acceptance.mjs"
+    ],
+    "exit_code": 0,
+    "salida": ""
+  },
+  {
+    "comando": [
+      "node",
+      "--check",
+      "backend/scripts/order-workflow.acceptance.mjs"
+    ],
+    "exit_code": 0,
+    "salida": ""
+  },
+  {
+    "comando": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "salida": ""
+  }
+]

@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:59:44-04:00
+npm --prefix backend run calidad
+✔ rechaza identidad inválida y argumentos desconocidos (0.17625ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.576334
+npm notice run icar-backend@0.1.0 test:bootstrap:admin
+npm notice run node --test scripts/bootstrap-production-admin.test.mjs
+✔ acepta credenciales de bootstrap solo con confirmación de producción y destino ICAR (0.533792ms)
+✔ rechaza activación ausente, entorno no producción, destino distinto y contraseña débil (0.31675ms)
+✔ crea la primera cuenta y confirma auditoría dentro de la transacción (256.927542ms)
+✔ rechaza la segunda creación y revierte sin insertar otra cuenta (245.353834ms)
+✔ revierte si falta el rol administrador (255.187833ms)
+✔ revierte la transacción si la base de datos falla durante la inserción (255.253625ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1077.42575

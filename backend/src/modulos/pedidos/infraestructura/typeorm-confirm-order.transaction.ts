@@ -13,6 +13,8 @@ import { InventoryReservation } from '../../almacen/entidades/inventory-reservat
 import { InventoryReservationStatus } from '../../almacen/entidades/inventory.enums';
 import { Stock } from '../../almacen/entidades/stock.entity';
 import { OrderDetailsService } from '../aplicacion/order-details.service';
+import { OrderMessageOutboxService } from '../../seguimiento-mensajeria/order-message-outbox.service';
+import { NotificationEvent } from '../../seguimiento-mensajeria/entidades/tracking.enums';
 
 @Injectable()
 export class TypeOrmConfirmOrderTransaction extends OrderConfirmationPort {
@@ -20,6 +22,7 @@ export class TypeOrmConfirmOrderTransaction extends OrderConfirmationPort {
     private readonly dataSource: DataSource,
     private readonly orderDetailsService: OrderDetailsService,
     private readonly validation: TypeOrmOrderValidationAdapter,
+    private readonly messages: OrderMessageOutboxService,
   ) {
     super();
   }
@@ -154,6 +157,7 @@ export class TypeOrmConfirmOrderTransaction extends OrderConfirmationPort {
           metadata: { customerId: customer.id, total: total.toFixed(2), origin: input.origin },
         }),
       );
+      await this.messages.record(manager, id, NotificationEvent.ORDER_CONFIRMED, input.reservationUserId);
     });
   }
 }

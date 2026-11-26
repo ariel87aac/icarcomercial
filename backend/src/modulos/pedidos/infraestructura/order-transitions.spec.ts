@@ -1,3 +1,4 @@
+import { OrderMessageOutboxService } from '../../seguimiento-mensajeria/order-message-outbox.service';
 import { TypeOrmOrderValidationAdapter } from './typeorm-order-validation.adapter';
 import { describe, expect, it, vi } from 'vitest';
 import { DataSource, EntityManager } from 'typeorm';
@@ -21,6 +22,7 @@ const sendInput = {
   origin: OrderOrigin.INTERNAL,
   observation: 'Revisar',
   tokenHash: 'hashed-token',
+  confirmationUrl: 'https://icar.test/confirmar-pedido/token',
   total: '10.00',
   expiresAt: new Date('2030-01-01'),
   details: [],
@@ -94,7 +96,9 @@ function setup(status: OrderStatus = OrderStatus.CONFIRMED) {
       work(manager as unknown as EntityManager),
     ),
   } as unknown as DataSource;
+  const messages = { record: vi.fn().mockResolvedValue(undefined) } as unknown as OrderMessageOutboxService;
   return {
+    messages,
     order,
     stock,
     reservation,
@@ -108,8 +112,8 @@ function setup(status: OrderStatus = OrderStatus.CONFIRMED) {
     audit,
     dataSource,
     manager,
-    cancel: new TypeOrmOrderCancellationAdapter(dataSource),
-    submit: new TypeOrmOrderSubmissionAdapter(dataSource),
+    cancel: new TypeOrmOrderCancellationAdapter(dataSource, messages),
+    submit: new TypeOrmOrderSubmissionAdapter(dataSource, messages),
   };
 }
 

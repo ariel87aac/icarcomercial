@@ -1,0 +1,1 @@
+npm --prefix backend run test -- src/modulos/clientes/customer-address.service.spec.ts --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E02-domicilios/vitest.json

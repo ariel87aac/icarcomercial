@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:08:46-04:00
+npm --prefix backend run test:acceptance:isolated -- orders
+✓ CP-19 el personal comercial registra un pedido para un cliente autorizado
+✓ CP-20 se rechaza una entrega cuyo cierre configurable ya finalizó
+✓ CP-21 se rechaza una fecha incompatible con el día del domicilio
+✓ CP-39 el cliente puede agregar o modificar cantidades en un pedido Recibido mientras el cierre siga abierto
+✓ CP-22 enviar un Borrador registra el estado Recibido con usuario y fecha
+✓ CP-23 la devolución conserva la observación y ambos estados
+✓ CP-29 ingresos y ajustes conservan saldos, motivo, usuario y fecha
+✓ CP-30 un ajuste que dejaría saldo negativo se rechaza sin alterar el inventario
+✓ CP-25 la confirmación con saldo suficiente reserva toda la cantidad
+✓ CP-24 el pedido Confirmado conserva su versión y rechaza cambios
+✓ CP-32 el historial conserva cronológicamente todos los estados y responsables
+✓ CP-26 el pedido compromete toda la cantidad, conserva la cobertura física y muestra el déficit negativo
+✓ CP-27 confirmaciones simultáneas comprometen todos los pedidos y calculan la cobertura física sin colisiones
+✓ CP-31 el disponible negativo equivale al físico menos todo lo reservado y activa la alerta de abastecimiento
+✓ CP-121 Almacén ordena por código ascendente y permite combinar búsqueda, categoría y línea
+✓ CP-33 un Borrador se cancela sin eliminarse, conserva el motivo y no admite otra cancelación
+✓ CP-34 el cliente cancela su pedido Recibido y la transición queda en el historial
+✓ CP-35 cancelar un Confirmado libera la reserva, aumenta el disponible y no modifica la cantidad física
+✓ CP-40 al vencer el cierre se bloquea la edición y se permite reprogramar a la siguiente fecha o cancelar
+✓ CP-28 un error durante la confirmación revierte reservas, historial y estado
+
+47 comprobaciones de aceptación de la segunda iteración superadas.
+Datos conservados hasta retirar el entorno temporal.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381727037-88181
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381727037-88181

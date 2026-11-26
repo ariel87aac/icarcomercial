@@ -1,0 +1,28 @@
+Commit fbad7a8 | 2026-11-22T17:09:47-04:00
+npm --prefix backend run test -- src/modulos/seguridad src/modulos/clientes src/modulos/zonas-reparto --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E04-unitarias/vitest.json
+node --test --test-reporter=tap backend/scripts/recover-admin.test.mjs backend/scripts/bootstrap-production-admin.test.mjs
+  ---
+  duration_ms: 0.179584
+  type: 'test'
+  ...
+# Subtest: rechaza contraseñas ausentes, cortas o truncables por bcrypt
+ok 9 - rechaza contraseñas ausentes, cortas o truncables por bcrypt
+  ---
+  duration_ms: 0.305833
+  type: 'test'
+  ...
+# Subtest: rechaza identidad inválida y argumentos desconocidos
+ok 10 - rechaza identidad inválida y argumentos desconocidos
+  ---
+  duration_ms: 0.243833
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1113.018042

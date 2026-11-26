@@ -1,0 +1,47 @@
+{
+  "folder": "I1/E02-domicilios",
+  "evidence": "I1-E02",
+  "label": "Domicilios: pruebas unitarias específicas",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test",
+      "--",
+      "src/modulos/clientes/customer-address.service.spec.ts",
+      "--reporter=verbose",
+      "--reporter=json",
+      "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E02-domicilios/vitest.json"
+    ]
+  ],
+  "kind": "unit",
+  "files": [
+    "backend/src/modulos/clientes/customer-address.service.spec.ts"
+  ],
+  "historical": 3,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:09:46-04:00",
+  "finished": "2026-11-22T17:09:47-04:00",
+  "duration_seconds": 0.81,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/clientes/customer-address.service.spec.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E02-domicilios/vitest.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.768
+    }
+  ],
+  "exit_code": 0
+}

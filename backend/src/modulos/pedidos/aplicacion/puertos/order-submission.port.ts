@@ -10,6 +10,7 @@ export interface SendOrderInput extends ReturnOrderInput {
   origin: OrderOrigin;
   total: string;
   tokenHash: string;
+  confirmationUrl: string;
   expiresAt: Date;
   details: DraftDetailInput[];
 }

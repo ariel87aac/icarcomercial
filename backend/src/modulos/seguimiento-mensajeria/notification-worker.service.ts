@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
 import { TrackingService } from './tracking.service';
 import { NotificationService } from './notification.service';
+import { OrderMessagePublisherService } from './order-message-publisher.service';
 
 @Injectable()
 export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy {
@@ -14,6 +15,7 @@ export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy 
     private readonly notifications: NotificationService,
     private readonly config: ConfigService,
     private readonly tracking: TrackingService,
+    private readonly orderMessages: OrderMessagePublisherService,
   ) {}
 
   onModuleInit(): void {
@@ -21,7 +23,7 @@ export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy 
     const interval = this.config.get<number>('NOTIFICATION_WORKER_POLL_MS', 5000);
     this.timer = setInterval(() => void this.drain(), interval);
     this.timer.unref();
-    void this.recoverInterrupted();
+    void this.drain();
   }
 
   onModuleDestroy(): void {
@@ -32,6 +34,8 @@ export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy 
     if (this.running) return;
     this.running = true;
     try {
+      await this.recoverInterrupted();
+      await this.orderMessages.flushPending();
       await this.tracking.refreshStock(`workflow.reconcile:${randomUUID()}`);
       await this.tracking.flushPendingUpdates();
       for (let processed = 0; processed < 20; processed += 1) {
@@ -53,7 +57,6 @@ export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy 
       if (total > 0) {
         this.logger.warn(`Se conciliaron ${total} notificaciones interrumpidas: ${recovered.sent} enviadas, ${recovered.retried} reintentables y ${recovered.failed} fallidas`);
       }
-      await this.drain();
     } catch (error) {
       this.logger.error('No fue posible recuperar las notificaciones interrumpidas', error instanceof Error ? error.stack : undefined);
     }

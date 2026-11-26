@@ -1,0 +1,18 @@
+Fecha inicio: 2026-11-22T17:59:27-04:00
+Zona: America/La_Paz
+Commit: fbad7a810a238ced4a38badbf2dde9d29edb3213
+git log -1 --format="%h %cd": fbad7a8 Sun Nov 22 16:43:31 2026 -0400
+git status --porcelain:
+M backend/scripts/iteration-four.acceptance.mjs
+ M backend/scripts/order-workflow.acceptance.mjs
+?? evidencias-td/
+Node local: v26.5.0
+npm: 12.0.1
+SO: macOS-26.6.2-arm64-arm-64bit
+Variables de conexión heredadas: eliminadas; no se carga .env operativo.
+NOTIFICATION_WORKER_ENABLED=false; sin credenciales reales del proveedor.
+BD: contenedor exclusivo, host database, PostgreSQL tmpfs; red --internal; sin puertos publicados.
+DATABASE_USER=icar_acceptance; DATABASE_PASSWORD=[OCULTO]; JWT_SECRET=[OCULTO]; CHANNEL_CREDENTIALS_KEY=[OCULTO].
+Docker cliente=29.6.1 servidor=29.6.1
+icar-sistema-comercial-backend:latest: sha256:489ae6c68b8613126b2c84b6f9dc3274f3c71dcd2f5749d30cc11d925fb501a3
+icar-sistema-comercial-database:latest: sha256:5c223a272896e76ba5fc122f4fb37256101eca1a8357a40db3f20d703227677f

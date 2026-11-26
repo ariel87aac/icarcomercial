@@ -1,0 +1,42 @@
+{
+  "folder": "revisiones/vehicle-dispatch-2026-11-22/R2/TR-WF",
+  "evidence": "TR-WF-R2",
+  "label": "workflow",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test:acceptance:isolated",
+      "--",
+      "workflow"
+    ]
+  ],
+  "kind": "acceptance",
+  "files": [
+    "backend/scripts/order-workflow.acceptance.mjs"
+  ],
+  "historical": 22,
+  "base_evidence": "TR-WF",
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T18:01:54-04:00",
+  "finished": "2026-11-22T18:02:13-04:00",
+  "duration_seconds": 19.455,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "workflow"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 19.218
+    }
+  ],
+  "exit_code": 0
+}

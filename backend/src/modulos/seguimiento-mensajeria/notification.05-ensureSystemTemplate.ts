@@ -5,8 +5,7 @@ import { sanitizeSecrets } from '../../compartido/utilidades/secret-sanitizer.ut
 import { ChannelSetting } from './entidades/channel-setting.entity';
 import { ChannelTestLog } from './entidades/channel-test-log.entity';
 import { NotificationTemplate } from './entidades/notification-template.entity';
-import { Notification } from './entidades/notification.entity';
-import { NotificationAttemptStatus, NotificationEvent, NotificationStatus } from './entidades/tracking.enums';
+import { NotificationEvent } from './entidades/tracking.enums';
 import { NotificationServiceBase } from './notification.base';
 
 export const AUTHORIZED_TEMPLATE_VARIABLES = ['trackingUrl', 'orderReference', 'publicStatus', 'pendingStops', 'estimatedFrom', 'estimatedUntil', 'customerName', 'confirmationUrl', 'productList', 'orderTotal', 'deliveryDate', 'cancellationReason'] as const;
@@ -233,26 +232,6 @@ export abstract class NotificationServiceParte05 extends NotificationServiceBase
     const normalized = value.replace(/\D/g, '');
     if (normalized.length <= 4) return '•'.repeat(normalized.length);
     return `${'•'.repeat(normalized.length - 4)}${normalized.slice(-4)}`;
-  }
-
-  protected async finishFailure(item: Notification, status: number | null, response: Record<string, unknown>, error: string, recoverable: boolean, maxRetries: number, retryDelaySeconds = 60): Promise<void> {
-    const attemptNumber = item.attempts.length + 1;
-    const willRetry = recoverable && attemptNumber <= maxRetries;
-    await this.attempts.save(
-      this.attempts.create({
-        notificationId: item.id,
-        attemptNumber,
-        status: willRetry ? NotificationAttemptStatus.RECOVERABLE_FAILURE : NotificationAttemptStatus.DEFINITIVE_FAILURE,
-        httpStatus: status,
-        sanitizedResponse: response,
-      }),
-    );
-    await this.notifications.update(item.id, {
-      status: willRetry ? NotificationStatus.RETRY : NotificationStatus.FAILED,
-      nextAttemptAt: new Date(Date.now() + retryDelaySeconds * 1000),
-      processedAt: willRetry ? null : new Date(),
-      lastError: error.slice(0, 500),
-    });
   }
 
   protected assertWebhookAuthorization(value: string | undefined): void {

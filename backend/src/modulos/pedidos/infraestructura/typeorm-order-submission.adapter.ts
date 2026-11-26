@@ -9,9 +9,11 @@ import { OrderConfirmationLink } from '../entidades/order-confirmation-link.enti
 
 import { SendOrderInput, ReturnOrderInput } from '../aplicacion/puertos/order-submission.port';
 import { OrderSubmissionPort } from '../aplicacion/puertos/order-submission.port';
+import { OrderMessageOutboxService } from '../../seguimiento-mensajeria/order-message-outbox.service';
+import { NotificationEvent } from '../../seguimiento-mensajeria/entidades/tracking.enums';
 @Injectable()
 export class TypeOrmOrderSubmissionAdapter extends OrderSubmissionPort {
-  constructor(private readonly dataSource: DataSource) {
+  constructor(private readonly dataSource: DataSource, private readonly messages: OrderMessageOutboxService) {
     super();
   }
   async send(id: string, input: SendOrderInput): Promise<void> {
@@ -59,6 +61,8 @@ export class TypeOrmOrderSubmissionAdapter extends OrderSubmissionPort {
           observation: input.observation,
         }),
       );
+      await this.messages.record(manager, id, NotificationEvent.ORDER_RECEIVED, input.actorId,
+        input.confirmationUrl, input.tokenHash);
     });
   }
   async returnToDraft(id: string, input: ReturnOrderInput): Promise<void> {

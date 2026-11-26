@@ -42,7 +42,7 @@ describe('NotificationService - estado global del canal', () => {
   it('permite guardar un canal deshabilitado conservando la credencial cifrada', async () => {
     const create = vi.fn((value) => value);
     const save = vi.fn(async (value) => ({ ...value, id: 'canal-2' }));
-    const update = vi.fn().mockResolvedValue(undefined);
+    const update = vi.fn().mockResolvedValue({ affected: 0 });
     const subject = Object.create(NotificationService.prototype) as NotificationService;
     Object.assign(subject, {
       latestChannelWithCredential: vi.fn().mockResolvedValue({
@@ -52,7 +52,7 @@ describe('NotificationService - estado global del canal', () => {
       }),
       dataSource: {
         transaction: (work: (manager: { getRepository: () => { create: typeof create; save: typeof save; update: typeof update } }) => unknown) =>
-          work({ getRepository: () => ({ create, save, update }) }),
+          work({ getRepository: () => ({ create, save, update }), query: vi.fn() } as never),
       },
       channels: { findOneOrFail: vi.fn().mockResolvedValue(channel) },
       audit: { record: vi.fn().mockResolvedValue(undefined) },
@@ -85,7 +85,7 @@ describe('NotificationService - estado global del canal', () => {
       },
       dataSource: {
         transaction: (work: (manager: { getRepository: () => { update: typeof update } }) => unknown) =>
-          work({ getRepository: () => ({ update }) }),
+          work({ getRepository: () => ({ update }), query: vi.fn() } as never),
       },
       audit,
     });

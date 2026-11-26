@@ -1,0 +1,41 @@
+{
+  "folder": "I3/E02-production-plant",
+  "evidence": "I3-E02",
+  "label": "production-plant",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test:acceptance:isolated",
+      "--",
+      "production-plant"
+    ]
+  ],
+  "kind": "acceptance",
+  "files": [
+    "backend/scripts/production-plant.acceptance.mjs"
+  ],
+  "historical": 12,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:09:24-04:00",
+  "finished": "2026-11-22T17:09:40-04:00",
+  "duration_seconds": 15.679,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "production-plant"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 15.36
+    }
+  ],
+  "exit_code": 0
+}

@@ -1,4 +1,4 @@
-import { workflowLabel } from '../../../../pedidos/dominio/order-workflow';
+import { workflowLabel, workflowStyle } from '../../../../pedidos/dominio/order-workflow';
 import { HttpClient } from '@angular/common/http';
 import { inject, input, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
@@ -186,7 +186,7 @@ protected readonly http = inject(HttpClient);
 
   protected readonly dispatchSearch = signal('');
 
-  protected readonly dispatchStatusFilter = signal<VehicleDispatchStatus | null>(null);
+  protected readonly dispatchStatusFilter = signal<VehicleDispatchStatus | null>('ACTIVO');
 
   protected readonly preparationStatuses = [
       { label: 'Pendiente', value: 'PENDIENTE' }, { label: 'En preparación', value: 'EN_PREPARACION' },
@@ -250,4 +250,5 @@ protected readonly http = inject(HttpClient);
   protected readonly rescheduleForm = this.fb.nonNullable.group({ date: ['', Validators.required], reason: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1000)]] });
 
   protected readonly workflowLabel=workflowLabel;
+  protected readonly workflowStyle=workflowStyle;
 }

@@ -12,10 +12,12 @@ import {
 import { DistributionParte03 } from './distribution.03-preparationSeverity';
 import { distributionStatusLabel } from './distribution-labels';
 
-import { Directive } from '@angular/core';
+import { Directive, signal } from '@angular/core';
 
 @Directive()
 export abstract class DistributionOperacionesRutaB extends DistributionParte03 {
+  protected readonly completedDelivery = signal<RouteDelivery | null>(null);
+
   protected routeAllVisitsCompleted(route: DistributionRoute): boolean {
     return route.deliveries.length > 0 && route.deliveries.every((delivery) => delivery.status === 'VISITADA');
   }
@@ -55,6 +57,7 @@ export abstract class DistributionOperacionesRutaB extends DistributionParte03 {
   }
 
   protected override registerVisit(rejected = false): void {
+        if (this.saving()) return;
         const delivery = this.selectedDelivery();
         if (!delivery || this.visitForm.invalid) return this.visitForm.markAllAsTouched();
         if (rejected) this.visitDetails.controls.forEach((control) => control.get('deliveredQuantity')?.setValue(0));
@@ -91,6 +94,9 @@ export abstract class DistributionOperacionesRutaB extends DistributionParte03 {
             this.saving.set(false);
             this.visitDialog.set(false);
             this.selectedRoute.set(route);
+            const recordedDelivery = route.deliveries.find((item) => item.id === delivery.id) ?? delivery;
+            this.selectedDelivery.set(recordedDelivery);
+            if (!rejected) this.completedDelivery.set(recordedDelivery);
             this.assignedRoutes.update((items) => items.map((item) => item.id === route.id ? route : item));
             this.saved(route.generatedSale ? 'Entrega y nota de venta registradas' : 'Pedido rechazado', route.generatedSale ? `Venta ${route.generatedSale.code} · Bs ${route.generatedSale.total} · vence ${route.generatedSale.dueDate}` : delivery.order.code);
             this.renderMapSoon('assigned-route-map');

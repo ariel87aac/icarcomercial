@@ -40,6 +40,7 @@ function drawContext(doc: PDFKit.PDFDocument, options: IcarReportOptions, y: num
   doc.fillColor(COLORS.text).font(ICAR_REPORT_THEME.fonts.bold).text((options.contextLabel ?? 'ÁREAS').toUpperCase(), contextX, y);
   doc.fillColor(COLORS.muted).font(ICAR_REPORT_THEME.fonts.regular).text(options.filterLabel, contextX + 50, y, { width: doc.page.width - contextX - MARGIN - 50, lineBreak: false, ellipsis: true });
   const metricY = y + 22;
+  if (!options.metrics.length) return drawMetadata(doc, options, metricY, style);
   const gap = 10;
   const width = (doc.page.width - MARGIN * 2 - gap * Math.max(options.metrics.length - 1, 0)) / Math.max(options.metrics.length, 1);
   options.metrics.forEach((metric, index) => {
@@ -49,10 +50,29 @@ function drawContext(doc: PDFKit.PDFDocument, options: IcarReportOptions, y: num
     doc.fillColor(COLORS.muted).font(ICAR_REPORT_THEME.fonts.bold).fontSize(6.5).text(metric.label.toUpperCase(), x + 10, metricY + 8, { width: width - 20 });
     doc.fillColor(COLORS.darkBlue).font(ICAR_REPORT_THEME.fonts.bold).fontSize(14).text(String(metric.value), x + 10, metricY + 20, { width: width - 20 });
   });
-  return metricY + 55;
+  return drawMetadata(doc, options, metricY + 55, style);
 }
 
-function drawTableHeader(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], y: number, style: PdfStyle): number {
+function drawMetadata(doc: PDFKit.PDFDocument, options: IcarReportOptions, y: number, style: PdfStyle): number {
+  const items = options.metadata ?? [];
+  const width = (doc.page.width - MARGIN * 2 - 16) / 2;
+  for (let index = 0; index < items.length; index += 2) {
+    let height = 0;
+    for (const [column, item] of items.slice(index, index + 2).entries()) {
+      const x = MARGIN + column * (width + 16);
+      doc.fillColor(style.colors.text).font(ICAR_REPORT_THEME.fonts.bold).fontSize(7)
+        .text(item.label.toUpperCase(), x, y, { width });
+      doc.font(ICAR_REPORT_THEME.fonts.regular).fontSize(8);
+      const value = displayValue(item.value);
+      height = Math.max(height, doc.heightOfString(value, { width }) + 23);
+      doc.text(value, x, y + 12, { width });
+    }
+    y += height;
+  }
+  return y;
+}
+
+function drawTableHeader(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], y: number, style: PdfStyle, fontSize?: number): number {
   const COLORS = style.colors;
   let x = MARGIN;
   const tableWidth = columns.reduce((sum, column) => sum + column.width, 0);
@@ -63,16 +83,16 @@ function drawTableHeader(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], y
   }
   for (const column of columns) {
     const padding = compactPage(doc) ? 3 : 4;
-    doc.fillColor(style.inkSaving ? COLORS.text : COLORS.white).font(ICAR_REPORT_THEME.fonts.bold).fontSize(compactPage(doc) ? 5.4 : 6.2)
+    doc.fillColor(style.inkSaving ? COLORS.text : COLORS.white).font(ICAR_REPORT_THEME.fonts.bold).fontSize(fontSize ? fontSize - 0.4 : compactPage(doc) ? 5.4 : 6.2)
       .text(column.label.toUpperCase(), x + padding, y + 8, { width: column.width - padding * 2, align: column.align ?? 'left', lineBreak: false, ellipsis: true });
     x += column.width;
   }
   return y + 24;
 }
 
-function rowHeight(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], row: IcarReportRow, maximum = 36): number {
+function rowHeight(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], row: IcarReportRow, maximum = 36, fontSize?: number): number {
   const padding = compactPage(doc) ? 3 : 4;
-  doc.font(ICAR_REPORT_THEME.fonts.regular).fontSize(compactPage(doc) ? 5.8 : 6.8);
+  doc.font(ICAR_REPORT_THEME.fonts.regular).fontSize(fontSize ?? (compactPage(doc) ? 5.8 : 6.8));
   const height = columns.reduce((maximum, column) => {
     const text = displayValue(row.values[column.key]);
     return Math.max(maximum, doc.heightOfString(text, { width: column.width - padding * 2, align: column.align ?? 'left' }) + 9);
@@ -80,14 +100,14 @@ function rowHeight(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], row: Ic
   return Math.min(Math.max(height, 21), maximum);
 }
 
-function drawRow(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], row: IcarReportRow, y: number, alternate: boolean, maximum: number | undefined, style: PdfStyle): number {
+function drawRow(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], row: IcarReportRow, y: number, alternate: boolean, maximum: number | undefined, style: PdfStyle, fontSize?: number): number {
   const COLORS = style.colors;
-  const height = rowHeight(doc, columns, row, maximum);
+  const height = rowHeight(doc, columns, row, maximum, fontSize);
   if (alternate && !style.inkSaving) doc.rect(MARGIN, y, columns.reduce((sum, column) => sum + column.width, 0), height).fill(COLORS.alternate);
   let x = MARGIN;
   const padding = compactPage(doc) ? 3 : 4;
   for (const column of columns) {
-    doc.fillColor(COLORS.text).font(column.key === 'quantity' ? ICAR_REPORT_THEME.fonts.bold : ICAR_REPORT_THEME.fonts.regular).fontSize(compactPage(doc) ? 5.8 : 6.8)
+    doc.fillColor(COLORS.text).font(column.key === 'quantity' ? ICAR_REPORT_THEME.fonts.bold : ICAR_REPORT_THEME.fonts.regular).fontSize(fontSize ?? (compactPage(doc) ? 5.8 : 6.8))
       .text(displayValue(row.values[column.key]), x + padding, y + 6, { width: column.width - padding * 2, height: height - 7, align: column.align ?? 'left', ellipsis: true });
     doc.moveTo(x, y + height).lineTo(x + column.width, y + height).strokeColor(COLORS.border).lineWidth(0.4).stroke();
     x += column.width;
@@ -95,13 +115,22 @@ function drawRow(doc: PDFKit.PDFDocument, columns: IcarReportColumn[], row: Icar
   return y + height;
 }
 
-function drawGroup(doc: PDFKit.PDFDocument, title: string, columns: IcarReportColumn[], y: number, groupLabel: string | undefined, style: PdfStyle): number {
+function drawGroup(doc: PDFKit.PDFDocument, title: string, columns: IcarReportColumn[], y: number, groupLabel: string | undefined, style: PdfStyle, centered = false, continuation = false): number {
   const COLORS = style.colors;
   groupLabel ??= 'ÁREA';
   const width = columns.reduce((sum, column) => sum + column.width, 0);
+  if (centered) {
+    doc.fillColor(COLORS.text).font(ICAR_REPORT_THEME.fonts.bold).fontSize(8)
+      .text(`${groupLabel.toUpperCase()}${continuation ? ' · CONTINUACIÓN' : ''}`, MARGIN, y + 6, { width, align: 'center' });
+    const heading = title.toLocaleUpperCase('es');
+    doc.fontSize(22);
+    const height = doc.heightOfString(heading, { width: width - 16, align: 'center' });
+    doc.text(heading, MARGIN + 8, y + 22, { width: width - 16, align: 'center' });
+    return y + 22 + height + 14;
+  }
   if (!style.inkSaving) doc.rect(MARGIN, y, width, 20).fill(COLORS.group);
   doc.fillColor(COLORS.darkBlue).font(ICAR_REPORT_THEME.fonts.bold).fontSize(7.2)
-    .text(`${groupLabel}: ${title}`, MARGIN + 7, y + 6, { width: width - 14, lineBreak: false, ellipsis: true });
+    .text(`${groupLabel}: ${title}${continuation ? ' (continuación)' : ''}`, MARGIN + 7, y + 6, { width: width - 14, lineBreak: false, ellipsis: true });
   return y + 20;
 }
 
@@ -119,7 +148,18 @@ export function createIcarPdfReport(options: IcarReportOptions): Promise<Buffer>
     doc.on('error', reject);
   });
   let y = drawContext(doc, options, drawHeader(doc, options, false, style), style);
-  y = drawTableHeader(doc, options.columns, y, style);
+  const centeredGroups = options.pdfGroupHeading === 'centered';
+  const tableHeader = (top: number) => drawTableHeader(doc, options.columns, top, style, options.pdfTableFontSize);
+  const groupHeader = (title: string, top: number, continuation = false) => {
+    const next = drawGroup(doc, title, options.columns, top, options.groupLabel, style, centeredGroups, continuation);
+    return centeredGroups ? tableHeader(next) : next;
+  };
+  const nextPage = () => {
+    doc.addPage();
+    const top = drawHeader(doc, options, true, style);
+    return centeredGroups ? top : tableHeader(top);
+  };
+  if (!centeredGroups || !options.groups.length) y = tableHeader(y);
   let alternate = false;
   if (!options.groups.length) {
     const tableWidth = options.columns.reduce((sum, column) => sum + column.width, 0);
@@ -127,21 +167,17 @@ export function createIcarPdfReport(options: IcarReportOptions): Promise<Buffer>
   }
   for (const [groupIndex, group] of options.groups.entries()) {
     if (options.pageBreakBetweenGroups && groupIndex > 0) {
-      doc.addPage();
-      y = drawTableHeader(doc, options.columns, drawHeader(doc, options, true, style), style);
+      y = nextPage();
     } else if (y + 44 > contentBottom(doc)) {
-      doc.addPage();
-      y = drawTableHeader(doc, options.columns, drawHeader(doc, options, true, style), style);
+      y = nextPage();
     }
-    y = drawGroup(doc, group.title, options.columns, y, options.groupLabel, style);
+    y = groupHeader(group.title, y);
     for (const row of group.rows) {
-      const required = rowHeight(doc, options.columns, row, options.maxPdfRowHeight);
+      const required = rowHeight(doc, options.columns, row, options.maxPdfRowHeight, options.pdfTableFontSize);
       if (y + required > contentBottom(doc)) {
-        doc.addPage();
-        y = drawTableHeader(doc, options.columns, drawHeader(doc, options, true, style), style);
-        y = drawGroup(doc, `${group.title} (continuación)`, options.columns, y, options.groupLabel, style);
+        y = groupHeader(group.title, nextPage(), true);
       }
-      y = drawRow(doc, options.columns, row, y, alternate, options.maxPdfRowHeight, style);
+      y = drawRow(doc, options.columns, row, y, alternate, options.maxPdfRowHeight, style, options.pdfTableFontSize);
       alternate = !alternate;
     }
   }

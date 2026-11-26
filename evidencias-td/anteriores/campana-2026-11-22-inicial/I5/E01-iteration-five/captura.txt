@@ -1,0 +1,18 @@
+Commit fbad7a8 | 2026-11-22T17:11:02-04:00
+node evidencias-td/herramientas/aceptacion-adicional.mjs iteration-five
+Aceptación aislada: icar-td-1795381862930-91910
+Precondición creada: cliente ficticio, domicilio, producto, precio, existencia y pedido confirmado.
+Ejecutando iteration-five...
+✓ CP-81 la migración registra permisos de seguimiento y mensajería
+✓ CP-83 un token inválido devuelve una respuesta pública uniforme
+✓ CP-82 el token se muestra una sola vez y PostgreSQL conserva el hash y nunca expone el token en consultas autenticadas
+✓ CP-84 la vista pública expone solo referencia, estado, estimación e historial autorizados
+✓ CP-85 renovar revoca el enlace anterior y deja exactamente uno activo
+✓ CP-86 la consulta autenticada reutiliza el seguimiento sin volver a revelar el token
+✓ CP-87 la revocación invalida inmediatamente el enlace público
+✓ CP-88 el token del canal se cifra y la API solo expone una máscara segura
+✓ CP-89 el registro de pruebas enmascara destinatarios y no expone credenciales
+
+9 comprobaciones de aceptación de la quinta iteración superadas.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795381862930-91910
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795381862930-91910

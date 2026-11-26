@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T18:01:54-04:00
+npm --prefix backend run test:acceptance:isolated -- workflow
+✓ WF-01 borrador silencioso, enlace protegido e historial; envío permite crear otro pedido
+✓ WF-02 confirmación reserva la demanda completa y muestra saldo negativo
+✓ WF-03 la fecha del pedido prevalece sobre orden de confirmación; no duplica cobertura
+✓ WF-04 no confirma preparación parcial ni salta prioridad
+✓ WF-05 saldo cero con cobertura completa habilita todos los pedidos
+✓ WF-06 Preparado ocurre al traspasar a Distribución sin descontar stock
+✓ WF-07 asignar no anuncia que el vehículo salió
+✓ WF-08 posición cuatro muestra turno cuatro al iniciar reparto
+✓ WF-09 resolver visita posterior no reduce el turno
+✓ WF-10 visitas completas, parciales y fallidas actualizan 4→3→2→1
+✓ WF-11 historial completo desde borrador hasta entrega, sin mostrar faltantes iniciales después de despachar
+✓ WF-12 renovar conserva historial y revoca acceso anterior
+✓ WF-13 solicitud y resolución trazables sin alterar entrega ni inventario
+✓ WF-14 cuatro mensajes principales únicos con enlace y opción de cambio
+✓ WF-15 check desactivado omite mensaje y conserva historial; plantillas no lo reactivan
+✓ WF-16 ningún WhatsApp real enviado durante la prueba
+✓ WF-17 una confirmación antigua tardía respeta el producto ya separado por Almacén
+✓ WF-18 cancelaciones de preparación y pedido redistribuyen cobertura sin perder historial
+✓ WF-19 un pedido con varios productos solo cambia al cubrir todas sus líneas
+✓ WF-20 activar un estado no envía retroactivamente cambios ocurridos con el check desmarcado
+✓ WF-21 el check de Preparado habilita su mensaje específico al traspasar a Distribución
+✓ WF-22 Asignado conserva estado e historial sin mensaje si estaba desmarcado al asignar
+22 comprobaciones del flujo unificado aprobadas.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795384914505-1596
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795384914505-1596

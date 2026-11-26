@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:10:39-04:00
+npm --prefix backend run test -- src/modulos/pedidos src/modulos/almacen src/modulos/productos --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I2/E02-unitarias/vitest.json
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacciones de cancelación > rechaza una liberación que produciría saldo reservado negativo 1ms
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacciones de cancelación > libera la reserva sin modificar el stock físico y registra la cancelación 3ms
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacciones de cancelación > cancela un borrador sin tocar reservas 1ms
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacciones de cancelación > no elimina un pedido que ya no está cancelado al adquirir el bloqueo 1ms
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacciones de envío y devolución > envía el borrador, revoca enlaces previos y guarda solamente el hash del nuevo enlace 1ms
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacciones de envío y devolución > rechaza envío y devolución cuando el estado cambió antes del bloqueo 2ms
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacciones de envío y devolución > devuelve el pedido a borrador y revoca su enlace activo 1ms
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacción de reprogramación > revalida detalles usando el administrador de la transacción y conserva el estado 2ms
+ ✓ src/modulos/pedidos/infraestructura/order-transitions.spec.ts > transacción de reprogramación > rechaza una reprogramación concurrente cuando el plazo ya está abierto 1ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > resuelve la fachada y conecta el puerto con la transacción TypeORM 27ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > reutiliza el borrador del cliente mediante el caso de uso de actualización 3ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > no registra éxito ni consulta el resultado cuando falla create 3ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > no registra éxito ni consulta el resultado cuando falla update 2ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > rechaza la confirmación interna de un cliente antes de escribir o notificar 2ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > propaga el fallo transaccional sin consultar el resultado ni enviar notificaciones 2ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > notifica solo después de completar la confirmación y cargar el pedido confirmado 3ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > mantiene la identidad y el hash de la confirmación pública 4ms
+ ✓ src/modulos/pedidos/orders-composition.spec.ts > composición del módulo Pedidos > conserva el rechazo y la auditoría del acceso a un pedido de otro cliente 2ms
+
+ Test Files  14 passed (14)
+      Tests  68 passed (68)
+   Start at  17:10:40
+   Duration  978ms (transform 1.06s, setup 0ms, import 4.02s, tests 264ms, environment 1ms)
+
+JSON report written to /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I2/E02-unitarias/vitest.json

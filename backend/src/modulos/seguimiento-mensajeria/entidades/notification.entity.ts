@@ -32,6 +32,10 @@ export class Notification extends AuditableEntity {
   @Column({ name: 'proximo_intento_at', type: 'timestamptz' }) nextAttemptAt: Date;
   @Column({ name: 'procesada_at', type: 'timestamptz', nullable: true }) processedAt: Date | null;
   @Column({ name: 'proveedor_mensaje_id', type: 'varchar', length: 160, nullable: true }) providerMessageId: string | null;
+  @Column({ name: 'motivo_omision', type: 'varchar', length: 500, nullable: true }) omissionReason: string | null;
   @Column({ name: 'ultimo_error', type: 'varchar', length: 500, nullable: true }) lastError: string | null;
+  @Column({ name: 'procesamiento_token', type: 'uuid', nullable: true }) processingToken: string | null;
+  @Column({ name: 'procesamiento_hasta', type: 'timestamptz', nullable: true }) processingUntil: Date | null;
+  @Column({ name: 'proveedor_estado_at', type: 'timestamptz', nullable: true }) providerStatusAt: Date | null;
   @OneToMany(() => NotificationAttempt, (attempt) => attempt.notification) attempts: NotificationAttempt[];
 }

@@ -1,0 +1,1 @@
+npm --prefix backend run test -- production-architecture.spec.ts production-composition.spec.ts --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I3/E06-arquitectura/vitest.json

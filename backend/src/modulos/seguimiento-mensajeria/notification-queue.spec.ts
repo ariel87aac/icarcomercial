@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Notification } from './entidades/notification.entity';
-import { NotificationAttemptStatus, NotificationStatus } from './entidades/tracking.enums';
+import { NotificationStatus } from './entidades/tracking.enums';
 import { NotificationService } from './notification.service';
 
 function queueService(result: { ok: boolean; recoverable: boolean; status: number; messageId: string | null; response: Record<string, unknown>; error: string | null }) {
@@ -17,23 +17,22 @@ function queueService(result: { ok: boolean; recoverable: boolean; status: numbe
     where: vi.fn(),
     andWhere: vi.fn(),
     orderBy: vi.fn(),
+    addOrderBy: vi.fn(),
     getOne: vi.fn().mockResolvedValue(item),
   };
   Object.values(builder).forEach((method) => {
     if (typeof method === 'function' && method !== builder.getOne) method.mockReturnValue(builder);
   });
   transactionRepository.createQueryBuilder.mockReturnValue(builder);
-  const attempts = {
-    create: vi.fn((value) => value),
-    save: vi.fn().mockResolvedValue(undefined),
-  };
+  const finish = vi.fn().mockResolvedValue(undefined);
   const notifications = { update: vi.fn().mockResolvedValue(undefined) };
   const subject = Object.create(NotificationService.prototype) as NotificationService;
   Object.assign(subject, {
     dataSource: {
-      transaction: (work: (manager: { getRepository: () => typeof transactionRepository }) => unknown) => work({ getRepository: () => transactionRepository }),
+      transaction: (work: (manager: { getRepository: () => typeof transactionRepository }) => unknown) => work({ getRepository: () => transactionRepository, query: vi.fn().mockResolvedValue([{ id: 'channel' }]) } as never),
     },
-    attempts,
+    delivery: { finish },
+    config: { get: () => 60_000 },
     notifications,
     provider: { send: vi.fn().mockResolvedValue(result) },
     channelTokenCipher: { decrypt: vi.fn().mockReturnValue('token') },
@@ -41,10 +40,11 @@ function queueService(result: { ok: boolean; recoverable: boolean; status: numbe
     activeChannelWithCredential: vi.fn().mockResolvedValue({
       encryptedToken: 'cifrado',
       maxRetries: 2,
+      timeoutMs: 1000,
       retryDelaySeconds: 5,
     }),
   });
-  return { subject, attempts, notifications };
+  return { subject, finish };
 }
 
 describe('Cola de notificaciones', () => {
@@ -59,14 +59,15 @@ describe('Cola de notificaciones', () => {
     expect(update).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({
-        status: NotificationStatus.FAILED,
-        lastError: 'Envío omitido porque el canal está deshabilitado',
+        status: NotificationStatus.OMITTED,
+        omissionReason: 'Envío omitido porque el canal está deshabilitado',
+        lastError: null,
       }),
     );
   });
 
   it('registra el intento exitoso y actualiza la notificación sin resincronizar sus relaciones', async () => {
-    const { subject, attempts, notifications } = queueService({
+    const { subject, finish } = queueService({
       ok: true,
       recoverable: false,
       status: 200,
@@ -75,23 +76,12 @@ describe('Cola de notificaciones', () => {
       error: null,
     });
     expect(await subject.processNext()).toBe(true);
-    expect(attempts.save).toHaveBeenCalledWith(
-      expect.objectContaining({
-        notificationId: 'notificacion-1',
-        status: NotificationAttemptStatus.SENT,
-      }),
-    );
-    expect(notifications.update).toHaveBeenCalledWith(
-      'notificacion-1',
-      expect.objectContaining({
-        status: NotificationStatus.SENT,
-        providerMessageId: 'mensaje-1',
-      }),
-    );
+    expect(finish).toHaveBeenCalledWith(expect.objectContaining({ processingToken: expect.any(String),
+      processingUntil: expect.any(Date) }), expect.objectContaining({ ok: true, messageId: 'mensaje-1' }), 2, 5);
   });
 
   it('registra el fallo y programa el reintento sin dejar la notificación en procesamiento', async () => {
-    const { subject, attempts, notifications } = queueService({
+    const { subject, finish } = queueService({
       ok: false,
       recoverable: true,
       status: 503,
@@ -100,18 +90,7 @@ describe('Cola de notificaciones', () => {
       error: 'Temporal',
     });
     expect(await subject.processNext()).toBe(true);
-    expect(attempts.save).toHaveBeenCalledWith(
-      expect.objectContaining({
-        notificationId: 'notificacion-1',
-        status: NotificationAttemptStatus.RECOVERABLE_FAILURE,
-      }),
-    );
-    expect(notifications.update).toHaveBeenCalledWith(
-      'notificacion-1',
-      expect.objectContaining({
-        status: NotificationStatus.RETRY,
-        lastError: 'Temporal',
-      }),
-    );
+    expect(finish).toHaveBeenCalledWith(expect.anything(),
+      expect.objectContaining({ ok: false, recoverable: true, error: 'Temporal' }), 2, 5);
   });
 });

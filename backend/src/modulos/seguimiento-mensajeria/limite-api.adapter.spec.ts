@@ -39,8 +39,8 @@ describe('LimiteApiAdapter', () => {
       recoverable: true,
       status: null,
       messageId: null,
-      response: { message: 'No fue posible contactar LimiteAPI' },
-      error: 'No fue posible contactar LimiteAPI',
+      response: { message: 'No fue posible contactar la API de Mensajes' },
+      error: 'No fue posible contactar la API de Mensajes',
     });
   });
 
@@ -54,5 +54,45 @@ describe('LimiteApiAdapter', () => {
     const result = await new LimiteApiAdapter().send(setting, '59170000000', 'Mensaje', 'token-secreto');
 
     expect(result.messageId).toBe('3EB0ABC123');
+  });
+
+  it.each([{ status: 'SUCCESS' }, { status: ' success ' }, { data: { status: 'SUCCESS' } }])(
+    'acepta la confirmación explícita sin inventar un identificador: %j', async body => {
+      vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(body), { status: 200 }));
+      const result = await new LimiteApiAdapter().send(setting, '59170000000', 'Simulado', 'token');
+      expect(result).toMatchObject({ ok: true, messageId: null, status: 200, error: null, recoverable: false });
+      expect(result.response).toEqual(body);
+    });
+
+  it('conserva el error HTTP aunque el cuerpo contenga SUCCESS', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ status: 'SUCCESS' }), { status: 401 }));
+    expect(await new LimiteApiAdapter().send(setting, '59170000000', 'Simulado', 'token'))
+      .toMatchObject({ ok: false, status: 401, error: 'La API de Mensajes respondió HTTP 401' });
+  });
+
+  it.each([
+    { status: 'SUCCESS', ok: false },
+    { status: 'SUCCESS', error: 'Rechazo explícito' },
+    { status: 'SUCCESS', data: { success: false } },
+    { status: 'FAILED' },
+    { status: 'PENDING' },
+    { ok: false, providerMessageId: 'rejected' },
+    { success: false },
+    { data: { status: 'failed', messageId: 'rejected' } },
+    { ok: true },
+    { ok: true, providerMessageId: '' },
+    null,
+  ])('no marca como enviado un HTTP 200 sin aceptación verificable: %j', async (body) => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(body), { status: 200 }));
+    const result = await new LimiteApiAdapter().send(setting, '59170000000', 'Simulado', 'token');
+    expect(result.ok).toBe(false);
+    expect(result.recoverable).toBe(false);
+    expect(result.error).toBeTruthy();
+  });
+
+  it.each([408, 429, 500, 503])('reintenta el HTTP temporal %s', async status => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status }));
+    expect(await new LimiteApiAdapter().send(setting, '59170000000', 'Simulado', 'token'))
+      .toMatchObject({ ok: false, recoverable: true, status });
   });
 });

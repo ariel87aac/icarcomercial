@@ -1,0 +1,109 @@
+@if (report(); as data) {
+    <div class="report-context">
+      <strong>OP-{{ data.order.code }}</strong>
+      <span
+        >Entrega {{ shortDate(data.order.deliveryDate) }} ·
+        {{ statusLabel(data.order.status) }}</span
+      >
+      <small
+        >Solicitada = cantidad planificada en la orden, incluido el ajuste por
+        batch/capacidad. PDF carta vertical y Excel.</small
+      >
+    </div>
+    <div class="order-dates">
+      <article><span>Creación de la OP</span><strong>{{ dateTime(data.order.createdAt, 'Sin registro') }}</strong></article>
+      <article><span>Finalización de la OP</span><strong>{{ dateTime(data.order.closedAt, missingOrderEnd(data.order.status)) }}</strong></article>
+      @if (data.order.status === 'CANCELADA') { <article><span>Cancelación de la OP</span><strong>{{ dateTime(data.order.canceledAt, 'Sin registro') }}</strong></article> }
+    </div>
+    <p class="date-note">Fechas y horas de Bolivia (UTC-4). El fin del producto corresponde a la entrega final registrada por planta. Tiempo total en horas:minutos:segundos entre inicio y fin, incluidas las pausas.</p>
+    <div class="report-metrics">
+      <article>
+        <span>Áreas involucradas</span
+        ><strong>{{ data.metrics.areaCount }}</strong>
+      </article>
+      <article>
+        <span>Productos solicitados</span
+        ><strong>{{ data.metrics.productCount }}</strong>
+      </article>
+      <article>
+        <span>Productos completados</span
+        ><strong>{{ data.metrics.completedCount }}</strong>
+      </article>
+      <article class="unit-totals">
+        <span>Solicitada / preparada por unidad</span>
+        <div>
+          @for (total of data.metrics.quantityByUnit; track total.unit) {
+            <b
+              >{{ number(total.requested) }} / {{ number(total.prepared) }}
+              {{ total.unit }}</b
+            >
+          } @empty {
+            <em>Sin productos</em>
+          }
+        </div>
+      </article>
+    </div>
+    <div class="report-table order-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Producto / presentación</th>
+            <th>Categoría</th>
+            <th>Cantidad solicitada</th>
+            <th>Cantidad preparada</th>
+            <th>Unidad</th>
+            <th>Estado</th>
+            <th>Inicio de producción</th>
+            <th>Fin de producción</th>
+            <th>Tiempo total de producción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (group of data.groups; track group.areaId || group.areaName) {
+            <tr class="area-row">
+              <td colspan="10">Área: {{ group.areaName }}</td>
+            </tr>
+            @for (
+              row of group.rows;
+              track row.detailId
+            ) {
+              <tr>
+                <td>
+                  <strong>{{ row.productCode }}</strong>
+                </td>
+                <td>
+                  <div class="stack">
+                    <strong>{{ row.productName }}</strong
+                    ><small>{{
+                      row.presentationDescription || "Sin presentación"
+                    }}</small>
+                  </div>
+                </td>
+                <td>{{ row.categoryName || "Sin categoría" }}</td>
+                <td class="quantity">{{ number(row.requestedQuantity) }}</td>
+                <td class="quantity prepared">
+                  {{ number(row.preparedQuantity) }}
+                </td>
+                <td>{{ row.unitAbbreviation }}</td>
+                <td>{{ stageLabel(row.stage) }}</td>
+                <td class="date-time">{{ dateTime(row.startedAt, missingStart(row.stage)) }}</td>
+                <td class="date-time">{{ dateTime(row.completedAt, missingEnd(row.stage)) }}</td>
+                <td class="date-time">{{ row.productionDuration.display }}</td>
+              </tr>
+            }
+          } @empty {
+            <tr>
+              <td colspan="10">
+                <div class="empty">
+                  <i class="pi pi-info-circle"></i
+                  ><strong>Orden sin productos</strong
+                  ><span>No existen productos autorizados para mostrar.</span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+}

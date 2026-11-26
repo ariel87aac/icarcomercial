@@ -1,0 +1,54 @@
+.message-sequence {
+  display: grid;
+  gap: .55rem;
+}
+
+.template-form label,
+.template-form p-select {
+  min-width: 0;
+}
+
+.template-form p-select {
+  width: 100%;
+}
+
+.message-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: .7rem;
+  background: var(--canvas);
+}
+
+.message-step .check {
+  flex: 1;
+  gap: .7rem;
+  min-width: 0;
+}
+
+.message-step strong,
+.message-step small {
+  display: block;
+}
+
+.message-step strong {
+  color: var(--brand-900);
+  font-size: .75rem;
+}
+
+.message-step small,
+.sequence-note {
+  color: var(--text-muted);
+  font-size: .68rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .message-step {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

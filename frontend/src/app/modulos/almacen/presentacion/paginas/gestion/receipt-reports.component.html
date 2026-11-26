@@ -1,0 +1,37 @@
+<section class="receipt-reports" aria-labelledby="receipt-reports-title">
+  <div class="report-heading">
+    <h4 id="receipt-reports-title">Reportes por rango de fechas</h4>
+    <span>Carta vertical</span>
+  </div>
+  <p>Incluyen registros pendientes y recibidos. Las listas inferiores muestran los pendientes de recepción.</p>
+  <div class="report-controls">
+    <label for="receipt-report-from"><span>Desde</span>
+      <input id="receipt-report-from" pInputText type="date" required [ngModel]="from()"
+        (ngModelChange)="from.set($event);validationError.set('')" [attr.aria-invalid]="!!validationError()"
+        aria-describedby="receipt-report-error" />
+    </label>
+    <label for="receipt-report-to"><span>Hasta</span>
+      <input id="receipt-report-to" pInputText type="date" required [ngModel]="to()"
+        (ngModelChange)="to.set($event);validationError.set('')" [attr.aria-invalid]="!!validationError()"
+        aria-describedby="receipt-report-error" />
+    </label>
+    <div class="report-actions">
+      @if (auth.can('production.receipts.read')) {
+        <p-button label="PDF Producción" icon="pi pi-file-pdf" [outlined]="true"
+          [loading]="exporting()==='produccion'" [disabled]="exporting()!==null"
+          (onClick)="export('produccion')" />
+      }
+      @if (auth.can('inventory.returns.read')) {
+        <p-button label="PDF Retornos" icon="pi pi-file-pdf" [outlined]="true"
+          [loading]="exporting()==='retornos'" [disabled]="exporting()!==null"
+          (onClick)="export('retornos')" />
+      }
+    </div>
+  </div>
+  <div id="receipt-report-error" class="field-error" role="alert">{{ validationError() }}</div>
+  <div class="report-help">
+    @if (auth.can('production.receipts.read')) { <span><strong>Producción:</strong> fecha de entrega a Almacén.</span> }
+    @if (auth.can('inventory.returns.read')) { <span><strong>Retornos:</strong> fecha de creación de la orden de retorno.</span> }
+    <span>Se incluyen ambos días completos, en hora de Bolivia.</span>
+  </div>
+</section>

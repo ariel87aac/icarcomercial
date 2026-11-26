@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:09:05-04:00
+npm --prefix backend run test:acceptance:isolated -- production
+✓ CP-122 descuenta del requerimiento únicamente el saldo reservado por Almacén para cada pedido
+✓ CP-37 conserva la trazabilidad desde el total hasta cada detalle de pedido
+✓ CP-123 el ajuste por batch completa el lote sin alterar el faltante calculado
+✓ CP-124 el recálculo conserva el ajuste técnico mientras el plan continúe cubriendo la base
+✓ CP-39 el recálculo es idempotente y una principal repetida no duplica fuentes
+✓ CP-41 la versión Emitida queda inmutable
+✓ CP-42 una confirmación posterior se incorpora únicamente en una versión complementaria
+✓ CP-43 calcula pendiente y diferencia desde el plan de Producción y lo preparado
+✓ CP-44 el primer avance válido cambia Emitida a En proceso
+✓ CP-45 los avances parciales son acumulativos y recalculan la diferencia
+✓ CP-46 cierra automáticamente al recibir en Almacén la entrega final sin diferencia
+✓ CP-47 el faltante queda negativo y exige observación de cierre
+✓ CP-48 el excedente queda positivo y se preserva con su observación
+✓ CP-49 preserva la secuencia de estados y eventos de la consolidación
+✓ CP-50 el historial identifica usuario, fecha y observaciones de cada avance
+✓ CP-51 la matriz permite a Producción generar con origen y mantiene Comercial/Gerencia fuera de la ejecución
+✓ CP-40 dos generaciones concurrentes no duplican versiones ni fuentes
+✓ CP-52 un fallo dentro de la emisión revierte estado, historial y auditoría
+✓ CP-53 el resumen filtra por fecha y área mostrando solicitado, preparado, pendiente y diferencia
+✓ CP-54 el rol de Producción solo consulta y procesa las áreas asignadas, sin usar líneas como alcance
+
+27 comprobaciones de aceptación de la tercera iteración superadas.
+Datos temporales de la tercera iteración eliminados.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381745717-88578
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381745717-88578

@@ -2,7 +2,7 @@ import { workflowTransaction } from '../pedidos/order-workflow';
 import { TrackingService } from '../seguimiento-mensajeria/tracking.service';
 import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Brackets, DataSource, Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { paginate } from '../../compartido/dto/pagination-query.dto';
 import { AuthenticatedUser } from '../../compartido/interfaces/authenticated-user.interface';
 import { AuditService } from '../seguridad/auditoria/audit.service';
@@ -17,6 +17,7 @@ import { InventoryMovement } from './entidades/inventory-movement.entity';
 import { InventoryReservation } from './entidades/inventory-reservation.entity';
 import { InventoryMovementType } from './entidades/inventory.enums';
 import { Stock } from './entidades/stock.entity';
+import { stockQuery } from './stock-query';
 
 @Injectable()
 export class InventoryService {
@@ -34,27 +35,9 @@ export class InventoryService {
   ) {}
 
   async stocks(query: StockQueryDto) {
-    const builder = this.stockRepository.createQueryBuilder('stock')
-      .leftJoinAndSelect('stock.presentation', 'presentation')
-      .leftJoinAndSelect('presentation.product', 'product')
-      .leftJoinAndSelect('presentation.unit', 'unit')
-      .leftJoinAndSelect('product.category', 'category')
-      .leftJoinAndSelect('product.productLine', 'productLine')
-      .orderBy('product.code', 'ASC')
-      .addOrderBy('presentation.description', 'ASC')
+    const builder = stockQuery(this.stockRepository, query)
       .skip((query.page - 1) * query.limit)
       .take(query.limit);
-    if (query.q) {
-      builder.andWhere(new Brackets((where) => where
-        .where('CAST(product.code AS text) ILIKE :q', { q: `%${query.q}%` })
-        .orWhere('unaccent(product.name) ILIKE unaccent(:q)', { q: `%${query.q}%` })
-        .orWhere('unaccent(presentation.description) ILIKE unaccent(:q)', { q: `%${query.q}%` })));
-    }
-    if (query.productId) builder.andWhere('presentation.productId = :productId', { productId: query.productId });
-    if (query.categoryId) builder.andWhere('product.categoryId = :categoryId', { categoryId: query.categoryId });
-    if (query.productLineId) builder.andWhere('product.productLineId = :productLineId', { productLineId: query.productLineId });
-    if (query.status) builder.andWhere('presentation.status = :status', { status: query.status });
-    if (query.onlyWithStock) builder.andWhere('(stock.physicalQuantity > 0 OR stock.reservedQuantity > 0)');
     const [stocks, total] = await builder.getManyAndCount();
     return paginate(stocks.map((stock) => this.toView(stock)), total, query.page, query.limit);
   }

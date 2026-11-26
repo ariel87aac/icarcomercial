@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-11-22T17:59:27-04:00",
+  "commit_base": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "cambios_sin_commit": true,
+  "sha256_fuentes": {
+    "backend/scripts/iteration-four.acceptance.mjs": "3e368dff08a76afe98472d1aead0038ac506430ef9125d810359760d3d6b43fa",
+    "backend/scripts/order-workflow.acceptance.mjs": "bb1dc91e2f91120763e69b2958cda56f35bbb145a41e91bbe398e702f52ec4ca"
+  },
+  "sha256_diff_original": "863da20f44c79f70e3dc489226dcf059852f216a87a8106bba129dfbe45c9d1d",
+  "nota": "cambios.patch oculta credenciales de contexto; hashes calculados sobre originales."
+}

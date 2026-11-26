@@ -1,0 +1,8 @@
+{
+  "fecha": "2026-11-22T17:20:43-04:00",
+  "entornos_verificados": 11,
+  "contenedores_temporales_restantes": [],
+  "redes_temporales_restantes": [],
+  "limpieza_confirmada": true,
+  "alcance": "Únicamente recursos creados por las 11 ejecuciones registradas; no se eliminaron recursos ajenos."
+}

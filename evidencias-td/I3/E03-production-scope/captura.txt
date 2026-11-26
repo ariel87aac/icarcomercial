@@ -1,0 +1,9 @@
+Commit fbad7a8 | 2026-11-22T17:09:40-04:00
+npm --prefix backend run test:acceptance:isolated -- production-scope
+npm notice run icar-backend@0.1.0 test:acceptance:isolated
+npm notice run node scripts/orders-isolated.acceptance.mjs production-scope
+Aceptación aislada: icar-acceptance-1795381780873-89392
+Ejecutando production-scope...
+PASS: orden compartida, porcentajes y entregas restringidos por área; área ajena sin listado ni detalle.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381780873-89392
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381780873-89392

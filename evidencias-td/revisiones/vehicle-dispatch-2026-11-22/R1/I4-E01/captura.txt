@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:59:27-04:00
+node evidencias-td/herramientas/aceptacion-adicional.mjs iteration-four
+✓ CP-56 impide una segunda preparación activa para el mismo pedido
+✓ CP-57 expone cantidades solicitada, reservada, disponible, preparada y pendiente
+✓ CP-59 rechaza cantidades preparadas superiores a lo solicitado
+✓ CP-58 calcula una diferencia negativa y cambia la preparación a Observada
+✓ CP-60 no confirma una diferencia sin observación
+✓ CP-61 confirma todos los detalles verificados y registra el historial
+✓ CP-150 Editar reabre la preparación y obliga a verificar nuevamente sus productos
+✓ CP-151 Entregar registra el traspaso a Distribución sin despachar inventario
+✓ CP-152 el Resumen consolida los pendientes operativos y actualiza el traspaso a Distribución
+✓ CP-62 la capacidad máxima en kg es obligatoria al registrar el vehículo
+✓ DV-CONTRATO la ruta exige custodia activa, rechaza campos manuales y deriva vehículo y responsable del despacho
+✓ CP-153 la bandeja de Distribución crea una ruta y asigna los pedidos seleccionados en una sola transacción
+✓ CP-63 calcula la carga total y notifica cuánto excede la capacidad del vehículo
+✓ CP-65 impide planificar una ruta cuya carga supera la capacidad
+
+Fallo de aceptación: AssertionError [ERR_ASSERTION]: reasignar pedido al nuevo despacho: se esperaba HTTP 201, se recibió 409: {"statusCode":409,"error":"Conflict","message":"Almacén debe entregar la preparación a Distribución antes de asignarla a una ruta","path":"/api/distribution-routes","timestamp":"2026-11-22T21:59:42.661Z"}
+
+409 !== 201
+
+    at expectStatus (file:///app/scripts/iteration-four.acceptance.mjs:42:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///app/scripts/iteration-four.acceptance.mjs:271:12
+Datos temporales de la cuarta iteración eliminados.
+Falló aceptación iteration-four; ver /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795384768241-139
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795384768241-139

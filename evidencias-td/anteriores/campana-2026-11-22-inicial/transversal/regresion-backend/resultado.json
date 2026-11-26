@@ -1,0 +1,55 @@
+{
+  "folder": "transversal/regresion-backend",
+  "evidence": "TR-REG",
+  "label": "Regresión backend y cobertura V8",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test:cov",
+      "--",
+      "--reporter=verbose",
+      "--reporter=json",
+      "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/transversal/regresion-backend/vitest.json",
+      "--coverage.reporter=text",
+      "--coverage.reporter=json-summary",
+      "--coverage.reporter=html",
+      "--coverage.include=src/**/*.ts",
+      "--coverage.reportsDirectory=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/transversal/regresion-backend/coverage"
+    ]
+  ],
+  "kind": "unit",
+  "files": [
+    "backend/src/**/*.spec.ts"
+  ],
+  "historical": 166,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:10:31-04:00",
+  "finished": "2026-11-22T17:10:36-04:00",
+  "duration_seconds": 4.346,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:cov",
+        "--",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/transversal/regresion-backend/vitest.json",
+        "--coverage.reporter=text",
+        "--coverage.reporter=json-summary",
+        "--coverage.reporter=html",
+        "--coverage.include=src/**/*.ts",
+        "--coverage.reportsDirectory=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/transversal/regresion-backend/coverage"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 4.03
+    }
+  ],
+  "exit_code": 0
+}

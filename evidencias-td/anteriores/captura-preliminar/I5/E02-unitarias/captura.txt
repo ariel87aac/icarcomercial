@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:09:53-04:00
+npm --prefix backend run test -- src/modulos/seguimiento-mensajeria --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I5/E02-unitarias/vitest.json
+ ✓ src/modulos/seguimiento-mensajeria/notification-recipient.spec.ts > Destinatario de WhatsApp > no duplica el código de país de un número internacional 0ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-recipient.spec.ts > Destinatario de WhatsApp > acepta un número internacional escrito con prefijo + 0ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-channel-test.spec.ts > NotificationService - prueba del canal > registra respuesta sanitizada y destinatario enmascarado 3ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-queue.spec.ts > Cola de notificaciones > cierra sin envío la cola anterior cuando el canal está deshabilitado 3ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-queue.spec.ts > Cola de notificaciones > registra el intento exitoso y actualiza la notificación sin resincronizar sus relaciones 1ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-queue.spec.ts > Cola de notificaciones > registra el fallo y programa el reintento sin dejar la notificación en procesamiento 0ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-channel-status.spec.ts > NotificationService - estado global del canal > devuelve la configuración más reciente aunque esté deshabilitada 2ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-channel-status.spec.ts > NotificationService - estado global del canal > devuelve null cuando todavía no existe configuración 0ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-channel-status.spec.ts > NotificationService - estado global del canal > permite guardar un canal deshabilitado conservando la credencial cifrada 1ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-channel-status.spec.ts > NotificationService - estado global del canal > deshabilita el canal, conserva la configuración y registra auditoría 1ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-event-settings.spec.ts > Preferencias de envío por evento > no busca ni recrea la plantilla del borrador cuando el envío está deshabilitado 1ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-event-settings.spec.ts > Preferencias de envío por evento > omite notificaciones de seguimiento deshabilitadas sin acceder a plantillas 0ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-event-settings.spec.ts > Preferencias de envío por evento > aplica también la preferencia a los mensajes automáticos de cobro 0ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-event-settings.spec.ts > Preferencias de envío por evento > no genera notificaciones cuando el envío global está deshabilitado 0ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-event-settings.spec.ts > Preferencias de envío por evento > permite buscar una plantilla activa al habilitar el evento 1ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-event-settings.spec.ts > Preferencias de envío por evento > preserva la compatibilidad de los eventos sin configuración y devuelve todos los eventos 1ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-event-settings.spec.ts > Preferencias de envío por evento > incluye el enlace de aprobación al enviar aunque la plantilla recibida sea anterior 0ms
+ ✓ src/modulos/seguimiento-mensajeria/notification-event-settings.spec.ts > Preferencias de envío por evento > distingue cada nueva transición de borrador a recibido 1ms
+
+ Test Files  7 passed (7)
+      Tests  24 passed (24)
+   Start at  17:09:53
+   Duration  702ms (transform 1.04s, setup 0ms, import 3.29s, tests 41ms, environment 0ms)
+
+JSON report written to /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I5/E02-unitarias/vitest.json

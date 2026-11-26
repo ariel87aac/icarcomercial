@@ -16,6 +16,7 @@ export class TrackingUpdate {
   @Column({ name: 'estimado_desde', type: 'timestamptz', nullable: true }) estimatedFrom: Date | null;
   @Column({ name: 'estimado_hasta', type: 'timestamptz', nullable: true }) estimatedUntil: Date | null;
   @Column({ name: 'notificacion_procesada', type: 'boolean', default: true }) notificationHandled: boolean;
+  @Column({ name: 'motivo_omision_notificacion', type: 'varchar', length: 500, nullable: true }) notificationOmissionReason: string | null;
   @CreateDateColumn({ name: 'fecha_hora', type: 'timestamptz' }) occurredAt: Date;
 }
 

@@ -1,0 +1,1 @@
+npm --prefix backend run test:acceptance:isolated -- production-plant

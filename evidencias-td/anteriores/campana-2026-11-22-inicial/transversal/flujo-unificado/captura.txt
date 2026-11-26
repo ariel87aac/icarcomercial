@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:10:09-04:00
+npm --prefix backend run test:acceptance:isolated -- workflow
+✓ WF-05 saldo cero con cobertura completa habilita todos los pedidos
+✓ WF-06 Preparado ocurre al traspasar a Distribución sin descontar stock
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: /api/distribution-routes: se esperaba HTTP 201, se recibió 400: {"statusCode":400,"error":"Bad Request","message":["property vehicleId should not exist","property responsibleIds should not exist","property principalResponsibleId should not exist","vehicleDispatchId must be a UUID"],"path":"/api/distribution-routes","timestamp":"2026-11-22T21:10:25.360Z"}
+
+400 !== 201
+
+    at expectStatus (file:///app/scripts/order-workflow.acceptance.mjs:40:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async api (file:///app/scripts/order-workflow.acceptance.mjs:82:101)
+    at async file:///app/scripts/order-workflow.acceptance.mjs:130:13 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 400,
+  expected: 201,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
+Falló aceptación workflow; ver /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381810189-90593
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381810189-90593

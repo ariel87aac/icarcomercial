@@ -1,0 +1,13 @@
+Fecha inicio: 2026-11-22T17:10:31-04:00
+Zona: America/La_Paz
+Commit: fbad7a810a238ced4a38badbf2dde9d29edb3213
+git log -1 --format="%h %cd": fbad7a8 Sun Nov 22 16:43:31 2026 -0400
+git status --porcelain:
+?? evidencias-td/
+Node local: v26.5.0
+npm: 12.0.1
+SO: macOS-26.6.2-arm64-arm-64bit
+Variables de conexión heredadas: eliminadas; no se carga .env operativo.
+NOTIFICATION_WORKER_ENABLED=false; sin credenciales reales del proveedor.
+BD: ninguna; DATABASE_HOST=127.0.0.1 DATABASE_PORT=1 DATABASE_NAME=icar_td_unit_no_database; dobles de persistencia.
+Informe derivado para I1-E05; misma ejecución TR-REG, no una nueva ejecución.

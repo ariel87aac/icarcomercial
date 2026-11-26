@@ -1,0 +1,33 @@
+{
+  "folder": "I6/E01-iteration-six",
+  "evidence": "I6-E01",
+  "label": "iteration-six",
+  "commands": [
+    [
+      "node",
+      "evidencias-td/herramientas/aceptacion-adicional.mjs",
+      "iteration-six"
+    ]
+  ],
+  "kind": "acceptance",
+  "files": [
+    "backend/scripts/iteration-six.acceptance.mjs"
+  ],
+  "historical": null,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:11:16-04:00",
+  "finished": "2026-11-22T17:11:30-04:00",
+  "duration_seconds": 13.795,
+  "parts": [
+    {
+      "command": [
+        "node",
+        "evidencias-td/herramientas/aceptacion-adicional.mjs",
+        "iteration-six"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 13.399
+    }
+  ],
+  "exit_code": 0
+}

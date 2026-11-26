@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:11:16-04:00
+node evidencias-td/herramientas/aceptacion-adicional.mjs iteration-six
+Precondición creada: preparación completa traspasada y vehículo ficticio activo.
+Ejecutando iteration-six...
+✓ CP-107 la migración registra permisos comerciales y de cartera
+✓ CP-108 los medios de pago activos están disponibles
+✓ CP-109 la venta se genera desde una entrega efectiva con total y saldo consistentes
+✓ CP-170 Cod-Venta es numérico, inicia en 1 y mantiene correlación incremental
+✓ CP-171 la tabla de ventas se entrega ordenada por Cod-Venta de mayor a menor
+✓ CP-110 una entrega no puede originar dos ventas vigentes
+✓ CP-111 el comprobante interno se descarga como PDF
+✓ CP-173 Cod-Cobro es numérico, incremental y relaciona aplicaciones e historial
+✓ CP-172 detalle, comprobante, pago y cuenta corriente se relacionan por Cod-Venta
+✓ CP-112 registrar un pago no altera el saldo antes de confirmarlo
+✓ CP-113 confirmar aplica el pago atómicamente y actualiza saldo y estado
+✓ CP-114 el estado de cuenta conserva débitos, créditos y saldo resultante
+✓ CP-115 la cartera clasifica las ventas por estado y antigüedad
+✓ CP-116 el reporte de ventas se exporta en CSV y PDF con los mismos filtros
+✓ CP-117 anular un pago genera contramovimiento y restaura el saldo
+✓ CP-174 Cobros agrupa por cliente sus notas pendientes, deuda y alerta de vencimientos
+✓ CP-175 el abono por monto se distribuye automáticamente desde la nota más antigua
+✓ CP-118 la venta sin pagos vigentes se anula sin eliminación física
+✓ CP-119 la confirmación registra el evento idempotente payment.received
+
+19 comprobaciones de aceptación de la sexta iteración superadas.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795381876717-92075
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795381876717-92075

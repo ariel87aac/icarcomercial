@@ -14,6 +14,12 @@ import { ProductionArea } from '../produccion/entidades/production-area.entity';
 import { StockReplenishmentRequestService } from './stock-replenishment-request.service';
 import { InventoryKardexController } from './reportes/inventory-kardex.controller';
 import { InventoryKardexService } from './reportes/inventory-kardex.service';
+import { StockReportController } from './reportes/stock-report.controller';
+import { StockReportService } from './reportes/stock-report.service';
+import { ProductionDelivery } from '../produccion/entidades/production-delivery.entity';
+import { WarehouseReturnOrder } from '../distribucion/entidades/warehouse-return-order.entity';
+import { ReceiptReportController } from './reportes/receipt-report.controller';
+import { ReceiptReportService } from './reportes/receipt-report.service';
 
 @Module({
   imports: [TrackingModule, TypeOrmModule.forFeature([
@@ -25,9 +31,11 @@ import { InventoryKardexService } from './reportes/inventory-kardex.service';
     ProductionArea,
     StockReplenishmentRequest,
     StockReplenishmentRequestDetail,
+    ProductionDelivery,
+    WarehouseReturnOrder,
   ])],
-  controllers: [InventoryController, InventoryKardexController],
-  providers: [InventoryService, StockReplenishmentRequestService, InventoryKardexService],
+  controllers: [InventoryController, InventoryKardexController, StockReportController, ReceiptReportController],
+  providers: [InventoryService, StockReplenishmentRequestService, InventoryKardexService, StockReportService, ReceiptReportService],
   exports: [InventoryService, StockReplenishmentRequestService, TypeOrmModule],
 })
 export class InventoryModule {}

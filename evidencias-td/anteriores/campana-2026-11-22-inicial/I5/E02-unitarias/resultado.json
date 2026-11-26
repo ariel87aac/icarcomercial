@@ -1,0 +1,47 @@
+{
+  "folder": "I5/E02-unitarias",
+  "evidence": "I5-E02",
+  "label": "Adaptador, cola y configuración de mensajería simulados",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test",
+      "--",
+      "src/modulos/seguimiento-mensajeria",
+      "--reporter=verbose",
+      "--reporter=json",
+      "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I5/E02-unitarias/vitest.json"
+    ]
+  ],
+  "kind": "unit",
+  "files": [
+    "backend/src/modulos/seguimiento-mensajeria"
+  ],
+  "historical": null,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:10:42-04:00",
+  "finished": "2026-11-22T17:10:43-04:00",
+  "duration_seconds": 1.081,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test",
+        "--",
+        "src/modulos/seguimiento-mensajeria",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I5/E02-unitarias/vitest.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.055
+    }
+  ],
+  "exit_code": 0
+}

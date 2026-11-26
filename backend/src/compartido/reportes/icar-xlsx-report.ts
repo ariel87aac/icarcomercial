@@ -61,7 +61,23 @@ export async function createIcarXlsxReport(options: IcarReportOptions): Promise<
     sheet.getCell(9, start).font = { name: ICAR_REPORT_THEME.fonts.excel, size: 8, bold: true, color: { argb: reportExcelColor(ICAR_REPORT_THEME.colors.muted) } };
     sheet.getCell(10, start).font = { name: ICAR_REPORT_THEME.fonts.excel, size: 14, bold: true, color: { argb: reportExcelColor(ICAR_REPORT_THEME.colors.darkBlue) } };
   });
-  const headerRow = sheet.getRow(12);
+  const metadata = options.metadata ?? [];
+  metadata.forEach((item, index) => {
+    const row = 12 + index;
+    sheet.mergeCells(row, 1, row, 2);
+    sheet.mergeCells(row, 3, row, options.columns.length);
+    const label = sheet.getCell(row, 1), value = sheet.getCell(row, 3);
+    label.value = item.label;
+    label.font = { name: ICAR_REPORT_THEME.fonts.excel, size: 9, bold: true };
+    value.value = excelValue(item.value);
+    value.font = { name: ICAR_REPORT_THEME.fonts.excel, size: 9 };
+    if (value.value instanceof Date) value.numFmt = 'dd/mm/yyyy hh:mm';
+    value.alignment = { vertical: 'middle', wrapText: true };
+    sheet.getRow(row).height = 24;
+  });
+  const headerRowNumber = 12 + (metadata.length ? metadata.length + 1 : 0);
+  sheet.views = [{ state: 'frozen', ySplit: headerRowNumber, showGridLines: false }];
+  const headerRow = sheet.getRow(headerRowNumber);
   headerRow.values = options.columns.map((column) => column.label);
   headerRow.height = 24;
   headerRow.eachCell((cell) => {
@@ -69,7 +85,7 @@ export async function createIcarXlsxReport(options: IcarReportOptions): Promise<
     cell.font = { name: ICAR_REPORT_THEME.fonts.excel, size: 9, bold: true, color: { argb: reportExcelColor(ICAR_REPORT_THEME.colors.white) } };
     cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
   });
-  let rowNumber = 13;
+  let rowNumber = headerRowNumber + 1;
   for (const group of options.groups) {
     sheet.mergeCells(rowNumber, 1, rowNumber, options.columns.length);
     const groupCell = sheet.getCell(rowNumber, 1);
@@ -97,7 +113,7 @@ export async function createIcarXlsxReport(options: IcarReportOptions): Promise<
     sheet.getCell(rowNumber, 1).alignment = { horizontal: 'center', vertical: 'middle' };
   }
   sheet.pageSetup.printArea = `A1:${sheet.getColumn(options.columns.length).letter}${Math.max(rowNumber, 15)}`;
-  sheet.pageSetup.printTitlesRow = '1:12';
+  sheet.pageSetup.printTitlesRow = `1:${headerRowNumber}`;
   sheet.headerFooter.oddFooter = `&LICAR - ${options.footerLabel ?? 'Reporte de Producción'}&RPágina &P de &N`;
   const output = await workbook.xlsx.writeBuffer();
   return Buffer.from(output);

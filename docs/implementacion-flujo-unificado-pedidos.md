@@ -82,11 +82,16 @@ El cliente registra la solicitud desde el seguimiento, tanto para revisión prev
 
 La bandeja Solicitudes de cambio permite consultar y registrar la resolución. Se usan `tracking.links.read` para consulta y `tracking.links.manage` para resolución. Resolver documenta la atención; no cambia automáticamente el pedido, las existencias, una venta o un cobro. Una reposición o devolución debe realizarse mediante la operación comercial/operativa correspondiente.
 
+La interfaz abre en pendientes y ofrece búsqueda por pedido, cliente o mensaje, filtros de estado y paginación 25/50/100. El detalle muestra el mensaje completo, la respuesta, su responsable y fecha. Conserva el borrador al cerrar el detalle o ante un error de guardado mientras se permanece en la bandeja. La resolución y su auditoría se guardan en la misma transacción; una resolución concurrente devuelve conflicto y actualiza el detalle. El cliente consulta la respuesta en su enlace de seguimiento; esta acción no envía mensajes por el canal.
+
 API:
 
 - `POST /api/public/tracking/:token/change-requests`: `{ message }`.
-- `GET /api/order-change-requests`: bandeja de atención, hasta las 200 solicitudes más recientes priorizando pendientes.
+- `GET /api/order-change-requests`: contrato anterior, hasta 200 solicitudes priorizando pendientes.
+- `GET /api/order-change-requests/page`: bandeja paginada (`page`, `limit`, `status`, `search`) y totales por estado dentro de la búsqueda.
+- `GET /api/order-change-requests/:id`: detalle con responsable y fecha de resolución.
 - `POST /api/order-change-requests/:id/resolve`: `{ response }`.
+- `GET /api/notifications/summary`: totales de supervisión de todo el historial, sin limitarse a la primera página.
 - `GET /api/notification-event-settings` y `POST /api/notification-event-settings`: preferencias por evento.
 
 ## Migraciones y operación
@@ -100,11 +105,53 @@ El bloqueo global asume un único almacén. Antes de escalar a varios almacenes 
 
 ## Verificación
 
+### Aplicación en la instalación Docker local — 25 de noviembre de 2026
+
+Se reconstruyeron y desplegaron backend y frontend de `compose.yaml`. El canal se deshabilitó en la base operativa con auditoría antes de iniciar la nueva versión. Se conservan la credencial y las preferencias por evento; no se habilitó el canal durante las comprobaciones. El trabajador mantiene su configuración previa y respeta el canal apagado.
+
+Las migraciones `ReliableNotificationDelivery1720000058000` y `NotificationOmissionHistory1720000059000` ya figuraban aplicadas al comenzar esta intervención. Se ejecutó el migrador de la nueva imagen y confirmó que no hay migraciones pendientes. El respaldo previo a la actualización está en `database/backups/pre-whatsapp-history-20261125-application.dump`, con permisos 600; las imágenes anteriores quedaron etiquetadas `pre-whatsapp-20261125`.
+
+Validación posterior al despliegue: servicios saludables, `/healthz` del frontend y `/api/health` a través del proxy correctos. Los servicios compilados se verificaron sobre la base operativa con el proveedor bloqueado: historial de 107 registros, paginación y detalle correctos, 32 registros fallidos y ninguna omisión histórica identificable pendiente de reclasificar. En ese momento no había registros omitidos; su creación se comprobó en la base descartable. El reenvío de un registro fallido fue rechazado con estado 400 por canal deshabilitado. Los contadores operativos permanecieron en 107 intentos y 12 pruebas de canal, sin nuevas notificaciones ni llamadas al proveedor.
+
+La aceptación aislada sobre el runtime recién construido aprobó 22 casos de flujo y 16 de mensajería, incluido reenvío manual, concurrencia, historial de omitidos y migración. Evidencia en `output/acceptance/icar-acceptance-1795647201046-98411/`; comprobaciones operativas y construcción en `output/deployment/whatsapp-history-20261125/`. La sesión visual abierta no estuvo disponible y la credencial inicial de administración no autenticó; no se cambiaron contraseñas ni permisos. La comprobación operativa autenticada por HTTP queda fuera de esta validación; el contrato HTTP sí se comprobó en la aceptación aislada y los servicios desplegados se comprobaron directamente.
+
+### Historial de omisiones y reenvío manual — 25 de noviembre de 2026
+
+Los eventos seleccionados para envío conservan ahora su notificación aunque el canal esté apagado: estado **OMITIDO**, motivo de omisión separado del último error, texto y destinatario originales. No se crea un intento de proveedor. Los checks de eventos desmarcados continúan sin generar avisos; el borrador sigue siendo silencioso.
+
+La decisión de omitir queda persistida también antes de publicar los avisos de pedidos y seguimiento. Si se reactiva el canal antes del siguiente ciclo, esos avisos permanecen omitidos. Guardar la configuración apagada y usar «Deshabilitar envío» aplican la misma política a pendientes y reintentos. Un intento ya iniciado puede terminar y conserva su resultado real.
+
+El historial incluye filtros con valores explícitos, paginación de servidor 25/50/100, detalle del motivo, intentos y vínculo al original de un reenvío. **Reenviar** se muestra para omitidos y fallidos, y requiere el permiso existente `notifications.resend`, un canal habilitado y un destinatario válido. Conserva el contenido original en un nuevo registro pendiente, registra auditoría en la misma transacción y bloquea solicitudes concurrentes o repetidas del mismo original. Si esa copia falla, puede reenviarse desde su propio registro. No permite reenviar enviados, entregados, pendientes, en proceso o en reintento automático. El texto del detalle recuerda revisar la vigencia del contenido y enlaces antiguos.
+
+La migración `1720000059000-notification-omission-history.ts` agrega el estado y motivos de omisión. Reclasifica los fallos históricos cuyo motivo identifica explícitamente el canal deshabilitado y que no tienen identificador de proveedor. No inventa registros de mensajes que versiones anteriores nunca guardaron ni reactiva el canal.
+
+Verificación actual: `npm --prefix backend run calidad` aprobado (192 pruebas unitarias y 10 pruebas administrativas); aceptación aislada `messaging` aprobada (22 casos de flujo y 16 de mensajería), incluyendo HTTP, apagado/reactivación, publicación tardía, doble reenvío concurrente, reenvío de un fallo y reversión/reaplicación de la migración sobre datos descartables. Evidencia: `output/acceptance/icar-acceptance-1795639445834-71352/messaging.log`. Frontend compilado en Docker; el build local vuelve a terminar con código 134. Revisión visual con datos ficticios: escritorio y móvil, estados omitido/fallido, bloqueo con canal apagado, reenvío, acceso al original, filtros, paginación, vacío y error. No se desplegó la versión ni se aplicó la migración a la instalación operativa.
+
+### Mensajería confiable y secuencia visible — 25 de noviembre de 2026
+
+El primer aviso actual es **Solicitar confirmación del pedido** (`PEDIDO_RECIBIDO`), al enviar el pedido. Le sigue **Pedido confirmado**. Guardar o editar el borrador es silencioso; su evento y plantilla se conservan por compatibilidad histórica y ya no aparece como un paso habilitable en la pantalla.
+
+Los selectores de eventos y las tarjetas de plantillas comparten numeración: confirmación solicitada, confirmado, preparación, disponibilidad, preparado, asignado, salida, próxima entrega y resultados. Cobro, cancelación y cambios de recorrido indican que su momento depende de la operación. Cada paso permite abrir directamente la versión vigente para editarla. No se modifican las preferencias existentes.
+
+La migración nueva `1720000058000-reliable-notification-delivery.ts` añade el registro persistente `pedidos_mensajes_salida`, el orden estable de cola, la vigencia del procesamiento y la conciliación de webhooks. No modifica migraciones anteriores ni habilita canales o eventos.
+
+- Recibido, confirmado y cancelado guardan el aviso en la misma transacción que el pedido. Se conserva una copia de sus datos y se cifra el enlace de aprobación hasta publicarlo en la cola. Un fallo posterior se recupera sin duplicar el evento.
+- La cola respeta la fecha del evento y un correlativo de desempate. Un pendiente, reintento o envío en procesamiento retiene los avisos posteriores del mismo pedido; otros pedidos pueden continuar. Un fallo definitivo deja continuar la cola y permanece visible para revisión manual.
+- El trabajador recupera interrupciones en cada ciclo. La vigencia de un intento excede el timeout del proveedor; un trabajador vencido no puede sobrescribir su recuperación. Los resultados indeterminados requieren revisión manual para evitar un reenvío automático potencialmente duplicado.
+- Intento y resultado se guardan juntos. Los webhooks anticipados se conservan y se aplican al conocer el identificador del proveedor. La deduplicación es transaccional y los eventos atrasados no degradan un estado entregado.
+- Un HTTP 200 no basta: se comprueba que no haya rechazo en la respuesta y que exista un identificador de mensaje o la confirmación explícita `status: "SUCCESS"`. Esta última es una respuesta válida de la API de Mensajes aunque no incluya identificador. Se guarda como aceptada/enviada, sin inventar un ID ni marcar entrega al destinatario; los webhooks solo pueden asociarse cuando existe ID. Una respuesta ambigua queda fallida para revisión, sin reintento automático.
+
+La migración `1720000060000-accept-successful-channel-tests.ts` corrige únicamente pruebas históricas con HTTP 200, respuesta exacta `{"status":"SUCCESS"}` y el error generado por ausencia de identificador. Conserva la respuesta original y la fecha, registra la corrección en auditoría y no modifica el canal ni reenvía mensajes. La suite aislada `channel-tests` verifica este formato, errores reales, persistencia, consulta del historial y reversión de la corrección.
+
+La suite `npm --prefix backend run test:acceptance:isolated -- messaging` ejecuta primero el flujo integrado y después los casos de reintento ordenado, concurrencia, webhook anticipado/duplicado/atrasado, recuperación de interrupciones, rollback, recuperación del encolado, rechazo HTTP 200 y canal deshabilitado. Usa base descartable, red interna, trabajador desactivado y proveedor interceptado en memoria; no envía WhatsApp reales.
+
+Validación: 192 pruebas unitarias y 10 pruebas de scripts administrativos aprobadas; 22 comprobaciones del flujo y 8 de mensajería aprobadas. Evidencia: `output/acceptance/icar-acceptance-1795636949840-51840/messaging.log`. Backend compilado y tipado; frontend compilado en Docker con las advertencias de tamaño existentes. El comando Angular del host terminó con código 134. La revisión de escritorio y móvil se realiza con datos ficticios, incluyendo edición y reapertura de versiones. La migración se probó en la base descartable; estos controles no despliegan los cambios sobre los servicios operativos.
+
 La prueba `backend/scripts/order-workflow.acceptance.mjs` exige `DATABASE_NAME=icar_workflow_validation`; no debe ejecutarse sobre la base operativa. Genera escenarios identificables en una copia aislada que se elimina al finalizar la validación del entorno. El trabajador de WhatsApp permanece desactivado y se comprueba que no hay intentos reales de envío para sus pedidos.
 
 La matriz y los resultados definitivos se mantienen en [Pruebas del flujo unificado](./pruebas-aceptacion-flujo-unificado-pedidos.md).
 
-## Colores de estado en Pedidos
+## Colores de estado en Pedidos y Preparación
 
 La columna Estado y el detalle del pedido usan el estado operativo para elegir el color. Antes se utilizaba el estado comercial CONFIRMADO y todas las etapas posteriores aparecían con el mismo color.
 
@@ -113,8 +160,8 @@ La columna Estado y el detalle del pedido usan el estado operativo para elegir e
 | Borrador | Gris |
 | Recibido | Azul |
 | Aprobado | Índigo |
-| En preparación | Ámbar |
-| Disponible para preparar | Cian |
+| En preparación | Naranja |
+| Disponible para preparar | Verde esmeralda |
 | Preparado | Verde azulado |
 | Asignado | Violeta |
 | En reparto | Naranja |
@@ -123,7 +170,11 @@ La columna Estado y el detalle del pedido usan el estado operativo para elegir e
 | No entregado | Marrón |
 | Cancelado | Rojo |
 
-Cada etiqueta conserva el nombre del estado y combina fondo claro, texto oscuro y borde del mismo tono. La paleta compartida está definida en `frontend/src/app/core/order-workflow.ts`.
+Cada etiqueta conserva el nombre del estado y combina fondo claro, texto oscuro y borde del mismo tono. La paleta compartida está definida en `frontend/src/app/modulos/pedidos/dominio/order-workflow.ts`.
+
+Almacén → Preparación utiliza esta paleta según `operationalStatus`, con un icono
+de verificación para Disponible para preparar y de reloj para En preparación.
+El color no depende de que exista una preparación interna ni de su estado.
 
 Verificación del ajuste visual: compilador Angular y compilación de producción Docker aprobados. Se comprobaron 12 combinaciones distintas, con contraste mínimo de texto/fondo de 4,52:1.
 

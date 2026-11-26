@@ -34,6 +34,10 @@ export interface IcarReportOptions {
   /** Carta sin fondos por defecto; corporate conserva la alternativa a color. */
   pdfStyle?: 'corporate' | 'ink-saving';
   pdfLayout?: 'portrait' | 'landscape';
+  /** Tamaño opcional para tablas que requieren mayor legibilidad en carta vertical. */
+  pdfTableFontSize?: number;
+  /** Identificación destacada antes de la tabla, repetida en las continuaciones. */
+  pdfGroupHeading?: 'centered';
   maxPdfRowHeight?: number;
   pageBreakBetweenGroups?: boolean;
   worksheetName?: string;
@@ -48,5 +52,6 @@ export interface IcarReportOptions {
   logoPath: string;
   columns: IcarReportColumn[];
   metrics: IcarReportMetric[];
+  metadata?: Array<{ label: string; value: IcarReportValue }>;
   groups: IcarReportGroup[];
 }

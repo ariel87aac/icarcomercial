@@ -1,7 +1,17 @@
 .report-shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
+
+.report-shell > *, .report-filters label { min-width: 0; }
+.order-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .65rem; }
+.order-dates article { display: grid; gap: .4rem; padding: .85rem 1rem; border: 1px solid var(--surface-border); border-radius: .8rem; background: #fff; }
+.order-dates span, .date-note { color: var(--text-muted); font-size: .68rem; }
+.order-dates strong { color: var(--brand-800); font-size: .85rem; }
+.date-note { margin: 0; line-height: 1.5; }
+.order-table table { min-width: 72rem; }
+.date-time { min-width: 8rem; font-variant-numeric: tabular-nums; }
 
 .report-heading {
   display: flex;
@@ -55,6 +65,7 @@
 
 .report-filters label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
 }
 
@@ -70,6 +81,7 @@
 :host ::ng-deep .report-filters .p-select,
 :host ::ng-deep .report-filters .p-multiselect {
   width: 100%;
+  min-width: 0;
 }
 
 .report-context {
@@ -250,8 +262,9 @@
 
   .report-filters,
   .report-filters.order-filters,
-  .report-metrics {
-    grid-template-columns: 1fr;
+  .report-metrics,
+  .order-dates {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .report-context {

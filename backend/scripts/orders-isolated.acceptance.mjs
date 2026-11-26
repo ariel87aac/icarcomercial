@@ -15,6 +15,9 @@ const suites = process.argv.slice(2);
 const allowed = new Map([
   ['orders', 'iteration-two.acceptance.mjs'],
   ['workflow', 'order-workflow.acceptance.mjs'],
+  ['messaging', 'whatsapp-delivery.acceptance.mjs'],
+  ['channel-tests', 'channel-test-history.acceptance.mjs'],
+  ['change-requests', 'change-requests.acceptance.mjs'],
   ['admin-recovery', 'recover-admin.acceptance.mjs'],
   ['production', 'iteration-three.acceptance.mjs'],
   ['production-plant', 'production-plant.acceptance.mjs'],

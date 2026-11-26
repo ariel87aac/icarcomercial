@@ -115,6 +115,9 @@ export interface NotificationRecord {
   processedAt: string | null;
   providerMessageId: string | null;
   lastError: string | null;
+  omissionReason: string | null;
+  canResend: boolean;
+  resendBlockReason: string | null;
   resentFromId: string | null;
   attempts?: NotificationAttempt[];
   createdAt: string;

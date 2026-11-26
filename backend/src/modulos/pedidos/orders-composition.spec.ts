@@ -1,6 +1,6 @@
 import { Customer } from '../clientes/entidades/customer.entity';
 import { CustomerAddress } from '../clientes/entidades/customer-address.entity';
-import { NotificationService } from '../seguimiento-mensajeria/notification.service';
+import { OrderMessagePublisherService } from '../seguimiento-mensajeria/order-message-publisher.service';
 import { ConfigOrderPublicUrlAdapter } from './infraestructura/config-order-public-url.adapter';
 import { OrderPublicUrlPort } from './aplicacion/puertos/order-public-url.port';
 import { OrderSchedulingPort } from './aplicacion/puertos/order-scheduling.port';
@@ -63,7 +63,8 @@ const externalProviders = new Set([
   'AuditService',
   'PricingService',
   'TrackingService',
-  'NotificationService',
+  'OrderMessagePublisherService',
+  'OrderMessageOutboxService',
   'ConfigService',
 ]);
 const modules: TestingModule[] = [];
@@ -102,7 +103,7 @@ describe('composición del módulo Pedidos', () => {
     expect(module.get(OrdersService)).toBeInstanceOf(OrdersService);
     expect(module.get(OrderAuditPort)).toBe(module.get(AuditService));
     expect(module.get(OrderTrackingPort)).toBe(module.get(TrackingService));
-    expect(module.get(OrderMessagingPort)).toBe(module.get(NotificationService));
+    expect(module.get(OrderMessagingPort)).toBe(module.get(OrderMessagePublisherService));
     expect(module.get(OrderSchedulingPort)).toBe(module.get(OrderSchedulingService));
     expect(module.get(OrderPublicUrlPort)).toBeInstanceOf(ConfigOrderPublicUrlAdapter);
     expect(module.get(OrderLinkPort)).toBeInstanceOf(TypeOrmOrderLinkAdapter);

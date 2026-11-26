@@ -8,12 +8,15 @@ import { PaginationQueryDto } from '../../compartido/dto/pagination-query.dto';
 import { RequestOrderChangeDto, ResolveOrderChangeDto, SaveNotificationEventSettingDto, CreateTrackingLinkDto, NotificationQueryDto, SaveChannelSettingDto, SaveEstimationSettingDto, SaveNotificationTemplateDto, TestNotificationChannelDto, TrackingEventDto, UpdateChannelStatusDto, WebhookDto } from './dto/tracking.dto';
 import { NotificationService } from './notification.service';
 import { TrackingService } from './tracking.service';
+import { OrderChangeRequestsService } from './order-change-requests.service';
+import { ChangeRequestQueryDto } from './dto/change-request-query.dto';
 
 @Controller()
 export class TrackingController {
   constructor(
     private readonly tracking: TrackingService,
     private readonly notifications: NotificationService,
+    private readonly changeRequests: OrderChangeRequestsService,
   ) {}
 
   @Post('orders/:id/tracking-link')
@@ -47,12 +50,20 @@ export class TrackingController {
 
   @Get('order-change-requests')
   @RequirePermissions('tracking.links.read')
-  requests() { return this.tracking.changeRequests(); }
+  requests() { return this.changeRequests.legacyList(); }
+
+  @Get('order-change-requests/page')
+  @RequirePermissions('tracking.links.read')
+  requestsPage(@Query() query: ChangeRequestQueryDto) { return this.changeRequests.list(query); }
+
+  @Get('order-change-requests/:id')
+  @RequirePermissions('tracking.links.read')
+  requestDetail(@Param('id', ParseUUIDPipe) id: string) { return this.changeRequests.findOne(id); }
 
   @Post('order-change-requests/:id/resolve')
   @RequirePermissions('tracking.links.manage')
   resolveRequest(@Param('id', ParseUUIDPipe) id: string, @Body() dto: ResolveOrderChangeDto, @CurrentUser() actor: AuthenticatedUser) {
-    return this.tracking.resolveChangeRequest(id, dto.response, actor);
+    return this.changeRequests.resolve(id, dto.response, actor);
   }
 
   @Post('tracking-events')
@@ -130,6 +141,10 @@ export class TrackingController {
   @Get('notifications')
   @RequirePermissions('notifications.read')
   notificationHistory(@Query() query: NotificationQueryDto) { return this.notifications.findAll(query); }
+
+  @Get('notifications/summary')
+  @RequirePermissions('notifications.read')
+  notificationSummary() { return this.notifications.summary(); }
 
   @Get('notifications/:id')
   @RequirePermissions('notifications.read')

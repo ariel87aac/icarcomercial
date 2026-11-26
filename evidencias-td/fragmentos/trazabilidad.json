@@ -1,0 +1,877 @@
+[
+  {
+    "id": "I1-BE-01",
+    "fuentes": [
+      {
+        "archivo": "backend/src/compartido/guardias/permissions.guard.ts",
+        "rangos": [
+          [
+            17,
+            25
+          ],
+          [
+            36,
+            37
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "6e3ca61",
+        "sha256": "9ede6cb434ece033d9aeb325e83faf3bdb0453353cea3b14a92ef7eaa7c46cff",
+        "sin_commit": false,
+        "codigo": "  async canActivate(context: ExecutionContext): Promise<boolean> {\n    const required = this.reflector.getAllAndOverride<string[]>(PERMISSIONS_KEY, [\n      context.getHandler(),\n      context.getClass(),\n    ]);\n    if (!required?.length) return true;\n    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();\n    const allowed = required.every((permission) => request.user?.permissions.includes(permission));\n    if (allowed) return true;\n// ...\n    throw new ForbiddenException('No cuenta con permisos para realizar esta operación');\n  }",
+        "lineas": 12
+      },
+      {
+        "archivo": "backend/src/modulos/clientes/customers.01-findAll.ts",
+        "rangos": [
+          [
+            58,
+            72
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "6cb250d3cda4c173bbe119d0c21ad78b5c21be167cded0317febc50d2cb45b90",
+        "sin_commit": false,
+        "codigo": "  async findOne(id: string, actor?: AuthenticatedUser): Promise<Customer> {\n      if (actor?.type === UserType.CUSTOMER && actor.customerId !== id) {\n        throw new NotFoundException('Cliente no encontrado');\n      }\n      const customer = await this.customerRepository.findOne({\n        where: { id },\n        relations: {\n          addresses: { zone: true, distributionDay: true },\n          userLinks: { user: true },\n        },\n        order: { addresses: { isPrimary: 'DESC', createdAt: 'ASC' } },\n      });\n      if (!customer) throw new NotFoundException('Cliente no encontrado');\n      return customer;\n    }",
+        "lineas": 15
+      }
+    ],
+    "prueba": "[I1-E03](../I1/E03-iteration-one/resumen.md): `backend/scripts/iteration-one.acceptance.mjs`, CP-05 (alcance propio) y CP-06 (403 por permiso)",
+    "motivo": "Se eligen el guard que decide el acceso al endpoint y la consulta que aplica la pertenencia del cliente. Un controlador que solo delega no muestra ambas decisiones.",
+    "descripcion": "En canActivate se leen los permisos requeridos mediante reflector.getAllAndOverride y se exige que todos estén en los permisos efectivos del usuario; en caso contrario se lanza ForbiddenException. En findOne se compara el identificador solicitado con customerId y se responde con NotFoundException cuando una cuenta de cliente intenta consultar otro registro.",
+    "coincidencia": "Coincide. La comprobación de permisos y la de pertenencia son controles separados; la primera usa los permisos efectivos de la sesión y no vuelve a consultar los roles en cada endpoint.",
+    "busqueda": "CanActivate|Reflector|permission|permiso|ForbiddenException|customerId",
+    "contraste": "La unión de permisos de los roles activos se obtiene en `backend/src/modulos/seguridad/autenticacion/auth.02-confirmRecovery.ts`, líneas 100–111; el filtro del listado de clientes está en `customers.01-findAll.ts`, líneas 48–52.",
+    "estado": "Encontrado",
+    "titulo": "Verificación de permisos y alcance del cliente en la API",
+    "numero": "3.1",
+    "head": "fbad7a8",
+    "lineas_total": 27
+  },
+  {
+    "id": "I1-BE-02",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/clientes/customers.04-updateAccount.ts",
+        "rangos": [
+          [
+            135,
+            143
+          ],
+          [
+            146,
+            158
+          ],
+          [
+            164,
+            171
+          ],
+          [
+            182,
+            182
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "39271a8bebc54f0bd4e915e935df225d5109022a7219da1cb0a3fc9f51f462d9",
+        "sin_commit": false,
+        "codigo": "      await this.dataSource.transaction(async (manager) => {\n        const repository = manager.getRepository(CustomerAddress);\n        if (dto.isPrimary && nextStatus === RecordStatus.ACTIVE) {\n          await repository.update({ customerId, isPrimary: true }, { isPrimary: false });\n        }\n        Object.assign(address, {\n          ...dto,\n          status: nextStatus,\n          isPrimary: nextStatus === RecordStatus.INACTIVE ? false : dto.isPrimary ?? address.isPrimary,\n// ...\n        });\n        await repository.save(address);\n        const primaryExists = await repository.exists({\n          where: { customerId, isPrimary: true, status: RecordStatus.ACTIVE },\n        });\n        if (!primaryExists) {\n          const replacement = await repository.findOne({\n            where: { customerId, status: RecordStatus.ACTIVE },\n            order: { createdAt: 'ASC' },\n          });\n          if (replacement) await repository.update(replacement.id, { isPrimary: true });\n        }\n      });\n// ...\n      await this.auditService.record({\n        userId: actor.id,\n        module: 'customers',\n        action: statusChanged\n          ? dto.status === 'ACTIVO'\n            ? 'ACTIVAR_DOMICILIO'\n            : 'DESACTIVAR_DOMICILIO'\n          : 'ACTUALIZAR_DOMICILIO',\n// ...\n      });",
+        "lineas": 34
+      }
+    ],
+    "prueba": "[I1-E02](../I1/E02-domicilios/resumen.md): `backend/src/modulos/clientes/customer-address.service.spec.ts`, prueba «al inactivar el predeterminado promueve el domicilio activo más antiguo» (líneas 57–68)",
+    "motivo": "Se selecciona la implementación de actualización del domicilio: conserva el registro, normaliza el predeterminado y audita la acción. El archivo sugerido customer-address.service.ts no existe; el comportamiento está en esta parte del servicio de clientes.",
+    "descripcion": "Se guarda CustomerAddress con el nuevo estado y se desmarca isPrimary cuando el domicilio queda inactivo. Si no existe otro predeterminado activo, se selecciona el domicilio activo más antiguo y se actualiza mediante repository.update. Después de la transacción se registra la acción con auditService.record.",
+    "coincidencia": "Coincide. El nombre real del campo es isPrimary; si no queda ningún domicilio activo, no se elige sustituto. La auditoría se escribe después de la transacción del domicilio, como se aprecia en el recorte.",
+    "busqueda": "isDefault|predetermin|deactivate|inactiv|audit",
+    "contraste": "El estado siguiente y la prohibición de marcar un domicilio inactivo como predeterminado están en el mismo archivo, líneas 124–128.",
+    "estado": "Encontrado",
+    "titulo": "Baja lógica del domicilio y selección del domicilio predeterminado",
+    "numero": "3.2",
+    "head": "fbad7a8",
+    "lineas_total": 34
+  },
+  {
+    "id": "I1-FE-01",
+    "fuentes": [
+      {
+        "archivo": "frontend/src/app/aplicacion.component.html",
+        "rangos": [
+          [
+            85,
+            99
+          ]
+        ],
+        "lenguaje": "html",
+        "commit": "04d9f76",
+        "sha256": "bad04d73c45c09c2dffdefe83100356aacd2d1acf20944e43ce4130632780168",
+        "sin_commit": false,
+        "codigo": "      <nav>\n        <span class=\"nav-caption\">Gestión</span>\n        @for (item of navigation; track item.id) { @if (can(item.permission)) { <button type=\"button\" [class.active]=\"activeSection() === item.id\" (click)=\"selectSection(item.id)\"><i [class]=\"item.icon\"></i><span>{{ item.label }}</span></button> } }\n        @if (hasConfigurationAccess()) {\n          <button type=\"button\" class=\"nav-group-toggle\" [class.group-active]=\"isConfigurationSection()\" [attr.aria-expanded]=\"configurationOpen() || isConfigurationSection()\" aria-controls=\"configuration-menu\" (click)=\"toggleConfiguration()\"><i class=\"pi pi-cog\"></i><span>Configuraciones</span><i [class]=\"configurationOpen() || isConfigurationSection() ? 'pi pi-chevron-up nav-chevron' : 'pi pi-chevron-down nav-chevron'\"></i></button>\n          @if (configurationOpen() || isConfigurationSection()) { <div id=\"configuration-menu\" class=\"nav-submenu\">@for (item of configurationNavigation; track item.id) { @if (can(item.permission)) { <button type=\"button\" [class.active]=\"activeSection() === item.id\" (click)=\"selectSection(item.id)\"><i [class]=\"item.icon\"></i><span>{{ item.label }}</span></button> } }</div> }\n        }\n      </nav>\n      <div class=\"sidebar__footer\">\n        <div class=\"user-avatar\">{{ auth.user()?.name?.slice(0, 2)?.toUpperCase() }}</div>\n        <div><strong>{{ auth.user()?.name }}</strong><small>{{ auth.user()?.roles?.join(' · ') }}</small></div>\n        <button type=\"button\" class=\"icon-button\" title=\"Cerrar sesión\" aria-label=\"Cerrar sesión\" (click)=\"logout()\"><i class=\"pi pi-sign-out\"></i></button>\n      </div>\n    </aside>\n    @if (sidebarOpen()) { <button type=\"button\" class=\"sidebar-backdrop\" aria-label=\"Cerrar menú\" (click)=\"sidebarOpen.set(false)\"></button> }",
+        "lineas": 15
+      }
+    ],
+    "prueba": "Ninguna localizada que ejecute esta plantilla. Referencia manual: `docs/pruebas-aceptacion-menu-configuraciones.md`; I1-E03/CP-06 acredita la API, no la navegación Angular.",
+    "motivo": "La plantilla contiene la condición que oculta cada opción y el grupo Configuraciones. No se localizó un CanActivateFn: la navegación principal se organiza mediante secciones.",
+    "descripcion": "Se consulta can(item.permission) antes de mostrar cada botón de navegación y se usa hasConfigurationAccess para mostrar el grupo Configuraciones. Al seleccionar una opción visible se invoca selectSection; el acceso al backend conserva su propia verificación de permisos.",
+    "coincidencia": "Coincide con la alternativa de ocultar opciones del menú prevista en las instrucciones. No se presenta como un guard de rutas ni como una redirección.",
+    "busqueda": "CanActivateFn|canActivate|hasPermission|permissions|router.navigate|auth.can|configurationNavigation",
+    "contraste": "`frontend/src/app/aplicacion.01-ngOnInit.ts`, líneas 109–111, delega can a AuthService; `frontend/src/app/nucleo/autenticacion/auth.service.ts`, líneas 51–53, consulta permissions.includes.",
+    "estado": "Encontrado",
+    "titulo": "Navegación según permisos en el frontend",
+    "numero": "3.3",
+    "head": "fbad7a8",
+    "lineas_total": 15
+  },
+  {
+    "id": "I2-BE-01",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/pedidos/infraestructura/typeorm-confirm-order.transaction.ts",
+        "rangos": [
+          [
+            28,
+            28
+          ],
+          [
+            85,
+            95
+          ],
+          [
+            102,
+            107
+          ],
+          [
+            109,
+            110
+          ],
+          [
+            123,
+            127
+          ],
+          [
+            131,
+            132
+          ],
+          [
+            157,
+            157
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "84e46b9b3cc237fcb287f6cc42ed5bdb1f140c914ad76292a054a1ed1675457d",
+        "sin_commit": false,
+        "codigo": "    await workflowTransaction(this.dataSource, async (manager) => {\n// ...\n        const stock = await manager\n          .getRepository(Stock)\n          .createQueryBuilder('stock')\n          .setLock('pessimistic_write')\n          .where('stock.presentationId = :presentationId', { presentationId: item.presentation.id })\n          .getOneOrFail();\n        const available = Math.max(0, Number(stock.physicalQuantity) - Number(stock.reservedQuantity));\n        const reserved = Math.min(item.quantity, available);\n        const pending = item.quantity - reserved;\n        stock.reservedQuantity = (Number(stock.reservedQuantity) + item.quantity).toFixed(3);\n        await manager.getRepository(Stock).save(stock);\n// ...\n        await manager.getRepository(InventoryReservation).save(\n          manager.getRepository(InventoryReservation).create({\n            orderDetailId: detail.id,\n            stockId: stock.id,\n            quantity: item.quantity.toFixed(3),\n            status: InventoryReservationStatus.ACTIVE,\n// ...\n          }),\n        );\n// ...\n      await manager.getRepository(OrderHistory).save(\n        manager.getRepository(OrderHistory).create({\n          orderId: id,\n          previousStatus,\n          newStatus: OrderStatus.CONFIRMED,\n// ...\n        }),\n      );\n// ...\n    });",
+        "lineas": 34
+      }
+    ],
+    "prueba": "[I2-E01](../I2/E01-orders/resumen.md): `backend/scripts/iteration-two.acceptance.mjs`, CP-25, CP-26, CP-27 y CP-28 (reserva, déficit, concurrencia y rollback)",
+    "motivo": "El adaptador transaccional conserva el bloqueo de existencias, el cálculo de cobertura y las escrituras de reserva e historial. Permite observar que la reserva compromete toda la demanda aunque la cobertura física sea parcial.",
+    "descripcion": "Se ejecuta workflowTransaction y se bloquea Stock antes de calcular la cobertura a partir de la existencia física y la cantidad ya reservada. Se incrementa la reserva por toda la cantidad solicitada y se persisten InventoryReservation y OrderHistory mediante el mismo manager. La reversión ante un error depende de la transacción invocada, cuyo envoltorio no se reproduce completo.",
+    "coincidencia": "Coincide. reserved es la cobertura física calculada para el detalle, mientras que InventoryReservation.quantity y el incremento de stock.reservedQuantity comprometen toda la demanda; la disponibilidad global puede ser negativa.",
+    "busqueda": "confirm|transaction|workflowTransaction|lock|pessimistic|reserv|history",
+    "contraste": "`backend/src/modulos/pedidos/order-workflow.ts`, líneas 47–51 y 79–80, delega en DataSource.transaction y toma un bloqueo asesor global; la cobertura operativa se consulta en coverageForOrders, líneas 14–23. La persistencia de reserved/pending en el detalle está en el archivo extraído, líneas 96–101.",
+    "estado": "Encontrado",
+    "titulo": "Confirmación del pedido: reserva total y cobertura sin duplicar",
+    "numero": "3.4",
+    "head": "fbad7a8",
+    "lineas_total": 34
+  },
+  {
+    "id": "I2-BE-02",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/produccion/infraestructura/production-stock-requests.writer.ts",
+        "rangos": [
+          [
+            15,
+            16
+          ],
+          [
+            23,
+            35
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "321c0539af16841134a01202025a732f6ee09c4638d35ec94464b45ca5fe3a94",
+        "sin_commit": false,
+        "codigo": "  async returnStockRequest(id: string, actor: ProductionActor, reason: string): Promise<void> {\n    await workflowTransaction(this.dataSource, async (manager) => {\n// ...\n      if (!request) throw new ProductionError('missing', 'Solicitud de abastecimiento no encontrada');\n      if (request.status !== StockReplenishmentRequestStatus.SENT) {\n        throw new ProductionError(\n          'conflict',\n          'Solo una solicitud Enviada y aún no programada puede devolverse a Almacén',\n        );\n      }\n      request.status = StockReplenishmentRequestStatus.DRAFT;\n      request.sentById = null;\n      request.sentAt = null;\n      request.returnedById = actor.id;\n      request.returnedAt = new Date();\n      request.returnReason = reason;\n// ...\n      await repository.save(request);\n// ...\n    });\n  }",
+        "lineas": 21
+      },
+      {
+        "archivo": "backend/src/modulos/almacen/stock-replenishment-request.02-save.ts",
+        "rangos": [
+          [
+            94,
+            95
+          ],
+          [
+            104,
+            106
+          ],
+          [
+            137,
+            141
+          ],
+          [
+            151,
+            151
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "33e2f44f4658a84ccfe058973946520005930f6a895674680055acef5f27e8e4",
+        "sin_commit": false,
+        "codigo": "  async send(id: string, actor: AuthenticatedUser): Promise<StockReplenishmentRequest> {\n      await this.dataSource.transaction(async (manager) => {\n// ...\n        if (request.status !== StockReplenishmentRequestStatus.DRAFT) {\n          throw new ConflictException('Solo una solicitud en Borrador puede enviarse');\n        }\n// ...\n        request.status = StockReplenishmentRequestStatus.SENT;\n        request.sentById = actor.id;\n        request.sentAt = new Date();\n        await manager.getRepository(StockReplenishmentRequest).save(request);\n      });\n// ...\n    }",
+        "lineas": 14
+      }
+    ],
+    "prueba": "[I3-E04](../I3/E04-stock-requests/resumen.md): `backend/scripts/stock-replenishment.acceptance.mjs`, líneas 128–137 (devolución, motivo, corrección y reenvío; sin identificador CP individual)",
+    "motivo": "Se incluyen los núcleos de devolución desde Producción y de envío desde Almacén, con procedencia independiente. El cambio a Borrador habilita corregir y volver a ejecutar send.",
+    "descripcion": "En returnStockRequest se exige el estado SENT, se devuelve la solicitud a DRAFT y se registran responsable, fecha y motivo. En send se exige DRAFT y se persiste nuevamente SENT con su responsable y fecha, dentro de una transacción.",
+    "coincidencia": "Coincide. El reenvío reutiliza send: no existe una operación separada llamada resend. La evidencia relacionada pertenece a I3-E04 en la campaña, aunque este espacio editorial corresponde a I2.",
+    "busqueda": "replenishment|stock-request|abastecimiento|return|resend|reason|submit",
+    "contraste": "`backend/src/modulos/produccion/aplicacion/production-stock-requests.service.ts`, líneas 19–25, valida el motivo mediante requiredReason antes de invocar el writer.",
+    "estado": "Encontrado",
+    "titulo": "Devolución y reenvío de una solicitud de abastecimiento",
+    "numero": "3.5",
+    "head": "fbad7a8",
+    "lineas_total": 35
+  },
+  {
+    "id": "I2-FE-01",
+    "fuentes": [
+      {
+        "archivo": "frontend/src/app/modulos/productos/presentacion/paginas/catalogo/commercial-catalog.02-useNextAvailableDate.ts",
+        "rangos": [
+          [
+            35,
+            65
+          ],
+          [
+            71,
+            72
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "ef0739b9093c7257332548531155fe7aedc4fb7af6d7b6d195adfe6956bd5409",
+        "sin_commit": false,
+        "codigo": "  protected override loadActiveDraft(): void {\n      const customerId = this.customerId();\n      if (!customerId) return;\n      const storedDraftId = this.cart.draftOrderId();\n      this.draftLoading.set(true);\n      let params = new HttpParams();\n      if (this.auth.user()?.type === 'INTERNO') params = params.set('customerId', customerId);\n      this.http.get<DraftCartOrder | null>('/api/pedidos/borrador-carrito', { params }).subscribe({\n        next: (draft) => {\n          if (this.customerId() !== customerId) return;\n          this.draftLoading.set(false);\n          if (!draft) {\n            if (storedDraftId) {\n              this.cart.clear();\n              this.prepareCheckout();\n            }\n            return;\n          }\n          this.cart.loadDraft(draft.id, draft.code, draft.details);\n          const activeAddresses = activeCustomerAddresses(this.currentCustomer());\n          const addressId = activeAddresses.some((address) => address.id === draft.addressId)\n            ? draft.addressId\n            : defaultCustomerAddress(this.currentCustomer())?.id ?? '';\n          this.checkoutForm.reset({\n            addressId,\n            requestedDate: draft.requestedDate,\n            observations: draft.observations ?? '',\n          });\n          this.loadDeliveryOptions();\n          this.cartDialog.set(true);\n        },\n// ...\n      });\n    }",
+        "lineas": 34
+      }
+    ],
+    "prueba": "Ninguna localizada que ejecute el componente Angular. Relación de backend: [I2-E02](../I2/E02-unitarias/resumen.md): `backend/src/modulos/pedidos/orders-composition.spec.ts`, prueba «reutiliza el borrador del cliente mediante el caso de uso de actualización» (línea 118)",
+    "motivo": "loadActiveDraft consulta el borrador persistido y reconstruye el carrito y el formulario. Es más directo para demostrar la recuperación que la lectura aislada de localStorage en CartService.",
+    "descripcion": "En loadActiveDraft se consulta el borrador existente mediante borrador-carrito y se comprueba que la respuesta corresponda al cliente seleccionado. Se recuperan identificador, código y detalles con cart.loadDraft, se restauran domicilio, fecha y observaciones, y se abre el carrito.",
+    "coincidencia": "Coincide. Este método recupera el borrador sin crearlo; el envío posterior elige PATCH cuando ya existe draftOrderId.",
+    "busqueda": "draft|borrador|cart|carrito|loadDraft|restore",
+    "contraste": "activateCustomer invoca loadActiveDraft en el mismo archivo, líneas 25–33. `commercial-catalog.03-draft-flow.ts`, líneas 64–88, conserva el identificador al actualizar el borrador.",
+    "estado": "Encontrado",
+    "titulo": "Carrito que conserva el borrador del pedido",
+    "numero": "3.6",
+    "head": "fbad7a8",
+    "lineas_total": 34
+  },
+  {
+    "id": "I3-BE-01",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/produccion/infraestructura/production-draft-builder.ts",
+        "rangos": [
+          [
+            84,
+            88
+          ],
+          [
+            98,
+            105
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "e60e90c5827408e249032be80afe51fcdeae8496f86d1217c3dbb3c59c0e8c91",
+        "sin_commit": false,
+        "codigo": "      const additional = roundForScale(existingPlan?.additionalQuantity ?? 0, group.decimalScale);\n      const plannedQuantity = roundForScale(\n        group.productionRequiredQuantity + group.stockRequestedQuantity + additional,\n        group.decimalScale,\n      );\n// ...\n          requestedQuantity: decimalForScale(group.requestedQuantity, group.decimalScale),\n          warehouseCoveredQuantity: decimalForScale(group.warehouseCoveredQuantity, group.decimalScale),\n          productionRequiredQuantity: decimalForScale(group.productionRequiredQuantity, group.decimalScale),\n          stockRequestedQuantity: decimalForScale(group.stockRequestedQuantity, group.decimalScale),\n          stockRequestDetailId: group.stockRequestDetailId,\n          additionalProductionQuantity: decimalForScale(additional, group.decimalScale),\n          plannedQuantity: decimalForScale(plannedQuantity, group.decimalScale),\n          additionalProductionReason: additional > 0 ? (existingPlan?.reason ?? null) : null,",
+        "lineas": 14
+      },
+      {
+        "archivo": "backend/src/modulos/produccion/infraestructura/emit-production.writer.ts",
+        "rangos": [
+          [
+            26,
+            27
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            46,
+            49
+          ],
+          [
+            64,
+            65
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "e034c413981dab6081423dcf5d0bc7d5749efd57211fcc60c5259a6f813d46ee",
+        "sin_commit": false,
+        "codigo": "  async emit(id: string, actor: ProductionActor): Promise<void> {\n    await workflowTransaction(this.dataSource, async (manager) => {\n// ...\n      assertEmissionAllowed(consolidation.status);\n      await this.productionTransactionSupport.lockDeliveryDate(manager, consolidation.deliveryDate);\n      await this.productionDraftValidator.validateDraftIntegrity(manager, consolidation);\n// ...\n      consolidation.status = ProductionConsolidationStatus.ISSUED;\n      consolidation.emittedById = actor.id;\n      consolidation.emittedAt = new Date();\n      await manager.getRepository(ProductionConsolidation).save(consolidation);\n// ...\n    });\n  }",
+        "lineas": 14
+      },
+      {
+        "archivo": "backend/src/modulos/produccion/dominio/production-lifecycle.rules.ts",
+        "rangos": [
+          [
+            96,
+            100
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "c07ddebb6b6d9c500d710fb0e3ac5fd0841e626d06d8a77bbad136363ca522d9",
+        "sin_commit": false,
+        "codigo": "export function assertRecalculationAllowed(status: ProductionConsolidationStatus): void {\n  if (status !== ProductionConsolidationStatus.DRAFT) {\n    throw new ProductionError('conflict', 'Solo una consolidación en Borrador puede recalcularse');\n  }\n}",
+        "lineas": 5
+      }
+    ],
+    "prueba": "[I3-E01](../I3/E01-production/resumen.md): `backend/scripts/iteration-three.acceptance.mjs`, CP-122, CP-123, CP-124 y CP-41; [I3-E04](../I3/E04-stock-requests/resumen.md): separación entre stock solicitado y ajuste técnico, líneas 143–168 del script",
+    "motivo": "Se seleccionan la suma que forma el plan, la emisión y la regla que impide recalcular una orden emitida. Se mantienen tres procedencias porque esas responsabilidades ya están separadas en el código.",
+    "descripcion": "Se calcula plannedQuantity sumando productionRequiredQuantity, stockRequestedQuantity y el ajuste adicional, y se conservan sus valores separados mediante decimalForScale. En emit se valida el borrador y se cambia la consolidación a ISSUED dentro de workflowTransaction. Con assertRecalculationAllowed se impide recalcular una consolidación que dejó de estar en DRAFT.",
+    "coincidencia": "La inmutabilidad se refiere al plan emitido y a su recálculo, no a todos los datos de la orden: se siguen registrando avances, entregas y recepciones. El faltante ya llega calculado al constructor del plan; este recorte muestra su separación y su suma con stock y ajuste técnico.",
+    "busqueda": "requirement|requerimiento|shortage|faltante|technical|issue|emit|EMITIDA|plannedQuantity",
+    "contraste": "`backend/src/modulos/produccion/infraestructura/production-plan.writer.ts`, línea 40, invoca assertPlanEditable; su regla está en `dominio/production-lifecycle.rules.ts`, líneas 81–88. Las reglas de avance del mismo archivo (líneas 15–22) admiten órdenes emitidas o en proceso.",
+    "estado": "Encontrado con diferencias",
+    "titulo": "Requerimiento neto y emisión de la orden de producción",
+    "numero": "3.7",
+    "head": "fbad7a8",
+    "lineas_total": 33
+  },
+  {
+    "id": "I3-BE-02",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/produccion/infraestructura/receive-production.writer.ts",
+        "rangos": [
+          [
+            25,
+            26
+          ],
+          [
+            38,
+            41
+          ],
+          [
+            56,
+            66
+          ],
+          [
+            73,
+            80
+          ],
+          [
+            106,
+            107
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "900ceb1338a6e331bba99eded94d73845e4555cf76f5c53728c8de9712ccb9bc",
+        "sin_commit": false,
+        "codigo": "  async receiveDelivery(id: string, dto: ReceiveProductionDeliveryCommand, actor: ProductionActor): Promise<void> {\n    await workflowTransaction(this.dataSource, async (manager) => {\n// ...\n      if (!delivery) throw new ProductionError('missing', 'Entrega de Producción no encontrada');\n      const { scale, received, observation } = calculateProductionReceipt(delivery, dto);\n      const detail = delivery.consolidatedDetail;\n      const stockRepository = manager.getRepository(Stock);\n// ...\n      const previousBalance = Number(stock.physicalQuantity);\n      const newBalance = roundForScale(previousBalance + received, 6);\n      stock.physicalQuantity = decimalForScale(newBalance, 6);\n      await stockRepository.save(stock);\n      await manager.getRepository(InventoryMovement).save(\n        manager.getRepository(InventoryMovement).create({\n          stockId: stock.id,\n          type: InventoryMovementType.PRODUCTION_IN,\n          quantity: decimalForScale(received, 6),\n          previousBalance: decimalForScale(previousBalance, 6),\n          newBalance: decimalForScale(newBalance, 6),\n// ...\n        }),\n      );\n      delivery.status = ProductionDeliveryStatus.ACCEPTED;\n      delivery.receivedQuantity = decimalForScale(received, scale);\n      delivery.receivedById = actor.id;\n      delivery.receivedAt = new Date();\n      delivery.warehouseObservation = observation;\n      await manager.getRepository(ProductionDelivery).save(delivery);\n// ...\n    });\n  }",
+        "lineas": 31
+      }
+    ],
+    "prueba": "[I3-E02](../I3/E02-production-plant/resumen.md): `backend/scripts/production-plant.acceptance.mjs`, CP-P05 y CP-P06 (entrega sin aumento previo y recepción de tramos)",
+    "motivo": "receiveDelivery contiene el punto donde se aumenta la existencia y se acepta la entrega. El writer que declara la entrega en Producción no escribe Stock.",
+    "descripcion": "En receiveDelivery se valida la recepción mediante calculateProductionReceipt y se suma la cantidad recibida a la existencia física. En la misma workflowTransaction se guarda el movimiento PRODUCTION_IN y se marca ProductionDelivery como ACCEPTED, con cantidad, responsable y fecha de recepción.",
+    "coincidencia": "Coincide. El aumento mostrado corresponde a la aceptación de Almacén; la declaración previa de Producción se contrasta con el writer de entregas y CP-P05.",
+    "busqueda": "deliver|accept|aceptar|receive|stock movement|movimiento|physicalQuantity",
+    "contraste": "`backend/src/modulos/produccion/infraestructura/production-deliveries.writer.ts` registra la entrega pendiente y no persiste Stock ni InventoryMovement. La prueba CP-P05 consulta existencias después de declarar la entrega y antes de recibirla.",
+    "estado": "Encontrado",
+    "titulo": "Entrega de Producción y aceptación por Almacén",
+    "numero": "3.8",
+    "head": "fbad7a8",
+    "lineas_total": 31
+  },
+  {
+    "id": "I3-FE-01",
+    "fuentes": [
+      {
+        "archivo": "frontend/src/app/modulos/produccion/presentacion/paginas/planta/production-tracking.component.html",
+        "rangos": [
+          [
+            46,
+            64
+          ],
+          [
+            88,
+            88
+          ]
+        ],
+        "lenguaje": "html",
+        "commit": "d0e29b0",
+        "sha256": "8f2cc1629215546ce09cac4af0566968e916d588a39961e6656769ec0798c4f1",
+        "sin_commit": false,
+        "codigo": "<td data-label=\"Estado\">\n<p-tag [severity]=\"severity(order.status)\" [value]=\"statusLabel(order.status)\" />\n</td>\n<td data-label=\"Avance\">\n<div class=\"progress-cell\">\n<label >\n<span >Producido <strong>{{ percent(order.tracking.producedPercent) }}</strong>\n</span >\n<progress [value]=\"order.tracking.producedPercent || 0\" max=\"100\" aria-label=\"Cumplimiento producido\" >\n</progress >\n</label>\n<label >\n<span >Recibido <strong>{{ percent(order.tracking.receivedPercent) }}</strong>\n</span >\n<progress class=\"received\" [value]=\"order.tracking.receivedPercent || 0\" max=\"100\" aria-label=\"Cumplimiento recibido por Almacén\" >\n</progress >\n</label>\n</div>\n</td>\n<!-- ... -->\n<p class=\"scope-note\"> El cumplimiento es el promedio por presentación, limitado al 100 % de cada producto. Solo incluye productos de las áreas autorizadas; el estado corresponde a la orden completa. </p>",
+        "lineas": 21
+      }
+    ],
+    "prueba": "Ninguna localizada que ejecute la plantilla. Relación de API: [I3-E03](../I3/E03-production-scope/resumen.md): `backend/scripts/production-tracking-scope.acceptance.mjs`, líneas 141–162: porcentajes y detalle limitados a las áreas autorizadas",
+    "motivo": "La plantilla distingue producido de recibido y explica el alcance por áreas. La autorización se aplica al consultar el backend, por lo que no se inventa un filtro local por usuario.",
+    "descripcion": "Se presenta el estado mediante statusLabel y se muestran por separado los porcentajes producido y recibido mediante percent. Se informa que el cumplimiento incluye los productos de las áreas autorizadas, mientras que el estado corresponde a la orden completa.",
+    "coincidencia": "El filtro por áreas del usuario está en el backend, no en la plantilla. Un usuario puede tener varias áreas autorizadas; el frontend representa la respuesta filtrada y permite buscar por código, fecha y estado.",
+    "busqueda": "area|produced|received|filter|productionAreaScope",
+    "contraste": "`backend/src/modulos/produccion/infraestructura/production-query-filters.ts`, líneas 46–65, aplica el alcance. `production-tracking.01-ngOnInit.ts`, líneas 46–76, consulta la API y carga orders; la plantilla declara los filtros locales en sus líneas 8–22.",
+    "estado": "Encontrado con diferencias",
+    "titulo": "Seguimiento de órdenes filtrado por área",
+    "numero": "3.9",
+    "head": "fbad7a8",
+    "lineas_total": 21
+  },
+  {
+    "id": "I4-BE-01",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/preparacion/preparation.02-create.ts",
+        "rangos": [
+          [
+            143,
+            177
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "1fea7f4d16b53262b314bb8c27e1c22c768e20867f3650e71c5d5af0c315cf57",
+        "sin_commit": false,
+        "codigo": "  async confirm(id: string, dto: ConfirmPreparationDto, actor: AuthenticatedUser): Promise<OrderPreparation> {\n      await workflowTransaction(this.dataSource, async (manager) => {\n        const preparation = await this.lockPreparation(manager, id);\n        if (![PreparationStatus.IN_PROGRESS, PreparationStatus.OBSERVED].includes(preparation.status)) {\n          throw new ConflictException('La preparación debe tener detalles verificados antes de confirmarse');\n        }\n        const details = await manager.getRepository(OrderPreparationDetail).find({ where: { preparationId: id } });\n        if (!details.length || details.some((detail) => !detail.verifiedAt)) {\n          throw new UnprocessableEntityException('Todos los detalles deben estar verificados');\n        }\n        const unjustified = details.find((detail) => Number(detail.difference) !== 0 && !detail.observation?.trim());\n        if (unjustified) throw new UnprocessableEntityException('Toda diferencia requiere una observación antes de confirmar');\n        // Serialize stock decisions before evaluating priority and coverage.\n        for (const stockId of [...new Set(details.map((detail) => detail.stockId))].sort()) {\n          await manager.getRepository(Stock).createQueryBuilder('stock').setLock('pessimistic_write')\n            .where('stock.id = :stockId', { stockId }).getOneOrFail();\n        }\n        const coverage = await coverageForOrders(manager, [preparation.orderId]);\n        for (const detail of details) {\n          const available = Number(coverage.get(detail.orderDetailId)?.cubierto ?? 0);\n          if (Number(detail.preparedQuantity) !== Number(detail.requestedQuantity)) {\n            throw new UnprocessableEntityException('El pedido debe prepararse completo; manténgalo En preparación hasta cubrir todos sus productos');\n          }\n          if (Number(detail.preparedQuantity) > available + 0.0005) {\n            throw new UnprocessableEntityException(`El pedido todavía no dispone de cobertura por prioridad. Cantidad cubierta: ${available.toFixed(3)}`);\n          }\n        }\n        const previous = preparation.status;\n        preparation.status = PreparationStatus.PREPARED;\n        preparation.confirmedById = actor.id;\n        preparation.confirmedAt = new Date();\n        await manager.getRepository(OrderPreparation).save(preparation);\n        await this.saveHistory(manager, id, previous, PreparationStatus.PREPARED, PreparationEvent.CONFIRMATION, actor.id, dto.observation?.trim() || 'Preparación confirmada');\n        await this.saveAudit(manager, actor.id, 'CONFIRMAR_PREPARACION', id, { orderId: preparation.orderId });\n      });",
+        "lineas": 35
+      }
+    ],
+    "prueba": "[I4-E01-R2](../revisiones/vehicle-dispatch-2026-11-22/R2/I4-E01/resumen.md): `backend/scripts/iteration-four.acceptance.mjs` modificado antes de esta tarea, CP-61 y CP-143; [TR-WF-R2](../revisiones/vehicle-dispatch-2026-11-22/R2/TR-WF/resumen.md): `backend/scripts/order-workflow.acceptance.mjs`, WF-04 (líneas 123–125): rechazo de la confirmación incompleta",
+    "motivo": "confirm contiene la comparación exacta entre solicitado y preparado, además de la verificación de detalles y cobertura. Se conserva completo el bloque transaccional de decisión.",
+    "descripcion": "En confirm se exige que todos los detalles estén verificados y que cada preparedQuantity coincida con requestedQuantity. Se bloquean las existencias y se consulta coverageForOrders para impedir una confirmación que exceda la cobertura por prioridad. Solo después de superar estas comprobaciones se guarda PREPARED junto con su historial y auditoría.",
+    "coincidencia": "Coincide. Una observación de diferencia no habilita confirmar una preparación incompleta; las entregas parciales al cliente son otra operación.",
+    "busqueda": "incomplete|incompleta|confirm|prepared|quantity|requestedQuantity|transfer",
+    "contraste": "",
+    "estado": "Encontrado",
+    "titulo": "Bloqueo de una preparación incompleta",
+    "numero": "3.10",
+    "head": "fbad7a8",
+    "lineas_total": 35
+  },
+  {
+    "id": "I4-BE-02",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/distribucion/distribution.04-departure.ts",
+        "rangos": [
+          [
+            21,
+            23
+          ],
+          [
+            39,
+            59
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            78,
+            82
+          ],
+          [
+            85,
+            85
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "2ba7b6e",
+        "sha256": "117207014f179ec8a6758dc0a9dc00fcb8a7578abed235a1282cd8b555176c7f",
+        "sin_commit": false,
+        "codigo": "  async departure(id: string, dto: RouteTransitionDto, actor: AuthenticatedUser): Promise<DistributionRoute> {\n      await workflowTransaction(this.dataSource, async (manager) => {\n        const route = await this.lockRoute(manager, id);\n// ...\n        for (const delivery of deliveries) {\n          if (delivery.preparation.status !== PreparationStatus.ASSIGNED) throw new ConflictException('Una preparación ya no está disponible para despacho');\n          for (const detail of [...delivery.preparation.details].sort((a, b) => a.stockId.localeCompare(b.stockId))) {\n            const stock = await manager.getRepository(Stock).createQueryBuilder('stock').setLock('pessimistic_write').where('stock.id = :id', { id: detail.stockId }).getOneOrFail();\n            const prepared = Number(detail.preparedQuantity);\n            if (prepared > Number(stock.physicalQuantity)) throw new ConflictException('La existencia física es insuficiente para registrar la salida');\n            let reservationQuantity = 0;\n            if (detail.reservationId) {\n              const reservation = await manager.getRepository(InventoryReservation).createQueryBuilder('reservation').setLock('pessimistic_write').where('reservation.id = :id', { id: detail.reservationId }).getOne();\n              if (!reservation || reservation.status !== InventoryReservationStatus.ACTIVE) throw new ConflictException('La reserva ya fue consumida o no está disponible');\n              reservationQuantity = Number(reservation.quantity);\n              reservation.status = InventoryReservationStatus.CONSUMED;\n              await manager.getRepository(InventoryReservation).save(reservation);\n            }\n            const previous = Number(stock.physicalQuantity);\n            const next = previous - prepared;\n            const nextReserved = Number(stock.reservedQuantity) - reservationQuantity;\n            if (nextReserved < -0.0005) throw new ConflictException('Los saldos reservados cambiaron durante el despacho');\n            stock.physicalQuantity = next.toFixed(3);\n            stock.reservedQuantity = Math.max(0, nextReserved).toFixed(3);\n            await manager.getRepository(Stock).save(stock);\n// ...\n          }\n// ...\n        }\n        route.status = DistributionRouteStatus.IN_DELIVERY;\n        route.departedById = actor.id;\n        route.departedAt = new Date();\n        await manager.getRepository(DistributionRoute).save(route);\n// ...\n      });",
+        "lineas": 35
+      }
+    ],
+    "prueba": "[I4-E01-R2](../revisiones/vehicle-dispatch-2026-11-22/R2/I4-E01/resumen.md): `backend/scripts/iteration-four.acceptance.mjs` modificado antes de esta tarea, CP-70 y CP-79 (salida y concurrencia).",
+    "motivo": "departure reúne el bloqueo de existencias y reservas con la actualización de la ruta. El recorte conserva el mismo manager transaccional para las tres operaciones solicitadas.",
+    "descripcion": "En departure se ejecuta workflowTransaction, se bloquean Stock e InventoryReservation y se comprueba que la reserva siga activa. Se marca la reserva como CONSUMED, se descuenta la cantidad preparada de la existencia física y se reduce la cantidad reservada. Finalmente se guarda DistributionRoute en IN_DELIVERY dentro de la misma transacción.",
+    "coincidencia": "Coincide. La salida consume una reserva existente; no autoriza sustituir el vehículo de una ruta en custodia. Los movimientos de inventario, historial y auditoría existen en los segmentos recortados.",
+    "busqueda": "depart|salida|dispatch|transaction|reservation|stock|CONSUMED|physicalQuantity",
+    "contraste": "En el mismo archivo, líneas 26–32, se valida el despacho activo, el vehículo y la capacidad; líneas 60–77 y 83–84 guardan movimientos, preparación, historial y auditoría. La revisión R2 reemplaza la expectativa histórica de sustituir un vehículo en la ruta.",
+    "estado": "Encontrado",
+    "titulo": "Salida de la ruta: descuento de existencia y consumo de reserva",
+    "numero": "3.11",
+    "head": "fbad7a8",
+    "lineas_total": 35
+  },
+  {
+    "id": "I4-FE-01",
+    "fuentes": [
+      {
+        "archivo": "frontend/src/app/modulos/distribucion/presentacion/paginas/gestion/distribution.01-preparationDetails.ts",
+        "rangos": [
+          [
+            174,
+            181
+          ],
+          [
+            220,
+            237
+          ],
+          [
+            251,
+            257
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "2ba7b6e",
+        "sha256": "00ffa1186891d1f8fd0c9807cd4ca2bcd31768b16505cd188da5be788645e73b",
+        "sin_commit": false,
+        "codigo": "  protected override loadPreparations(): void {\n      this.loading.set(true);\n      const preparationParams = this.filterParams(this.preparationPage()).set('stage', 'READY');\n      if (this.auth.can('preparations.create')) {\n        this.http.get<Paginated<PreparationWorkOrder>>('/api/preparations/work-queue', { params: this.filterParams(this.eligiblePage()) }).subscribe({ next: (response) => { this.workOrders.set(response.data); this.eligibleMeta.set(response.meta); }, error: (error) => this.fail(error) });\n      }\n      this.http.get<Paginated<OrderPreparation>>('/api/preparations', { params: preparationParams }).subscribe({ next: (response) => { this.preparations.set(response.data); this.preparationMeta.set(response.meta); this.loading.set(false); }, error: (error) => this.fail(error) });\n    }\n// ...\n  protected override canSubmitPreparation(): boolean {\n      const preparation = this.selectedPreparation();\n      if (!preparation || this.preparationForm.invalid || !this.canEditPreparation(preparation.status)) return false;\n      const details = this.preparationDetails.getRawValue();\n      return details.length > 0 && details.every((detail) => detail.verified && detail.preparedQuantity === Number(preparation.details.find((item) => item.id === detail.id)?.requestedQuantity) && Number(preparation.details.find((item) => item.id === detail.id)?.pickableQuantityCurrent ?? 0) >= detail.preparedQuantity);\n    }\n\n  protected override prepareCurrent(): void {\n      const preparation = this.selectedPreparation();\n      if (!preparation || !this.canSubmitPreparation()) return this.preparationForm.markAllAsTouched();\n      const details = this.preparationDetails.getRawValue();\n      this.saving.set(true);\n      const savePayload = { details: details.map((detail) => ({ preparationDetailId: detail.id, preparedQuantity: detail.preparedQuantity, verified: detail.verified, observation: detail.observation || undefined })) };\n      this.http.post<OrderPreparation>(`/api/preparations/${preparation.id}/progress`, savePayload).subscribe({\n        next: () => this.http.post<OrderPreparation>(`/api/preparations/${preparation.id}/confirm`, {}).subscribe({ next: (value) => { this.saving.set(false); this.preparationDialog.set(false); this.selectedPreparation.set(value); this.saved('Verificación terminada; pendiente de entregar a Distribución', preparation.order.code); this.loadPreparations(); }, error: (error) => this.failSave(error) }),\n        error: (error) => this.failSave(error),\n      });\n    }\n// ...\n  protected override handoffPreparation(item: OrderPreparation): void {\n      this.saving.set(true);\n      this.http.post<OrderPreparation>(`/api/preparations/${item.id}/handoff`, {}).subscribe({\n        next: () => { this.saving.set(false); this.saved('Pedido entregado a Distribución', item.order.code); this.loadPreparations(); },\n        error: (error) => this.failSave(error),\n      });\n    }",
+        "lineas": 35
+      }
+    ],
+    "prueba": "Ninguna localizada que ejecute el componente Angular. Relación de API: [I4-E01-R2](../revisiones/vehicle-dispatch-2026-11-22/R2/I4-E01/resumen.md): `backend/scripts/iteration-four.acceptance.mjs` modificado antes de esta tarea, CP-149, CP-61 y CP-150; TR-WF-R2/WF-06 comprueba el traspaso.",
+    "motivo": "Se seleccionan la carga de ambas colas, la condición de preparación completa y verificada, y las acciones de confirmación y traspaso. Las operaciones están en un mismo archivo del componente de Distribución.",
+    "descripcion": "En loadPreparations se cargan la cola work-queue y las preparaciones de la etapa READY. Con canSubmitPreparation se exige que cada detalle esté verificado, completo y cubierto antes de que prepareCurrent guarde el avance y confirme la preparación. El traspaso se solicita mediante handoffPreparation y actualiza las colas al finalizar.",
+    "coincidencia": "La pantalla vigente usa los rótulos «Preparar» y «Entregar a Distribución», no «Despachar» para la segunda cola. La confirmación y el traspaso son acciones separadas; handoffPreparation delega la validación final al backend.",
+    "busqueda": "queue|cola|dispatch|transfer|traspaso|verified|complete|handoff",
+    "contraste": "`frontend/src/app/modulos/distribucion/presentacion/paginas/gestion/distribution.component.html`, líneas 66, 85–93 y 158, muestra los rótulos, la acción Entregar y el botón condicionado por canSubmitPreparation.",
+    "estado": "Encontrado con diferencias",
+    "titulo": "Colas Preparar y Despachar",
+    "numero": "3.12",
+    "head": "fbad7a8",
+    "lineas_total": 35
+  },
+  {
+    "id": "I5-BE-01",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/seguimiento-mensajeria/tracking.01-generate.ts",
+        "rangos": [
+          [
+            62,
+            68
+          ],
+          [
+            71,
+            71
+          ],
+          [
+            88,
+            99
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "37cbf85ccfb0cc39a319924b29f2ad5a5b97f923e1e614c7e8d637c3df90509a",
+        "sin_commit": false,
+        "codigo": "  async revoke(orderId: string, actor: AuthenticatedUser): Promise<{ revoked: true }> {\n      const link = await this.links.findOne({ where: { orderId, status: TrackingLinkStatus.ACTIVE } });\n      if (!link) throw new NotFoundException('No existe un enlace activo para el pedido');\n      link.status = TrackingLinkStatus.REVOKED;\n      link.revokedById = actor.id;\n      link.revokedAt = new Date();\n      await this.links.save(link);\n// ...\n    }\n// ...\n  async publicTracking(token: string, clientKey: string): Promise<TrackingSnapshot> {\n      this.rateLimit(clientKey);\n      const link = await this.links.findOne({ where: [{ tokenHash: this.hash(token), status: TrackingLinkStatus.ACTIVE }, { legacyTokenHash: this.hash(token), status: TrackingLinkStatus.ACTIVE }], relations: { order: { customer: true, address: { zone: true } } } });\n      if (!link || !link.order || link.expiresAt <= new Date()) {\n        if (link && link.expiresAt <= new Date()) {\n          link.status = TrackingLinkStatus.EXPIRED;\n          await this.links.save(link);\n        }\n        throw new NotFoundException('El enlace de seguimiento no está disponible');\n      }\n      return this.snapshot(link, link.order);\n    }",
+        "lineas": 22
+      },
+      {
+        "archivo": "backend/src/modulos/seguimiento-mensajeria/tracking.02-captureOrder.ts",
+        "rangos": [
+          [
+            194,
+            196
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "c16d44e93637973402dd988dcac4cf1c14bf2724dc80d0d616203a45cb9d4ed5",
+        "sin_commit": false,
+        "codigo": "  protected hash(token: string): string {\n      return createHash('sha256').update(token).digest('hex');\n    }",
+        "lineas": 3
+      }
+    ],
+    "prueba": "[I5-E01](../I5/E01-iteration-five/resumen.md): `backend/scripts/iteration-five.acceptance.mjs`, CP-83 y CP-87 (token inválido y enlace revocado). No se localizó en esa suite una aserción dedicada al vencimiento.",
+    "motivo": "Se conserva el cambio de estado al revocar, la consulta pública restringida a enlaces activos y la función de hash. Así se muestra la protección real sin copiar generación de tokens ni configuración de credenciales.",
+    "descripcion": "En revoke se marca el enlace como REVOKED y se guarda la revocación. En publicTracking se busca un enlace ACTIVE mediante el hash del token y se devuelve el mismo mensaje de NotFoundException si no existe, no tiene pedido o está vencido. La función hash calcula el resumen SHA-256 utilizado en la consulta.",
+    "coincidencia": "Coincide. Se admite también legacyTokenHash como alias del mismo enlace activo; la revocación se controla por status y no mediante una comprobación separada de revokedAt.",
+    "busqueda": "tokenHash|sha256|expires|revoked|NotFoundException|publicTracking",
+    "contraste": "",
+    "estado": "Encontrado",
+    "titulo": "Validación del enlace público de seguimiento",
+    "numero": "3.13",
+    "head": "fbad7a8",
+    "lineas_total": 25
+  },
+  {
+    "id": "I5-BE-02",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/seguimiento-mensajeria/notification.02-testChannel.ts",
+        "rangos": [
+          [
+            82,
+            87
+          ],
+          [
+            113,
+            113
+          ],
+          [
+            116,
+            120
+          ],
+          [
+            151,
+            151
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "87ebc40f79764bcbfebb8d2caa06a5759bba78c2f8ea9b71c8a92bea047a18f4",
+        "sin_commit": false,
+        "codigo": "  async enqueue(order: Order, link: TrackingLink | null, event: NotificationEvent, version: number, variables: TemplateVariables, eventKey?: string): Promise<Notification | null> {\n    if (!(await this.eventEnabled(event))) return null;\n    if (!(await this.channelSendingEnabled())) return null;\n    const template = (await this.ensureSystemTemplate(event, order.createdById)).template;\n    return this.enqueueWithTemplate(order, link, template, event, version, variables, `${order.id}:${event}:${eventKey ?? version}`);\n  }\n// ...\n  protected async enqueueWithTemplate(order: Order, link: TrackingLink | null, template: NotificationTemplate, event: NotificationEvent, version: number, variables: TemplateVariables, key: string): Promise<Notification | null> {\n// ...\n    const idempotencyKey = event === NotificationEvent.NEXT_DELIVERY ? `${order.id}:${event}:threshold` : key;\n    const existing = await this.notifications.findOne({\n      where: { idempotencyKey },\n    });\n    if (existing) return existing;\n// ...\n  }",
+        "lineas": 16
+      },
+      {
+        "archivo": "backend/src/modulos/seguimiento-mensajeria/notification.05-ensureSystemTemplate.ts",
+        "rangos": [
+          [
+            238,
+            240
+          ],
+          [
+            250,
+            256
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "d0e29b0",
+        "sha256": "fe559f0e49f7217c2266c8511148377d7cd56bd49555598f393900a29d314694",
+        "sin_commit": false,
+        "codigo": "  protected async finishFailure(item: Notification, status: number | null, response: Record<string, unknown>, error: string, recoverable: boolean, maxRetries: number, retryDelaySeconds = 60): Promise<void> {\n    const attemptNumber = item.attempts.length + 1;\n    const willRetry = recoverable && attemptNumber <= maxRetries;\n// ...\n    await this.notifications.update(item.id, {\n      status: willRetry ? NotificationStatus.RETRY : NotificationStatus.FAILED,\n      nextAttemptAt: new Date(Date.now() + retryDelaySeconds * 1000),\n      processedAt: willRetry ? null : new Date(),\n      lastError: error.slice(0, 500),\n    });\n  }",
+        "lineas": 11
+      }
+    ],
+    "prueba": "[I5-E02](../I5/E02-unitarias/resumen.md): `backend/src/modulos/seguimiento-mensajeria/notification-queue.spec.ts`, prueba de fallo y reintento (líneas 93–119). No se localizó una prueba unitaria específica de enqueueWithTemplate y su deduplicación",
+    "motivo": "Se seleccionan el cálculo de la clave y la búsqueda de duplicados junto con la decisión de reintentar. El procesador que solo llama a finishFailure no muestra la regla de recuperabilidad y máximo de reintentos.",
+    "descripcion": "En enqueue se construye una clave con el pedido, el evento y eventKey o version; enqueueWithTemplate devuelve la notificación existente cuando encuentra esa clave. En finishFailure se permite el reintento únicamente si el fallo es recuperable y no se superó maxRetries, y se programa nextAttemptAt.",
+    "coincidencia": "La clave no siempre usa versión: eventKey puede sustituirla y NEXT_DELIVERY usa el sufijo threshold. Los fallos definitivos o que superan el máximo pasan a FAILED; el recorte no demuestra recepción real de WhatsApp.",
+    "busqueda": "idempotency|dedupe|retry|RETRY|attempt|503|finishFailure",
+    "contraste": "`backend/src/modulos/seguimiento-mensajeria/entidades/notification.entity.ts`, línea 28, impone unicidad de idempotencyKey; notification.02-testChannel.ts, líneas 144–149, recupera un duplicado ante una carrera de inserción. notification.03-processNext.ts, línea 44, entrega la clasificación recoverable del adaptador a finishFailure.",
+    "estado": "Encontrado con diferencias",
+    "titulo": "Cola de notificaciones: idempotencia y reintentos",
+    "numero": "3.14",
+    "head": "fbad7a8",
+    "lineas_total": 27
+  },
+  {
+    "id": "I5-FE-01",
+    "fuentes": [
+      {
+        "archivo": "frontend/src/app/modulos/seguimiento-mensajeria/presentacion/paginas/seguimiento-publico/public-tracking.component.ts",
+        "rangos": [
+          [
+            14,
+            38
+          ]
+        ],
+        "lenguaje": "html",
+        "commit": "6e3ca61",
+        "sha256": "a291489a551727cb7a0c520059e605acde37abcf0f00327bbab48b7e9d7bdcfe",
+        "sin_commit": false,
+        "codigo": "    <main class=\"tracking-page\">\n      <header><img src=\"/assets/icar-logo.jpg\" alt=\"ICAR Sabor y Calidad\" /><div><span>Seguimiento protegido</span><strong>ICAR Sistema Comercial</strong></div></header>\n      <section class=\"tracking-card\">\n        @if (loading()) {\n          <div class=\"state-message\"><i class=\"pi pi-spin pi-spinner\"></i><h1>Consultando tu pedido…</h1><p>Estamos recuperando la última actualización disponible.</p></div>\n        } @else if (error()) {\n          <div class=\"state-message error\"><i class=\"pi pi-link\"></i><h1>Seguimiento no disponible</h1><p>{{ error() }}</p><p-button label=\"Intentar nuevamente\" icon=\"pi pi-refresh\" [outlined]=\"true\" (onClick)=\"load()\" /></div>\n        } @else if (tracking(); as item) {\n          <div class=\"tracking-head\"><div><span class=\"eyebrow\">Pedido</span><h1>{{ item.protectedReference }}</h1></div><span class=\"status\" [attr.data-status]=\"item.status\"><i [class]=\"statusIcon(item.status)\"></i>{{ statusLabel(item.status) }}</span></div>\n          <div class=\"progress\"><span [class.done]=\"step(item.status)>=1\"></span><span [class.done]=\"step(item.status)>=2\"></span><span [class.done]=\"step(item.status)>=3\"></span><span [class.done]=\"step(item.status)>=4\"></span></div>\n          <div class=\"summary-grid\">\n            <article><i class=\"pi pi-list-check\"></i><div><small>Tu turno de entrega</small><strong>{{ item.deliveryTurn === 1 ? 'Tu pedido es la próxima entrega' : item.deliveryTurn ? 'Tu pedido es la entrega número '+item.deliveryTurn : '—' }}</strong>@if (item.deliveryTurn && item.deliveryTurn>1) { <small>Tienes {{ item.pendingPriorStops }} pedido(s) antes del tuyo</small> }</div></article>\n            <article><i class=\"pi pi-clock\"></i><div><small>Rango aproximado</small><strong>{{ estimate(item) }}</strong></div></article>\n            <article><i class=\"pi pi-refresh\"></i><div><small>Última actualización</small><strong>{{ formatDate(item.lastUpdatedAt) }}</strong></div></article>\n          </div>\n          <section class=\"timeline\"><h2>Historial</h2>@for (event of item.history; track $index) { <div><span></span><article><strong>{{ statusLabel(event.status) }}</strong><small>{{ formatDate(event.occurredAt) }}</small></article></div> } @empty { <p>El seguimiento se actualizará cuando avance la operación.</p> }</section>\n          @if (item.status!=='CANCELADO') {\n            <section class=\"request-form\"><h2>Solicitar modificación o cambio de productos</h2><p>Describe qué necesitas revisar. Nuestro equipo atenderá la solicitud y te indicará cómo continuar.</p><label for=\"request-message\">Detalle de tu solicitud</label><textarea id=\"request-message\" rows=\"4\" maxlength=\"1000\" [ngModel]=\"requestMessage()\" (ngModelChange)=\"requestMessage.set($event)\"></textarea><p-button label=\"Enviar solicitud\" icon=\"pi pi-comments\" [loading]=\"requestSaving()\" [disabled]=\"requestMessage().trim().length<5\" (onClick)=\"sendRequest()\" />@if (requestResult()) { <p role=\"status\">{{ requestResult() }}</p> }</section>\n          }\n          @for (request of item.changeRequests; track request.id) { <section class=\"request-form\"><strong>Solicitud {{ request.status==='PENDIENTE' ? 'pendiente de atención' : 'resuelta' }}</strong><p>{{ request.message }}</p>@if (request.response) { <p>Respuesta: {{ request.response }}</p> }</section> }\n          <aside><i class=\"pi pi-info-circle\"></i><p>La hora mostrada es referencial y se calcula con la secuencia de reparto. Esta página no muestra precios, saldos, otros domicilios ni la ubicación exacta del vehículo.</p></aside>\n        }\n      </section>\n      <footer>ICAR · Sabor &amp; Calidad</footer>\n    </main>",
+        "lineas": 25
+      }
+    ],
+    "prueba": "Ninguna localizada que ejecute la plantilla Angular. Relación de API: [I5-E01](../I5/E01-iteration-five/resumen.md): `backend/scripts/iteration-five.acceptance.mjs`, CP-84 (campos públicos autorizados).",
+    "motivo": "Se copia la plantilla HTML embebida en el componente TypeScript porque muestra los datos visibles, los estados de carga/error y el aviso de privacidad. La ausencia de otros datos se contrasta además con la proyección del backend.",
+    "descripcion": "Se muestran la referencia del pedido, su estado mediante statusLabel, las paradas pendientes y el rango calculado por estimate. Se presenta el historial y la última actualización con formatDate, junto con las solicitudes de cambio del pedido. La plantilla no incorpora campos de precios ni saldos y advierte el alcance de la información pública.",
+    "coincidencia": "Coincide respecto de los campos comerciales estructurados: la proyección pública omite precios, saldos e identidad de otros clientes. La página también muestra mensajes y respuestas de solicitudes de cambio, que son texto libre; no se afirma que esos textos nunca puedan contener información introducida por una persona.",
+    "busqueda": "tracking|seguimiento|public|eta|range|pendingPriorStops|estimated",
+    "contraste": "`backend/src/modulos/seguimiento-mensajeria/tracking.02-captureOrder.ts`, líneas 95–112, construye la vista y consulta solicitudes con WHERE pedido_id = $1. El lenguaje del bloque es html porque se extrae únicamente el contenido de template, sin las comillas de TypeScript.",
+    "estado": "Encontrado",
+    "titulo": "Página pública de seguimiento",
+    "numero": "3.15",
+    "head": "fbad7a8",
+    "lineas_total": 25
+  },
+  {
+    "id": "I6-BE-01",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/distribucion/distribution.06-registerVisit.ts",
+        "rangos": [
+          [
+            30,
+            31
+          ],
+          [
+            83,
+            85
+          ],
+          [
+            97,
+            97
+          ],
+          [
+            101,
+            101
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "2ba7b6e",
+        "sha256": "174ea669f821c2260750f18174610247a9b4170e689d2459c1745b483f141163",
+        "sin_commit": false,
+        "codigo": "  async registerVisit(deliveryId: string, dto: RegisterVisitResultDto, actor: AuthenticatedUser): Promise<DistributionRoute & { generatedSale?: Pick<Sale, 'id' | 'code' | 'dueDate' | 'total'> }> {\n      const transactionResult = await workflowTransaction(this.dataSource, async (manager) => {\n// ...\n        let saleId: string | null = null;\n        if ([VisitResultType.DELIVERED, VisitResultType.PARTIAL].includes(dto.result)) {\n          saleId = await this.saleService.createInTransaction(manager, result.id, actor);\n// ...\n        }\n// ...\n      });",
+        "lineas": 10
+      },
+      {
+        "archivo": "backend/src/modulos/ventas-cobranzas/sale.service.ts",
+        "rangos": [
+          [
+            138,
+            143
+          ],
+          [
+            148,
+            152
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            166,
+            171
+          ],
+          [
+            177,
+            178
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "3d92b97",
+        "sha256": "3fb4a52a39766b03119b7afc56a3d6b02d62adc447c7942dd575fdad64d7b3a5",
+        "sin_commit": false,
+        "codigo": "    const sequence = await manager.query<{ value: string }[]>(`SELECT nextval('ventas_numero_seq')::text AS value`);\n    const lineValues = delivered.map((detail) => {\n      const orderDetail = detail.preparationDetail.orderDetail;\n      const subtotalCents = lineSubtotalCents(detail.deliveredQuantity, orderDetail.unitPrice, 0);\n      return { detail, orderDetail, subtotalCents };\n    });\n// ...\n    const sale = await saleRepository.save(saleRepository.create({\n      orderId: visit.delivery.orderId,\n      customerId: visit.delivery.order.customerId,\n      visitResultId: visit.id,\n      number: `VTA-${issuedDate.slice(0, 4)}-${sequence[0].value.padStart(6, '0')}`,\n// ...\n    }));\n// ...\n    for (const line of lineValues) {\n      await detailRepository.save(detailRepository.create({\n        saleCode: sale.code,\n        orderDetailId: line.orderDetail.id,\n        deliveredQuantity: line.detail.deliveredQuantity,\n        unitPrice: line.orderDetail.unitPrice,\n// ...\n      }));\n    }",
+        "lineas": 24
+      }
+    ],
+    "prueba": "[I4-E01-R2](../revisiones/vehicle-dispatch-2026-11-22/R2/I4-E01/resumen.md): `backend/scripts/iteration-four.acceptance.mjs` modificado antes de esta tarea, CP-156 y CP-158 (venta automática completa y parcial); [I6-E01](../I6/E01-iteration-six/resumen.md): `backend/scripts/iteration-six.acceptance.mjs`, CP-109 y CP-170 (venta y correlativo).",
+    "motivo": "Se incluyen el punto de emisión automática con el manager de la visita y la construcción de la venta con las cantidades entregadas y los precios del pedido. Un controlador comercial no demostraría la unidad transaccional con la entrega.",
+    "descripcion": "En registerVisit se invoca createInTransaction para los resultados DELIVERED y PARTIAL dentro de workflowTransaction, utilizando el mismo manager. Se obtiene la secuencia de ventas y se calculan los subtotales con lineSubtotalCents a partir de deliveredQuantity y del unitPrice conservado en el detalle del pedido. Se guardan la cabecera de la venta y sus detalles con esas cantidades y precios.",
+    "coincidencia": "Coincide. El correlativo mostrado alimenta number; el identificador visible code numérico también existe en la entidad, pero no se confunde con ese número formateado. Las secuencias pueden dejar saltos tras un rollback, por lo que la atomicidad no implica numeración sin huecos.",
+    "busqueda": "sale|venta|delivery|entrega|transaction|correlativ|createInTransaction",
+    "contraste": "`backend/src/modulos/distribucion/distribution.06-registerVisit.ts`, líneas 68–80, persiste visita y cantidades con el mismo manager. `backend/src/modulos/ventas-cobranzas/sale.service.ts`, líneas 179–188, bloquea y actualiza además el correlativo del comprobante interno.",
+    "estado": "Encontrado",
+    "titulo": "Venta automática desde la entrega, en una operación atómica",
+    "numero": "3.16",
+    "head": "fbad7a8",
+    "lineas_total": 34
+  },
+  {
+    "id": "I6-BE-02",
+    "fuentes": [
+      {
+        "archivo": "backend/src/modulos/ventas-cobranzas/payment.service.ts",
+        "rangos": [
+          [
+            198,
+            200
+          ],
+          [
+            204,
+            207
+          ],
+          [
+            209,
+            217
+          ],
+          [
+            219,
+            220
+          ],
+          [
+            223,
+            223
+          ],
+          [
+            225,
+            228
+          ],
+          [
+            235,
+            239
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "6e3ca61",
+        "sha256": "2515159c1abe2a927d4487b44c54d2ff858080207bceb02eab918ef1dc7a3780",
+        "sin_commit": false,
+        "codigo": "  async confirm(id: string, actor: AuthenticatedUser): Promise<Payment> {\n    let outboxId: string | null = null;\n    await this.dataSource.transaction(async (manager) => {\n// ...\n      const applications = await manager.getRepository(PaymentApplication).find({ where: { paymentCode: payment.code }, order: { saleCode: 'ASC' } });\n      if (!applications.length) throw new UnprocessableEntityException('El cobro no contiene aplicaciones');\n      const applicationTotal = applications.reduce((sum, item) => sum + moneyToCents(item.appliedAmount), 0);\n      if (applicationTotal !== moneyToCents(payment.amount)) throw new UnprocessableEntityException('Las aplicaciones no coinciden con el importe del cobro');\n// ...\n      for (const application of applications) {\n        const sale = await manager.getRepository(Sale).createQueryBuilder('sale').setLock('pessimistic_write').where('sale.code = :code', { code: application.saleCode }).getOne();\n        if (!sale || sale.customerId !== payment.customerId) throw new UnprocessableEntityException('La aplicación contiene una venta inválida para el cliente');\n        if (![SaleStatus.ISSUED, SaleStatus.PARTIALLY_PAID].includes(sale.status)) throw new UnprocessableEntityException(`La venta ${sale.code} no admite esta confirmación`);\n        const resulting = moneyToCents(sale.balance) - moneyToCents(application.appliedAmount);\n        if (resulting < 0) throw new UnprocessableEntityException(`La aplicación supera el saldo de ${sale.code}`);\n        sale.balance = centsToMoney(resulting);\n        sale.status = resulting === 0 ? SaleStatus.PAID : SaleStatus.PARTIALLY_PAID;\n        await manager.getRepository(Sale).save(sale);\n// ...\n      }\n      payment.status = PaymentStatus.CONFIRMED;\n// ...\n      const confirmedPayment = await manager.getRepository(Payment).save(payment);\n// ...\n      const outboxRepository = manager.getRepository(CommercialOutbox);\n      const event = await outboxRepository.save(outboxRepository.create({\n        idempotencyKey: `payment.received:${payment.id}:${confirmedPayment.version}`,\n        eventType: 'payment.received',\n// ...\n      }));\n      outboxId = event.id;\n    });\n    await this.audit.record({ userId: actor.id, module: 'commercial', action: 'CONFIRMAR_PAGO', entity: 'pagos', entityId: id, result: 'EXITOSO' });\n    if (outboxId) await this.outbox.processById(outboxId).catch(() => undefined);",
+        "lineas": 34
+      }
+    ],
+    "prueba": "[I6-E01](../I6/E01-iteration-six/resumen.md): `backend/scripts/iteration-six.acceptance.mjs`, CP-113 (saldos y estado), CP-114 (cuenta corriente) y CP-119 (evento idempotente). La suite no equivale a una prueba con fallo forzado del publicador después del commit.",
+    "motivo": "confirm conserva la suma de aplicaciones, el rechazo del exceso sobre el saldo y la frontera de la transacción. También muestra que la escritura del outbox ocurre dentro y su procesamiento se solicita después.",
+    "descripcion": "En confirm se comprueba que las aplicaciones sumen el importe del cobro y que ninguna supere el saldo de su venta. Se actualizan las ventas, se confirma Payment y se guarda CommercialOutbox con el evento payment.received dentro de dataSource.transaction. Una vez resuelta la transacción se solicita outbox.processById, después del registro de auditoría.",
+    "coincidencia": "Coincide como solicitud de publicación posterior al commit, no como garantía de envío inmediato. El evento queda persistido en el outbox y los errores de processById se capturan; además, una excepción de auditoría previa impediría ese intento inmediato.",
+    "busqueda": "payment.received|afterCommit|outbox|confirm|balance|saldo|transaction",
+    "contraste": "`backend/src/modulos/ventas-cobranzas/commercial-outbox.service.ts` procesa los eventos pendientes y los entrega al servicio de notificaciones; el trabajador de mensajería es una etapa posterior.",
+    "estado": "Encontrado",
+    "titulo": "Confirmación del cobro y publicación del evento después del commit",
+    "numero": "3.17",
+    "head": "fbad7a8",
+    "lineas_total": 34
+  },
+  {
+    "id": "I6-FE-01",
+    "fuentes": [
+      {
+        "archivo": "frontend/src/app/modulos/ventas-cobranzas/presentacion/paginas/gestion/commercial.component.ts",
+        "rangos": [
+          [
+            123,
+            125
+          ],
+          [
+            127,
+            127
+          ],
+          [
+            149,
+            157
+          ]
+        ],
+        "lenguaje": "ts",
+        "commit": "3d92b97",
+        "sha256": "bb6aa83dd624bed175b839006ba6597cca3b1bc9971be28d94cbd7a2592ee7f4",
+        "sin_commit": false,
+        "codigo": "  protected readonly selectedNotesTotal=computed(()=>{const selected=new Set(this.selectedSaleIds());return this.selectedCollection()?.sales.filter(sale=>selected.has(sale.id)).reduce((sum,sale)=>sum+Number(sale.balance),0)??0});\n  protected readonly collectionAmount=computed(()=>this.collectionMode()==='MAS_ANTIGUA_PRIMERO'?Number(this.paymentAmount()||0):this.selectedNotesTotal());\n  protected readonly automaticAllocations=computed<CollectionAllocation[]>(()=>{let remaining=this.collectionMode()==='MAS_ANTIGUA_PRIMERO'?this.collectionAmount():0;const allocations:CollectionAllocation[]=[];for(const sale of this.selectedCollection()?.sales||[]){const amount=Math.min(remaining,Number(sale.balance));allocations.push({sale,amount});remaining=Math.max(0,remaining-amount)}return allocations});\n// ...\n  protected readonly canSavePayment=computed(()=>{const method=this.methods().find(item=>item.id===this.paymentMethodId());return Boolean(this.selectedCollection()&&this.paymentMethodId()&&this.collectionAmount()>0&&this.collectionAmount()<=Number(this.selectedCollection()!.totalDue)&&(!method?.requiresReference||this.paymentReference().trim()))});\n// ...\n  protected openCollection(collection:CollectionCustomer):void{this.selectedCollection.set(collection);this.collectionMode.set('MAS_ANTIGUA_PRIMERO');this.selectedSaleIds.set([]);this.paymentMethodId.set(this.methods()[0]?.id||null);this.paymentDate.set(this.today());this.paymentAmount.set(null);this.paymentReference.set('');this.paymentObservation.set('');this.paymentDialog.set(true);}\n  protected setCollectionMode(mode:CollectionMode):void{this.collectionMode.set(mode);this.paymentAmount.set(null);this.selectedSaleIds.set([]);}\n  protected toggleSaleSelection(saleId:string,checked:boolean):void{this.selectedSaleIds.update(items=>checked?[...new Set([...items,saleId])]:items.filter(id=>id!==saleId));}\n  protected isSaleSelected(saleId:string):boolean{return this.selectedSaleIds().includes(saleId)}\n  protected selectAllCollectionSales():void{const sales=this.selectedCollection()?.sales||[];this.selectedSaleIds.set(this.selectedSaleIds().length===sales.length?[]:sales.map(sale=>sale.id));}\n  protected allocationFor(saleId:string):number{return this.automaticAllocations().find(item=>item.sale.id===saleId)?.amount||0}\n  protected isOverdue(sale:Sale):boolean{return sale.dueDate<this.today()}\n  protected createPayment():void{const collection=this.selectedCollection(),paymentMethodId=this.paymentMethodId(),amount=this.collectionAmount();if(!collection||!paymentMethodId||!amount)return;const applications=this.collectionMode()==='NOTAS_SELECCIONADAS'?collection.sales.filter(sale=>this.selectedSaleIds().includes(sale.id)).map(sale=>({saleId:sale.id,amount:Number(sale.balance)})):undefined;this.saving.set(true);this.http.post<Payment>('/api/payments',{customerId:collection.customer.id,paymentMethodId,paymentDate:this.paymentDate(),amount,applicationMode:this.collectionMode(),reference:this.paymentReference().trim()||undefined,observation:this.paymentObservation().trim()||undefined,applications}).subscribe({next:r=>{this.saving.set(false);this.paymentDialog.set(false);this.selectedCollection.set(null);this.ok(`Cobro ${r.code} registrado y pendiente de confirmación`);this.loadCollections();this.loadPayments()},error:e=>this.fail(e)});}\n  protected confirmPayment(payment:Payment):void{if(!globalThis.confirm(`¿Confirmar el cobro ${payment.code} por Bs ${payment.amount}? Esta acción actualizará los saldos.`))return;this.http.post(`/api/payments/${payment.id}/confirm`,{}).subscribe({next:()=>{this.ok('Cobro confirmado y aplicado');this.loadCollections();this.loadPayments();this.loadSales()},error:e=>this.fail(e)});}",
+        "lineas": 15
+      }
+    ],
+    "prueba": "Ninguna localizada que ejecute el componente Angular. Relación de backend: [I6-E01](../I6/E01-iteration-six/resumen.md): `backend/scripts/iteration-six.acceptance.mjs`, CP-174 y CP-175 (notas con saldo y distribución del abono).",
+    "motivo": "Se seleccionan los cálculos del importe y de su distribución, la condición que habilita guardar y createPayment. Se conserva la escritura compacta original, aunque sus líneas son largas para una página de tesis.",
+    "descripcion": "Se calcula collectionAmount a partir del importe ingresado o de selectedNotesTotal y se muestra la distribución mediante automaticAllocations. Con canSavePayment se exige un importe positivo que no supere la deuda, un medio de pago y la referencia cuando corresponde. En createPayment se envían las aplicaciones de notas seleccionadas, mientras que el modo automático delega su aplicación al backend.",
+    "coincidencia": "No hay una comparación explícita entre suma aplicada e importe en el frontend: para notas seleccionadas el importe se deriva de sus saldos y para el modo automático se presenta una distribución previa. La igualdad exacta en centavos se valida en payment.service.ts al registrar y confirmar el cobro.",
+    "busqueda": "payment|cobro|apply|aplicar|amount|automaticAllocations|canSavePayment",
+    "contraste": "`backend/src/modulos/ventas-cobranzas/payment.service.ts`, líneas 142–149, distribuye el abono; líneas 161–167, valida la suma y los saldos; líneas 204–207, vuelve a comprobar la suma al confirmar.",
+    "estado": "Encontrado con diferencias",
+    "titulo": "Registro y aplicación de un cobro",
+    "numero": "3.18",
+    "head": "fbad7a8",
+    "lineas_total": 15
+  }
+]

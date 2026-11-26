@@ -1,0 +1,33 @@
+{
+  "folder": "I4/E01-iteration-four",
+  "evidence": "I4-E01",
+  "label": "iteration-four",
+  "commands": [
+    [
+      "node",
+      "evidencias-td/herramientas/aceptacion-adicional.mjs",
+      "iteration-four"
+    ]
+  ],
+  "kind": "acceptance",
+  "files": [
+    "backend/scripts/iteration-four.acceptance.mjs"
+  ],
+  "historical": 46,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:10:47-04:00",
+  "finished": "2026-11-22T17:11:02-04:00",
+  "duration_seconds": 15.009,
+  "parts": [
+    {
+      "command": [
+        "node",
+        "evidencias-td/herramientas/aceptacion-adicional.mjs",
+        "iteration-four"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 14.847
+    }
+  ],
+  "exit_code": 1
+}

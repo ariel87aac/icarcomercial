@@ -1,0 +1,24 @@
+Commit fbad7a8 | 2026-11-22T17:10:43-04:00
+npm --prefix backend run test -- src/modulos/ventas-cobranzas --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I6/E02-unitarias/vitest.json
+npm notice run icar-backend@0.1.0 test
+npm notice run vitest run src/modulos/ventas-cobranzas --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I6/E02-unitarias/vitest.json
+
+ RUN  v4.1.11 /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/backend
+
+ ✓ src/modulos/ventas-cobranzas/commercial-calculations.spec.ts > cálculos comerciales > calcula líneas con cantidad decimal y redondeo a dos decimales 1ms
+ ✓ src/modulos/ventas-cobranzas/commercial-calculations.spec.ts > cálculos comerciales > conserva precisión monetaria sin coma flotante 0ms
+ ✓ src/modulos/ventas-cobranzas/commercial-calculations.spec.ts > cálculos comerciales > calcula vencimiento y límites de antigüedad 1ms
+ ✓ src/modulos/ventas-cobranzas/commercial-pdf-reports.spec.ts > reportes PDF de Ventas y Cobranzas > genera VENTAS en hoja carta vertical 12ms
+ ✓ src/modulos/ventas-cobranzas/commercial-pdf-reports.spec.ts > reportes PDF de Ventas y Cobranzas > genera PAGOS en hoja carta vertical 4ms
+ ✓ src/modulos/ventas-cobranzas/commercial-pdf-reports.spec.ts > reportes PDF de Ventas y Cobranzas > genera CUENTAS_POR_COBRAR en hoja carta vertical 4ms
+ ✓ src/modulos/ventas-cobranzas/commercial-pdf-reports.spec.ts > reportes PDF de Ventas y Cobranzas > genera TRAZABILIDAD en hoja carta vertical 4ms
+ ✓ src/modulos/ventas-cobranzas/commercial-pdf-reports.spec.ts > reportes PDF de Ventas y Cobranzas > genera el comprobante de venta institucional en carta vertical 4ms
+ ✓ src/modulos/ventas-cobranzas/commercial-pdf-reports.spec.ts > reportes PDF de Ventas y Cobranzas > genera el estado de cuenta del cliente en carta vertical y audita la descarga 5ms
+ ✓ src/modulos/ventas-cobranzas/payment-receipt.service.spec.ts > PaymentReceiptService > genera un PDF institucional con las notas aplicadas y registra auditoría 14ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  17:10:44
+   Duration  617ms (transform 359ms, setup 0ms, import 998ms, tests 51ms, environment 0ms)
+
+JSON report written to /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I6/E02-unitarias/vitest.json

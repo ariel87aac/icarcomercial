@@ -1,0 +1,13 @@
+caso,prueba_automatizada,archivo,suite_evidencia,resultado_obtenido,estado,observacion
+CP-01,✓ CP-01 la cuenta interna activa inicia una sesión válida,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-01 la cuenta interna activa inicia una sesión válida,Aprobado,
+CP-02,✓ CP-02 las credenciales inválidas no revelan el dato incorrecto,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-02 las credenciales inválidas no revelan el dato incorrecto,Aprobado,
+CP-03,✓ CP-03 una cuenta inactiva no puede autenticarse,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-03 una cuenta inactiva no puede autenticarse,Aprobado,
+CP-04,✓ CP-04 la cuenta de cliente inicia sesión con su usuario y conserva su vínculo comercial,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-04 la cuenta de cliente inicia sesión con su usuario y conserva su vínculo comercial,Aprobado,
+CP-05,✓ CP-05 el cliente no puede consultar registros de otro cliente,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-05 el cliente no puede consultar registros de otro cliente,Aprobado,
+CP-06,✓ CP-06 la API responde 403 y no ejecuta una operación sin permiso,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-06 la API responde 403 y no ejecuta una operación sin permiso,Aprobado,
+CP-07,✓ CP-07 Ventas consulta los clientes autorizados por su rol,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-07 Ventas consulta los clientes autorizados por su rol,Aprobado,
+CP-08,✓ CP-08 el alta de cliente genera su evento de auditoría,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-08 el alta de cliente genera su evento de auditoría,Aprobado,
+CP-09,✓ CP-09 la identificación única duplicada se rechaza con un mensaje controlado,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-09 la identificación única duplicada se rechaza con un mensaje controlado,Aprobado,
+CP-10,✓ CP-10 las coordenadas fuera de rango no alteran los datos persistidos,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-10 las coordenadas fuera de rango no alteran los datos persistidos,Aprobado,
+CP-11,✓ CP-11 la zona activa conserva y expone su día programado,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-11 la zona activa conserva y expone su día programado,Aprobado,
+CP-12,✓ CP-12 la consulta de auditoría filtra y conserva eventos sin secretos,backend/scripts/iteration-one.acceptance.mjs,I1-E03,Salida registrada: ✓ CP-12 la consulta de auditoría filtra y conserva eventos sin secretos,Aprobado,

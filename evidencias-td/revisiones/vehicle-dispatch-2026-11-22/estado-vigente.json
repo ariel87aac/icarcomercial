@@ -1,0 +1,36 @@
+{
+  "revision": "R2",
+  "evidencias": {
+    "I4-E01": "revisiones/vehicle-dispatch-2026-11-22/R2/I4-E01",
+    "TR-WF": "revisiones/vehicle-dispatch-2026-11-22/R2/TR-WF"
+  },
+  "casos": {
+    "Aprobado": 77,
+    "Diseñado": 60
+  },
+  "por_iteracion": {
+    "1": {
+      "Aprobado": 12
+    },
+    "2": {
+      "Aprobado": 19,
+      "Diseñado": 1
+    },
+    "3": {
+      "Diseñado": 2,
+      "Aprobado": 20
+    },
+    "4": {
+      "Aprobado": 15,
+      "Diseñado": 11
+    },
+    "5": {
+      "Aprobado": 6,
+      "Diseñado": 20
+    },
+    "6": {
+      "Aprobado": 5,
+      "Diseñado": 26
+    }
+  }
+}

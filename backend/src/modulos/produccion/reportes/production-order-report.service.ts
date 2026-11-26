@@ -77,6 +77,7 @@ export class ProductionOrderReportService {
     const options = buildProductionOrderReportOptions(
       report,
       join(process.cwd(), "assets", "icar-logo.jpg"),
+      format,
     );
     const content =
       format === ProductionReportFormat.PDF
@@ -123,6 +124,14 @@ export class ProductionOrderReportService {
       .addSelect("consolidation.status", "orderStatus")
       .addSelect("consolidation.deliveryDate", "deliveryDate")
       .addSelect("area.id", "areaId")
+      .addSelect("consolidation.createdAt", "createdAt")
+      .addSelect("consolidation.closedAt", "closedAt")
+      .addSelect("consolidation.canceledAt", "canceledAt")
+      .addSelect("detail.id", "detailId")
+      .addSelect("detail.startedAt", "startedAt")
+      .addSelect("detail.completedAt", "completedAt")
+      .addSelect(`(SELECT MAX(final_delivery.entregado_at) FROM entregas_produccion final_delivery
+        WHERE final_delivery.detalle_consolidado_id = detail.id AND final_delivery.entrega_final = true)`, "finalDeliveredAt")
       .addSelect("area.name", "areaName")
       .addSelect("category.name", "categoryName")
       .addSelect("product.code", "productCode")

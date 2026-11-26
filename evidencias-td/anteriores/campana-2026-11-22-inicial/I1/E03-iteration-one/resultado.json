@@ -1,0 +1,33 @@
+{
+  "folder": "I1/E03-iteration-one",
+  "evidence": "I1-E03",
+  "label": "iteration-one",
+  "commands": [
+    [
+      "node",
+      "evidencias-td/herramientas/aceptacion-adicional.mjs",
+      "iteration-one"
+    ]
+  ],
+  "kind": "acceptance",
+  "files": [
+    "backend/scripts/iteration-one.acceptance.mjs"
+  ],
+  "historical": null,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:10:26-04:00",
+  "finished": "2026-11-22T17:10:47-04:00",
+  "duration_seconds": 20.904,
+  "parts": [
+    {
+      "command": [
+        "node",
+        "evidencias-td/herramientas/aceptacion-adicional.mjs",
+        "iteration-one"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 20.582
+    }
+  ],
+  "exit_code": 0
+}

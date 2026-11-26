@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:10:47-04:00
+node evidencias-td/herramientas/aceptacion-adicional.mjs iteration-four
+Aceptación aislada: icar-td-1795381847645-91639
+Ejecutando iteration-four...
+✓ CP-55 solo los pedidos Confirmados sin preparación no cancelada son elegibles
+✓ CP-149 la tabla Preparar reúne pedidos por iniciar y en curso con la cantidad solicitada por defecto
+✓ CP-56 impide una segunda preparación activa para el mismo pedido
+✓ CP-57 expone cantidades solicitada, reservada, disponible, preparada y pendiente
+✓ CP-59 rechaza cantidades preparadas superiores a lo solicitado
+✓ CP-58 calcula una diferencia negativa y cambia la preparación a Observada
+✓ CP-60 no confirma una diferencia sin observación
+✓ CP-61 confirma todos los detalles verificados y registra el historial
+✓ CP-150 Editar reabre la preparación y obliga a verificar nuevamente sus productos
+✓ CP-151 Entregar registra el traspaso a Distribución sin despachar inventario
+✓ CP-152 el Resumen consolida los pendientes operativos y actualiza el traspaso a Distribución
+✓ CP-62 la capacidad máxima en kg es obligatoria al registrar el vehículo
+
+Fallo de aceptación: AssertionError [ERR_ASSERTION]: CP-153: se esperaba HTTP 201, se recibió 400: {"statusCode":400,"error":"Bad Request","message":["property vehicleId should not exist","property responsibleIds should not exist","property principalResponsibleId should not exist","vehicleDispatchId must be a UUID"],"path":"/api/distribution-routes","timestamp":"2026-11-22T21:11:01.857Z"}
+
+400 !== 201
+
+    at expectStatus (file:///app/scripts/iteration-four.acceptance.mjs:40:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///app/scripts/iteration-four.acceptance.mjs:219:18
+Datos temporales de la cuarta iteración eliminados.
+Falló aceptación iteration-four; ver /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795381847645-91639
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795381847645-91639

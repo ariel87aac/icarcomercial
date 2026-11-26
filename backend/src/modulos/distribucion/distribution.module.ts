@@ -29,6 +29,8 @@ import { VehicleDispatchController } from './vehicle-dispatch.controller';
 import { VehicleDispatchService } from './vehicle-dispatch.service';
 import { VehicleDispatchReportService } from './reportes/vehicle-dispatch-report.service';
 import { ThermalDeliveryTicketService } from './reportes/thermal-delivery-ticket.service';
+import { RouteDeliveryReportController } from './reportes/route-delivery-report.controller';
+import { RouteDeliveryReportService } from './reportes/route-delivery-report.service';
 
 @Module({
   imports: [TrackingModule, CommercialModule, TypeOrmModule.forFeature([
@@ -54,8 +56,8 @@ import { ThermalDeliveryTicketService } from './reportes/thermal-delivery-ticket
     WarehouseReturnOrderDetail,
     VehicleDispatch,
   ])],
-  controllers: [DistributionRoutesController, RouteDeliveriesController, FactoryDeliveriesController, WarehouseReturnOrdersController, VehicleDispatchController],
-  providers: [DistributionService, VehicleDispatchService, VehicleDispatchReportService, ThermalDeliveryTicketService],
+  controllers: [DistributionRoutesController, RouteDeliveriesController, FactoryDeliveriesController, WarehouseReturnOrdersController, VehicleDispatchController, RouteDeliveryReportController],
+  providers: [DistributionService, VehicleDispatchService, VehicleDispatchReportService, ThermalDeliveryTicketService, RouteDeliveryReportService],
   exports: [DistributionService, TypeOrmModule],
 })
 export class DistributionModule {}

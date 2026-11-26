@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T17:10:26-04:00
+node evidencias-td/herramientas/aceptacion-adicional.mjs iteration-one
+✓ CP-USU-09 el correo es opcional, las credenciales respetan los mínimos y el acceso inicial exige cambiar contraseña
+✓ CP-USU-07 los usuarios reciben un código numérico automático y se listan de menor a mayor
+✓ CP-USU-08 un usuario sin operaciones puede eliminarse, la cuenta en uso se protege y la acción queda auditada
+✓ CP-03 una cuenta inactiva no puede autenticarse
+✓ CP-CLI-01 los clientes reciben un código automático, se ordenan y pueden buscarse por ese código
+✓ CP-04A el nombre de usuario de cliente exige al menos 4 caracteres
+✓ CP-04B un cliente con cuenta habilitada no admite una segunda cuenta
+✓ CP-04 la cuenta de cliente inicia sesión con su usuario y conserva su vínculo comercial
+✓ CP-05 el cliente no puede consultar registros de otro cliente
+✓ CP-06 la API responde 403 y no ejecuta una operación sin permiso
+✓ CP-07 Ventas consulta los clientes autorizados por su rol
+✓ CP-08 el alta de cliente genera su evento de auditoría
+✓ CP-09 la identificación única duplicada se rechaza con un mensaje controlado
+✓ CP-10 las coordenadas fuera de rango no alteran los datos persistidos
+✓ CP-11 la zona activa conserva y expone su día programado
+✓ CP-12 la consulta de auditoría filtra y conserva eventos sin secretos
+✓ CP-04C los datos de contacto se sincronizan sin sustituir el usuario asignado
+✓ CP-CLI-08 el restablecimiento usa [OCULTO] y bloquea operaciones hasta cambiarla
+✓ CP-CLI-06 la baja lógica conserva las relaciones y bloquea nuevos accesos del cliente
+✓ HU-01 el cierre invalida la sesión renovable en el servidor
+
+22 comprobaciones de aceptación superadas.
+Datos temporales de aceptación eliminados.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795381826454-90968
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795381826454-90968

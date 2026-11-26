@@ -11,6 +11,7 @@ import { NotificationWebhook } from './entidades/notification-webhook.entity';
 import { Notification } from './entidades/notification.entity';
 import { ChannelTokenCipherService } from './channel-token-cipher.service';
 import { LimiteApiAdapter } from './limite-api.adapter';
+import { NotificationDeliveryService } from './notification-delivery.service';
 
 export const AUTHORIZED_TEMPLATE_VARIABLES = [
   'trackingUrl',
@@ -59,5 +60,6 @@ export abstract class NotificationServiceBase {
         protected readonly provider: LimiteApiAdapter,
         protected readonly channelTokenCipher: ChannelTokenCipherService,
         protected readonly config: ConfigService,
+        protected readonly delivery: NotificationDeliveryService,
       ) {}
 }

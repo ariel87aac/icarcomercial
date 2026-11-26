@@ -1,0 +1,111 @@
+{
+  "fecha": "2026-11-22T18:09:19-04:00",
+  "aprobado": true,
+  "errores": [],
+  "commit_base": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "archivos_versionados_modificados": [
+    "backend/scripts/iteration-four.acceptance.mjs",
+    "backend/scripts/order-workflow.acceptance.mjs"
+  ],
+  "fuentes_coinciden_con_R2": true,
+  "archivos_iniciales_verificados": 769,
+  "documentos_derivados_actualizados": [
+    "INFORME.md",
+    "indice-pruebas-observadas.csv",
+    "README.md",
+    "resumen-maquina.json",
+    "I6/casos-5.2.csv",
+    "I6/manual-pendiente.md",
+    "I6/evidencias-5.5.md",
+    "I4/casos-5.2.csv",
+    "I4/manual-pendiente.md",
+    "I4/evidencias-5.5.md",
+    "I4/tabla-5.4.md",
+    "I3/evidencias-5.5.md",
+    "I2/evidencias-5.5.md",
+    "I5/casos-5.2.csv",
+    "I5/manual-pendiente.md",
+    "I5/evidencias-5.5.md"
+  ],
+  "restantes_originales_sin_cambios": 753,
+  "comprobaciones_vigentes": {
+    "I4-E01": {
+      "aprobadas": 47,
+      "identificadores_previos": 46,
+      "previos_conservados": true
+    },
+    "TR-WF": {
+      "aprobadas": 22,
+      "identificadores_previos": 22,
+      "previos_conservados": true
+    }
+  },
+  "intentos_conservados": [
+    {
+      "evidencia": "I4-E01-R1",
+      "entorno": "icar-td-1795384768241-139",
+      "exit_code": 1,
+      "aprobadas": 16
+    },
+    {
+      "evidencia": "TR-WF-R1",
+      "entorno": "icar-acceptance-1795384783756-303",
+      "exit_code": 1,
+      "aprobadas": 13
+    },
+    {
+      "evidencia": "I4-E01-R2",
+      "entorno": "icar-td-1795384894607-1421",
+      "exit_code": 0,
+      "aprobadas": 47
+    },
+    {
+      "evidencia": "TR-WF-R2",
+      "entorno": "icar-acceptance-1795384914505-1596",
+      "exit_code": 0,
+      "aprobadas": 22
+    }
+  ],
+  "casos": 137,
+  "estados": {
+    "Aprobado": 77,
+    "Diseñado": 60
+  },
+  "enlaces_locales_verificados": 123,
+  "limpieza_confirmada": true,
+  "entornos_verificados": 4,
+  "recursos_propios_restantes": {
+    "contenedores": [],
+    "redes": [],
+    "volumenes": []
+  },
+  "comandos_verificacion_limpieza": [
+    [
+      "docker",
+      "ps",
+      "-a",
+      "--format",
+      "{{.Names}}"
+    ],
+    [
+      "docker",
+      "network",
+      "ls",
+      "--format",
+      "{{.Name}}"
+    ],
+    [
+      "docker",
+      "volume",
+      "ls",
+      "--format",
+      "{{.Name}}"
+    ]
+  ],
+  "whatsapp": {
+    "worker": "desactivado",
+    "canal_flujo": "ficticio, URL local sin proveedor",
+    "verificacion": "WF-16 y aserción final sobre notificaciones_intentos, ejecutadas en TR-WF-R2 con exit_code 0"
+  },
+  "calidad_backend_exit_code": 0
+}

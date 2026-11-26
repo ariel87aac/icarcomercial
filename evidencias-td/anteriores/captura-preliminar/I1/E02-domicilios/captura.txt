@@ -1,0 +1,17 @@
+Commit fbad7a8 | 2026-11-22T17:09:46-04:00
+npm --prefix backend run test -- src/modulos/clientes/customer-address.service.spec.ts --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E02-domicilios/vitest.json
+npm notice run icar-backend@0.1.0 test
+npm notice run vitest run src/modulos/clientes/customer-address.service.spec.ts --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E02-domicilios/vitest.json
+
+ RUN  v4.1.11 /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/backend
+
+ ✓ src/modulos/clientes/customer-address.service.spec.ts > domicilio predeterminado del cliente > convierte el primer domicilio activo en predeterminado aunque no venga marcado 2ms
+ ✓ src/modulos/clientes/customer-address.service.spec.ts > domicilio predeterminado del cliente > al inactivar el predeterminado promueve el domicilio activo más antiguo 1ms
+ ✓ src/modulos/clientes/customer-address.service.spec.ts > domicilio predeterminado del cliente > al elegir otro domicilio desmarca el anterior y conserva uno solo como predeterminado 0ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  17:09:47
+   Duration  398ms (transform 78ms, setup 0ms, import 316ms, tests 4ms, environment 0ms)
+
+JSON report written to /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I1/E02-domicilios/vitest.json

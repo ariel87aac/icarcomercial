@@ -44,6 +44,7 @@ export enum NotificationStatus {
   DELIVERED = 'ENTREGADO',
   RETRY = 'REINTENTO',
   FAILED = 'FALLIDO',
+  OMITTED = 'OMITIDO',
 }
 
 export enum NotificationAttemptStatus {

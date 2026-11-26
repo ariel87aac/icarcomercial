@@ -12,11 +12,15 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TextareaModule } from 'primeng/textarea';
 import { DistributionVehicleDispatches } from './distribution.00-vehicleDispatches';
+import { DeliveryReceiptDialogComponent } from './delivery-receipt-dialog.component';
+import { RouteReportButtonComponent } from './route-report-button.component';
 
 @Component({
   selector: 'app-distribution',
   standalone: true,
   imports: [
+    DeliveryReceiptDialogComponent,
+    RouteReportButtonComponent,
     FormsModule,
     ReactiveFormsModule,
     ButtonModule,

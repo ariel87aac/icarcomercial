@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-11-22T17:22:05-04:00",
+  "grupos_evidencia": 18,
+  "casos": 137,
+  "estados": {
+    "Aprobado": 64,
+    "Diseñado": 61,
+    "Bloqueado": 12
+  },
+  "enlaces_locales_verificados": 93,
+  "archivos_originales_sin_cambios": 604,
+  "limpieza_confirmada": true,
+  "errores": [],
+  "aprobado": true
+}

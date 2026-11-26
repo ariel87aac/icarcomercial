@@ -1,0 +1,29 @@
+:host { display: block; min-width: 0; }
+.panel { padding: 1rem; border: 1px solid var(--surface-border); border-radius: 1rem; background: #fff; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.section-heading span { color: var(--accent); font-size: .65rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.section-heading h3 { margin: .2rem 0 0; }
+.history-note { padding: .85rem; border-radius: .7rem; color: #3e6077; background: #eaf5fb; font-size: .7rem; line-height: 1.5; }
+.filters { display: grid; grid-template-columns: minmax(0,1.5fr) repeat(3,minmax(0,1fr)) auto; align-items: end; gap: .6rem; margin-bottom: .8rem; }
+.filters label { display: grid; gap: .35rem; min-width: 0; }
+.filters span { color: #344b61; font-size: .64rem; font-weight: 800; }
+.filters input, .filters p-select { min-width: 0; width: 100%; }
+.table-card { overflow: hidden; border: 1px solid var(--surface-border); border-radius: .8rem; }
+.table-card strong, .table-card small { display: block; }
+.table-card small { margin-top: .3rem; color: var(--text-muted); font-size: .65rem; line-height: 1.45; }
+.reason { min-width: 12rem; max-width: 20rem; overflow-wrap: anywhere; }
+.actions { display: flex; align-items: center; gap: .3rem; }
+.empty { min-height: 8rem; display: grid; place-items: center; color: var(--text-muted); }
+.load-error { color: #991b1b; font-size: .75rem; }
+.detail { display: grid; gap: .45rem; }
+.detail > div { display: grid; grid-template-columns: 9rem minmax(0,1fr); gap: 1rem; padding: .6rem; border-radius: .5rem; background: #f4f8fb; }
+.detail dt { color: var(--text-muted); font-size: .65rem; }
+.detail dd { margin: 0; font-size: .73rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mini-history { display: grid; gap: .45rem; margin: 1rem 0; }
+.mini-history > div { display: flex; flex-wrap: wrap; gap: .8rem; padding: .65rem; border: 1px solid var(--surface-border); border-radius: .6rem; font-size: .65rem; }
+.mini-history p { color: var(--text-muted); font-size: .73rem; }
+@media(max-width: 850px) { .filters { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width: 600px) {
+  .filters, .detail > div { grid-template-columns: minmax(0,1fr); }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+}

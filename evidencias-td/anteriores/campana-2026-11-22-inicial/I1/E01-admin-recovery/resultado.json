@@ -1,0 +1,41 @@
+{
+  "folder": "I1/E01-admin-recovery",
+  "evidence": "I1-E01",
+  "label": "admin-recovery",
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "test:acceptance:isolated",
+      "--",
+      "admin-recovery"
+    ]
+  ],
+  "kind": "acceptance",
+  "files": [
+    "backend/scripts/recover-admin.acceptance.mjs"
+  ],
+  "historical": 9,
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:08:29-04:00",
+  "finished": "2026-11-22T17:08:46-04:00",
+  "duration_seconds": 16.646,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "test:acceptance:isolated",
+        "--",
+        "admin-recovery"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 16.334
+    }
+  ],
+  "exit_code": 0
+}

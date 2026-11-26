@@ -1,7 +1,6 @@
-import {
-  IcarReportColumn,
-  IcarReportOptions,
-} from "../../../compartido/reportes/icar-report.types";
+import { isoInstant } from "./production-report-dates";
+import { ProductionDuration, productionDuration } from './production-duration';
+export { buildProductionOrderReportOptions } from "./production-order-report-options";
 import {
   ProductionConsolidationStatus,
   ProductionDetailStage,
@@ -12,6 +11,13 @@ export interface ProductionOrderReportRawRow {
   orderCode: number | string;
   orderStatus: ProductionConsolidationStatus;
   deliveryDate: string | Date;
+  createdAt: string | Date;
+  closedAt: string | Date | null;
+  canceledAt: string | Date | null;
+  detailId: string;
+  startedAt: string | Date | null;
+  completedAt: string | Date | null;
+  finalDeliveredAt: string | Date | null;
   areaId: string | null;
   areaName: string | null;
   categoryName: string | null;
@@ -30,6 +36,9 @@ export interface ProductionOrderReport {
     code: number;
     status: ProductionConsolidationStatus;
     deliveryDate: string;
+    createdAt: string | null;
+    closedAt: string | null;
+    canceledAt: string | null;
   };
   generatedAt: string;
   generatedBy: string;
@@ -47,6 +56,10 @@ export interface ProductionOrderReport {
     areaId: string | null;
     areaName: string;
     rows: Array<{
+      detailId: string;
+      startedAt: string | null;
+      completedAt: string | null;
+      productionDuration: ProductionDuration;
       categoryName: string | null;
       productCode: string;
       productName: string;
@@ -75,7 +88,13 @@ export function buildProductionOrderReport(
       areaName: row.areaName ?? "Sin área asignada",
       rows: [],
     };
+    const startedAt = isoInstant(row.startedAt);
+    const completedAt = row.stage === ProductionDetailStage.CANCELLED ? null : isoInstant(row.finalDeliveredAt ?? row.completedAt);
     group.rows.push({
+      detailId: row.detailId,
+      startedAt,
+      completedAt,
+      productionDuration: productionDuration(startedAt, completedAt, row.stage),
       categoryName: row.categoryName,
       productCode: String(row.productCode),
       productName: row.productName,
@@ -108,6 +127,9 @@ export function buildProductionOrderReport(
       code: Number(first.orderCode),
       status: first.orderStatus,
       deliveryDate: dateKey(first.deliveryDate),
+      createdAt: isoInstant(first.createdAt),
+      closedAt: first.orderStatus === ProductionConsolidationStatus.CANCELLED ? null : isoInstant(first.closedAt),
+      canceledAt: isoInstant(first.canceledAt),
     },
     generatedAt: generatedAt.toISOString(),
     generatedBy,
@@ -126,128 +148,6 @@ export function buildProductionOrderReport(
   };
 }
 
-export function buildProductionOrderReportOptions(
-  report: ProductionOrderReport,
-  logoPath: string,
-): IcarReportOptions {
-  const columns: IcarReportColumn[] = [
-    {
-      key: "code",
-      label: "Código",
-      width: 48,
-      excelWidth: 11,
-      align: "center",
-    },
-    { key: "product", label: "Producto", width: 148, excelWidth: 28 },
-    { key: "presentation", label: "Presentación", width: 125, excelWidth: 24 },
-    { key: "category", label: "Categoría", width: 90, excelWidth: 18 },
-    {
-      key: "requested",
-      label: "Cantidad solicitada",
-      width: 80,
-      excelWidth: 18,
-      align: "right",
-    },
-    {
-      key: "prepared",
-      label: "Cantidad preparada",
-      width: 80,
-      excelWidth: 18,
-      align: "right",
-    },
-    {
-      key: "unit",
-      label: "Unidad",
-      width: 52,
-      excelWidth: 11,
-      align: "center",
-    },
-    {
-      key: "stage",
-      label: "Estado",
-      width: 75,
-      excelWidth: 20,
-      align: "center",
-    },
-  ];
-  return {
-    title: `Reporte por orden de producción OP-${report.order.code}`,
-    code: "PROD-ORDEN",
-    worksheetName: `OP-${report.order.code}`,
-    periodLabel: `Entrega ${longDateOnly(report.order.deliveryDate)}`,
-    contextLabel: "Orden / estado",
-    filterLabel: `OP-${report.order.code} · ${STATUS_LABELS[report.order.status]}`,
-    groupLabel: "Área",
-    emptyMessage: "La orden no contiene productos autorizados.",
-    footerLabel: `Reporte OP-${report.order.code}`,
-    generatedBy: report.generatedBy,
-    generatedAt: new Date(report.generatedAt),
-    logoPath,
-    columns,
-    metrics: [
-      { label: "Orden de producción", value: `OP-${report.order.code}` },
-      { label: "Productos solicitados", value: report.metrics.productCount },
-      { label: "Productos completados", value: report.metrics.completedCount },
-    ],
-    groups: report.groups.map((group) => ({
-      title: group.areaName,
-      rows: group.rows.map((row) => ({
-        values: {
-          code: row.productCode,
-          product: row.productName,
-          presentation: row.presentationDescription ?? "Sin presentación",
-          category: row.categoryName ?? "Sin categoría",
-          requested: quantityCell(row.requestedQuantity),
-          prepared: quantityCell(row.preparedQuantity),
-          unit: row.unitAbbreviation,
-          stage: STAGE_LABELS[row.stage],
-        },
-      })),
-    })),
-  };
-}
-
-const STATUS_LABELS: Record<ProductionConsolidationStatus, string> = {
-  BORRADOR: "Borrador",
-  EMITIDA: "Emitida",
-  EN_PROCESO: "En proceso",
-  CERRADA: "Completada",
-  CANCELADA: "Cancelada",
-  CERRADA_INCOMPLETA: "Completada con faltantes",
-};
-
-const STAGE_LABELS: Record<ProductionDetailStage, string> = {
-  PENDIENTE: "Pendiente",
-  EN_PROCESO: "En proceso",
-  PENDIENTE_RECEPCION: "Pendiente recepción",
-  RECIBIDO_PARCIAL: "Recibido parcial",
-  COMPLETADO: "Completado",
-  CERRADO_CON_INCIDENCIA: "Completado con incidencia",
-  CANCELADO: "Cancelado",
-};
-
-function quantityCell(value: string) {
-  const quantity = round(Number(value));
-  return {
-    display: new Intl.NumberFormat("es-BO", {
-      maximumFractionDigits: 6,
-    }).format(quantity),
-    excel: quantity,
-  };
-}
-
-function round(value: number): number {
-  return (
-    Math.round((Number.isFinite(value) ? value : 0) * 1_000_000) / 1_000_000
-  );
-}
-
-function longDateOnly(value: string): string {
-  return new Intl.DateTimeFormat("es-BO", { dateStyle: "long" }).format(
-    new Date(`${value}T12:00:00`),
-  );
-}
-
 function dateKey(value: string | Date): string {
   if (typeof value === "string") return value.slice(0, 10);
   return [
@@ -256,3 +156,5 @@ function dateKey(value: string | Date): string {
     String(value.getUTCDate()).padStart(2, "0"),
   ].join("-");
 }
+
+function round(value: number): number { return Math.round((Number.isFinite(value) ? value : 0) * 1_000_000) / 1_000_000; }

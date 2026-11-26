@@ -1,0 +1,14 @@
+Commit fbad7a8 | 2026-11-22T17:09:56-04:00
+npm --prefix backend run test:acceptance:isolated -- stock-requests
+npm notice run icar-backend@0.1.0 test:acceptance:isolated
+npm notice run node scripts/orders-isolated.acceptance.mjs stock-requests
+Aceptación aislada: icar-acceptance-1795381796891-90186
+Ejecutando stock-requests...
+✓ SA-01 crea solicitudes con código numérico correlativo y permite repetir la fecha requerida
+✓ SA-02 presenta saldos calculados y el área derivada de la categoría
+✓ SA-03 guarda, envía y bloquea las cantidades comerciales
+✓ SA-17 Producción devuelve con motivo y Almacén puede corregir y reenviar
+✓ SA-04 vincula cada solicitud de la misma fecha a su propia orden sin mezclar cantidades
+✓ SA-05 separa solicitud de stock y ajuste técnico por batch
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381796891-90186
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381796891-90186

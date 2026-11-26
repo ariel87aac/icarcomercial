@@ -1,0 +1,24 @@
+Commit fbad7a8 | 2026-11-22T17:10:41-04:00
+npm --prefix backend run test -- production-architecture.spec.ts production-composition.spec.ts --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I3/E06-arquitectura/vitest.json
+npm notice run icar-backend@0.1.0 test
+npm notice run vitest run production-architecture.spec.ts production-composition.spec.ts --reporter=verbose --reporter=json --outputFile=/Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I3/E06-arquitectura/vitest.json
+
+ RUN  v4.1.11 /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/backend
+
+ ✓ src/modulos/produccion/production-architecture.spec.ts > límites arquitectónicos de Producción > aplicacion conserva contratos propios sin dependencias externas de ejecución 18ms
+ ✓ src/modulos/produccion/production-architecture.spec.ts > límites arquitectónicos de Producción > dominio conserva contratos propios sin dependencias externas de ejecución 6ms
+ ✓ src/modulos/produccion/production-composition.spec.ts > composición y límites de Producción > resuelve los proveedores reales sin herencia ni ciclos 27ms
+ ✓ src/modulos/produccion/production-composition.spec.ts > composición y límites de Producción > no consulta un consolidado cuando su generación falla 3ms
+ ✓ src/modulos/produccion/production-composition.spec.ts > composición y límites de Producción > no actualiza seguimiento ni consulta la entrega si la recepción falla 2ms
+ ✓ src/modulos/produccion/production-composition.spec.ts > composición y límites de Producción > refresca existencias después de completar la recepción y devuelve la entrega actualizada 2ms
+ ✓ src/modulos/produccion/production-composition.spec.ts > políticas de acceso de Producción > rechaza áreas ajenas y usuarios de Producción sin áreas 0ms
+ ✓ src/modulos/produccion/production-composition.spec.ts > políticas de acceso de Producción > exige acceso a todas las áreas para cancelar o cerrar una orden completa 0ms
+ ✓ src/modulos/produccion/production-composition.spec.ts > políticas de acceso de Producción > mantiene motivos obligatorios y normalizados 0ms
+ ✓ src/modulos/produccion/production-composition.spec.ts > políticas de acceso de Producción > distingue la consulta de requerimientos de la planificación 0ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  17:10:41
+   Duration  1.06s (transform 495ms, setup 0ms, import 1.13s, tests 61ms, environment 0ms)
+
+JSON report written to /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/evidencias-td/I3/E06-arquitectura/vitest.json

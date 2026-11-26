@@ -1,0 +1,23 @@
+Commit fbad7a8 | 2026-11-22T17:09:24-04:00
+npm --prefix backend run test:acceptance:isolated -- production-plant
+npm notice run icar-backend@0.1.0 test:acceptance:isolated
+npm notice run node scripts/orders-isolated.acceptance.mjs production-plant
+Aceptación aislada: icar-acceptance-1795381764926-89006
+Ejecutando production-plant...
+✓ CP-P01 áreas configurables con categorías existentes y asignación única
+✓ CP-P02 una solicitud comercial crea una orden para stock aun sin pedidos
+✓ CP-P03 la solicitud para stock queda separada del ajuste técnico de Producción
+✓ CP-P04 el tablero abre directamente por área, inicia cada producto y exige documentar diferencias reales
+✓ CP-P05 la entrega de Producción no modifica existencias antes de Almacén
+✓ CP-P06 las entregas parciales continúan hasta la final, conservan su hora de fin y Almacén recibe cada tramo
+✓ CP-P07 la trazabilidad conserva todas las etapas por producto y orden
+✓ CP-P11 Producción modifica la fecha de entrega sin perder la solicitud ni su cantidad de origen
+✓ CP-P08 Producción programa cada producto antes o después sin bloquear por fecha
+✓ CP-P09 el faltante exige cierre incompleto documentado y cierra igual la solicitud de Almacén
+✓ CP-P10 una orden sin recepciones puede cancelarse y conserva el motivo
+✓ CP-P12 seguimiento de estados, porcentajes, filtros, sesión e historial de responsables
+
+12 pruebas de aceptación del flujo Producción–Almacén superadas.
+Datos temporales del flujo eliminados.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381764926-89006
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-acceptance-1795381764926-89006

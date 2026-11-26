@@ -1,0 +1,27 @@
+Commit fbad7a8 | 2026-11-22T18:01:34-04:00
+node evidencias-td/herramientas/aceptacion-adicional.mjs iteration-four
+✓ CP-80 el historial conserva eventos cronológicos con usuario y fecha
+✓ CP-167 la entrega en fábrica finaliza sin vehículo ni ruta y genera su nota de venta
+✓ CP-168 la entrega parcial en fábrica descuenta sólo lo retirado y conserva la diferencia en Almacén
+✓ CP-169 una preparación entregada en fábrica no puede procesarse por segunda vez ni enviarse a reparto
+✓ CP-158 la entrega parcial factura sólo lo efectivamente entregado y conserva la diferencia como retorno
+✓ CP-161 la venta a crédito copia el plazo del cliente y calcula su vencimiento
+✓ CP-162 enviar la devolución genera una sola orden sin modificar existencias y bloquea el cierre hasta su recepción
+✓ CP-164 Almacén recibe el retorno y aumenta el físico; el repartidor finaliza y liquida después de la recepción
+✓ CP-166 una orden de retorno recibida no puede registrarse por segunda vez
+✓ CP-159 el rechazo devuelve toda la carga y no genera nota de venta
+✓ CP-160 un cliente de contado con saldo pendiente no genera otra visita ni venta parcial
+✓ CP-140 un pedido despachado no puede iniciar una preparación duplicada
+✓ CP-141 Preparación integra existencia física, reserva total, disponible negativo y faltante
+✓ CP-142 el detalle conserva instantáneas de faltante y referencias operativas de Producción
+✓ CP-143 impide confirmar una cantidad mayor que la existencia física realmente separable
+✓ CP-144 reprograma la fecha operativa sin alterar la fecha comprometida del pedido y conserva auditoría
+✓ CP-145 cancelar una ruta antes de la salida devuelve la preparación a Preparada y conserva el motivo
+✓ CP-146 la cancelación auditada permite reiniciar el pedido sin liberar su reserva
+✓ CP-147 permite completar el peso real por presentación y registra el cambio auditado
+✓ CP-148 Preparación y Distribución exponen paginación real del servidor
+
+47 comprobaciones de aceptación de la cuarta iteración superadas.
+Datos temporales de la cuarta iteración eliminados.
+Aceptación aprobada. Evidencia: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795384894607-1421
+Entorno temporal retirado. Logs: /Users/ariel/Documents/PROYECTO_DE_GRADO/sistemacomercial/output/acceptance/icar-td-1795384894607-1421

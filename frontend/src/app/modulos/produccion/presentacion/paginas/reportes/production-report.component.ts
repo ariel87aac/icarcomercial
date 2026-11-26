@@ -1,3 +1,4 @@
+import { ProductionOrderReportViewComponent } from "./production-order-report-view.component";
 import {
   HttpClient,
   HttpErrorResponse,
@@ -30,6 +31,7 @@ type ReportType = "DAILY" | "ORDER";
   selector: "app-production-report",
   standalone: true,
   imports: [
+    ProductionOrderReportViewComponent,
     FormsModule,
     ButtonModule,
     InputTextModule,
@@ -140,20 +142,6 @@ export class ProductionReportComponent implements OnInit {
         CERRADA_INCOMPLETA: "Completada con faltantes",
         CANCELADA: "Cancelada",
       }[status] ?? status
-    );
-  }
-
-  protected stageLabel(stage: string): string {
-    return (
-      {
-        PENDIENTE: "Pendiente",
-        EN_PROCESO: "En proceso",
-        PENDIENTE_RECEPCION: "Pendiente recepción",
-        RECIBIDO_PARCIAL: "Recibido parcial",
-        COMPLETADO: "Completado",
-        CERRADO_CON_INCIDENCIA: "Completado con incidencia",
-        CANCELADO: "Cancelado",
-      }[stage] ?? stage
     );
   }
 

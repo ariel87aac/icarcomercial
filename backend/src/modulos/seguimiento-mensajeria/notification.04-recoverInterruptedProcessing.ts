@@ -1,13 +1,9 @@
-import { createHash } from 'node:crypto';
 import { Brackets } from 'typeorm';
-import { sanitizeSecrets } from '../../compartido/utilidades/secret-sanitizer.util';
 import { Order } from '../pedidos/entidades/order.entity';
 import { WebhookDto } from './dto/tracking.dto';
 import { EstimationSetting } from './entidades/estimation-setting.entity';
 import { NotificationTemplate } from './entidades/notification-template.entity';
-import { NotificationWebhook } from './entidades/notification-webhook.entity';
-import { Notification } from './entidades/notification.entity';
-import { NotificationAttemptStatus, NotificationEvent, NotificationStatus } from './entidades/tracking.enums';
+import { NotificationEvent } from './entidades/tracking.enums';
 import { NotificationServiceParte05 } from './notification.05-ensureSystemTemplate';
 
 export const AUTHORIZED_TEMPLATE_VARIABLES = [
@@ -46,73 +42,17 @@ export interface ChannelSettingView {
 
 export abstract class NotificationServiceParte04 extends NotificationServiceParte05 {
   async recoverInterruptedProcessing(timeoutMs = 60_000): Promise<{ sent: number; retried: number; failed: number }> {
-      const cutoff = new Date(Date.now() - Math.max(timeoutMs, 10_000));
-      const interrupted = await this.notifications.createQueryBuilder('notification')
-        .leftJoinAndSelect('notification.attempts', 'attempt')
-        .where('notification.estado = :status', { status: NotificationStatus.PROCESSING })
-        .andWhere('notification.updated_at <= :cutoff', { cutoff })
-        .getMany();
-      const result = { sent: 0, retried: 0, failed: 0 };
-  
-      for (const notification of interrupted) {
-        const latestAttempt = [...notification.attempts].sort((a, b) => b.attemptNumber - a.attemptNumber)[0];
-        let status: NotificationStatus;
-        let processedAt: Date | null;
-        let nextAttemptAt = notification.nextAttemptAt;
-        let lastError: string | null;
-  
-        if (latestAttempt?.status === NotificationAttemptStatus.SENT) {
-          status = NotificationStatus.SENT;
-          processedAt = latestAttempt.occurredAt;
-          lastError = null;
-        } else if (latestAttempt?.status === NotificationAttemptStatus.RECOVERABLE_FAILURE) {
-          status = NotificationStatus.RETRY;
-          processedAt = null;
-          nextAttemptAt = new Date();
-          lastError = 'Reintento recuperado después de reiniciar el trabajador de mensajería';
-        } else {
-          status = NotificationStatus.FAILED;
-          processedAt = latestAttempt?.occurredAt ?? new Date();
-          lastError = latestAttempt
-            ? 'Fallo definitivo recuperado después de reiniciar el trabajador de mensajería'
-            : 'Envío interrumpido con resultado indeterminado; requiere reenvío manual';
-        }
-  
-        const update = await this.notifications.createQueryBuilder()
-          .update(Notification)
-          .set({ status, processedAt, nextAttemptAt, lastError })
-          .where('id = :id', { id: notification.id })
-          .andWhere('estado = :processing', { processing: NotificationStatus.PROCESSING })
-          .execute();
-        if (!update.affected) continue;
-        if (status === NotificationStatus.SENT) result.sent += 1;
-        else if (status === NotificationStatus.RETRY) result.retried += 1;
-        else result.failed += 1;
-      }
-      return result;
-    }
+    return this.delivery.recover(timeoutMs);
+  }
 
   async webhook(dto: WebhookDto, authorization: string | undefined): Promise<{ accepted: true; duplicate: boolean }> {
-      this.assertWebhookAuthorization(authorization);
-      const sanitized = (sanitizeSecrets(dto) ?? {}) as Record<string, unknown>;
-      const contentHash = createHash('sha256').update(JSON.stringify(sanitized)).digest('hex');
-      const duplicate = await this.webhooks.createQueryBuilder('webhook')
-        .where('webhook.externalEventId = :eventId OR webhook.contentHash = :contentHash', { eventId: dto.eventId, contentHash })
-        .getOne();
-      if (duplicate) return { accepted: true, duplicate: true };
-      const notification = await this.notifications.findOne({ where: { providerMessageId: dto.messageId } });
-      await this.dataSource.transaction(async (manager) => {
-        await manager.getRepository(NotificationWebhook).save(manager.getRepository(NotificationWebhook).create({ externalEventId: dto.eventId, providerMessageId: dto.messageId, contentHash, receivedStatus: dto.status, sanitizedContent: sanitized, eventAt: dto.occurredAt ? new Date(dto.occurredAt) : null, processedAt: new Date() }));
-        if (notification) {
-          notification.status = dto.status === 'DELIVERED' ? NotificationStatus.DELIVERED : dto.status === 'FAILED' ? NotificationStatus.FAILED : NotificationStatus.SENT;
-          notification.processedAt = new Date();
-          notification.lastError = dto.status === 'FAILED' ? dto.detail?.trim() || 'Fallo informado por el proveedor' : null;
-          await manager.getRepository(Notification).save(notification);
-        }
-      });
-      await this.audit.record({ module: 'notifications', action: 'PROCESAR_WEBHOOK', entity: 'notificaciones_webhooks', entityId: dto.eventId, result: 'EXITOSO', metadata: { providerMessageId: dto.messageId, status: dto.status, notificationId: notification?.id ?? null } });
-      return { accepted: true, duplicate: false };
-    }
+    this.assertWebhookAuthorization(authorization);
+    const result = await this.delivery.webhook(dto);
+    await this.audit.record({ module: 'notifications', action: 'PROCESAR_WEBHOOK',
+      entity: 'notificaciones_webhooks', entityId: dto.eventId, result: 'EXITOSO',
+      metadata: { providerMessageId: dto.messageId, status: dto.status, duplicate: result.duplicate } });
+    return result;
+  }
 
   async activeSetting(zoneId: string | null): Promise<EstimationSetting | null> {
       const builder = this.settings.createQueryBuilder('setting')

@@ -1,0 +1,66 @@
+<section class="panel">
+  <div class="section-heading">
+    <div><span>Trazabilidad</span><h3>Historial de notificaciones</h3></div>
+    <p-button label="Actualizar" icon="pi pi-refresh" [text]="true" [loading]="loading()" (onClick)="load()" />
+  </div>
+  <p class="history-note">Los mensajes omitidos no son fallos y no se envían automáticamente al habilitar el canal. Puede reenviarlos manualmente cuando el envío esté habilitado.</p>
+  <div class="filters">
+    <label><span>Evento</span><p-select [options]="eventOptions" optionLabel="label" optionValue="value" [ngModel]="event()" (ngModelChange)="event.set($event)" placeholder="Todos los eventos" [showClear]="true" /></label>
+    <label><span>Estado</span><p-select [options]="statusOptions" optionLabel="label" optionValue="value" [ngModel]="status()" (ngModelChange)="status.set($event)" placeholder="Todos los estados" [showClear]="true" /></label>
+    <label><span>Desde</span><input pInputText type="date" [ngModel]="from()" (ngModelChange)="from.set($event)" /></label>
+    <label><span>Hasta</span><input pInputText type="date" [ngModel]="to()" (ngModelChange)="to.set($event)" /></label>
+    <p-button label="Filtrar" icon="pi pi-filter" [outlined]="true" (onClick)="filter()" />
+  </div>
+  @if (loadError()) { <p role="alert" class="load-error">{{ loadError() }}</p> }
+  <div class="table-card">
+    <p-table [value]="items()" [loading]="loading()" [scrollable]="true" dataKey="id">
+      <ng-template #header><tr><th>Fecha</th><th>Pedido / cliente</th><th>Evento</th><th>Destinatario</th><th>Estado / motivo</th><th>Acciones</th></tr></ng-template>
+      <ng-template #body let-item>
+        <tr>
+          <td>{{ date(item.createdAt) }}</td>
+          <td><strong>{{ item.order.code }}</strong><small>{{ item.customer.businessName }}</small></td>
+          <td>{{ eventLabel(item.event) }}@if (item.resentFromId) { <small>Reenvío manual</small> }</td>
+          <td>{{ item.recipient }}</td>
+          <td><p-tag [value]="item.status" [severity]="severity(item.status)" /><small class="reason">{{ textoApiMensajes(item.omissionReason || item.lastError) }}</small></td>
+          <td>
+            <div class="actions">
+              <p-button icon="pi pi-eye" ariaLabel="Ver detalle de notificación" title="Ver detalle" [text]="true" [rounded]="true" (onClick)="open(item.id)" />
+              @if (auth.can('notifications.resend') && unsent(item)) {
+                <p-button label="Reenviar" icon="pi pi-refresh" size="small" [outlined]="true" [loading]="resending()===item.id" [disabled]="!item.canResend || !!resending()" (onClick)="resend(item)" />
+              }
+            </div>
+            @if (auth.can('notifications.resend') && unsent(item) && item.resendBlockReason) { <small class="reason">{{ textoApiMensajes(item.resendBlockReason) }}</small> }
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage><tr><td colspan="6"><div class="empty">{{ loadError() ? 'Historial no disponible.' : 'No hay notificaciones para los filtros seleccionados.' }}</div></td></tr></ng-template>
+    </p-table>
+  </div>
+  <p-paginator [first]="(page()-1)*limit()" [rows]="limit()" [totalRecords]="total()" [rowsPerPageOptions]="[25,50,100]" [showCurrentPageReport]="true" currentPageReportTemplate="{first}–{last} de {totalRecords}" (onPageChange)="changePage($event)" />
+</section>
+
+<p-dialog [visible]="dialog()" (visibleChange)="dialog.set($event)" [modal]="true" [style]="{width:'min(720px,96vw)'}" header="Detalle de notificación" [draggable]="false">
+  @if (selected(); as item) {
+    <dl class="detail">
+      <div><dt>Pedido</dt><dd>{{ item.order.code }}</dd></div>
+      <div><dt>Evento / estado</dt><dd>{{ eventLabel(item.event) }} · {{ item.status }}</dd></div>
+      <div><dt>Destinatario</dt><dd>{{ item.recipient }}</dd></div>
+      <div><dt>ID proveedor</dt><dd>{{ item.providerMessageId || 'No asignado' }}</dd></div>
+      <div><dt>Mensaje original</dt><dd>{{ item.renderedBody }}</dd></div>
+      @if (item.omissionReason) { <div><dt>Motivo de omisión</dt><dd>{{ textoApiMensajes(item.omissionReason) }}</dd></div> }
+      @if (item.lastError) { <div><dt>Último error</dt><dd>{{ textoApiMensajes(item.lastError) }}</dd></div> }
+    </dl>
+    @if (item.resentFromId) { <p-button label="Ver notificación original" icon="pi pi-history" [text]="true" (onClick)="open(item.resentFromId)" /> }
+    <h4>Intentos de envío</h4>
+    <div class="mini-history">
+      @for (attempt of item.attempts || []; track attempt.id) {
+        <div><span>#{{ attempt.attemptNumber }} · {{ date(attempt.occurredAt) }}</span><strong>{{ attempt.status }}</strong><small>HTTP {{ attempt.httpStatus || '—' }}</small></div>
+      } @empty { <p>No se realizaron intentos de envío al proveedor.</p> }
+    </div>
+    @if (auth.can('notifications.resend') && unsent(item)) {
+      <p class="history-note">El reenvío conserva el destinatario y el texto originales. Revise que el contenido y sus enlaces sigan vigentes.</p>
+      @if (item.resendBlockReason) { <p class="history-note">{{ textoApiMensajes(item.resendBlockReason) }}</p> }
+      <p-button label="Reenviar manualmente" icon="pi pi-refresh" [loading]="resending()===item.id" [disabled]="!item.canResend || !!resending()" (onClick)="resend(item)" />
+    }
+  }
+</p-dialog>

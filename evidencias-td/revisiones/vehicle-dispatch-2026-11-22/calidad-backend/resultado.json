@@ -1,0 +1,37 @@
+{
+  "folder": "revisiones/vehicle-dispatch-2026-11-22/calidad-backend",
+  "evidence": "REV-CALIDAD",
+  "label": "Calidad backend",
+  "kind": "quality",
+  "files": [
+    "backend/package.json"
+  ],
+  "historical": null,
+  "commands": [
+    [
+      "npm",
+      "--prefix",
+      "backend",
+      "run",
+      "calidad"
+    ]
+  ],
+  "commit": "fbad7a810a238ced4a38badbf2dde9d29edb3213",
+  "started": "2026-11-22T17:59:44-04:00",
+  "finished": "2026-11-22T17:59:55-04:00",
+  "duration_seconds": 10.29,
+  "parts": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "backend",
+        "run",
+        "calidad"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 10.289
+    }
+  ],
+  "exit_code": 0
+}
